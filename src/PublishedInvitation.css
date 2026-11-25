@@ -1,0 +1,46 @@
+/* Reader-friendly A/B editions: larger copy without scaling the photo covers. */
+.is-large-type .draft-poster-section { padding-inline:24px; }
+.is-large-type .draft-poster-section>p { font-size:19px; line-height:1.95; word-break:keep-all; }
+.is-large-type .draft-poster-section h2 { font-size:clamp(32px,8.7vw,40px); }
+.is-large-type .draft-section-index>span { font-size:14px; letter-spacing:.08em; }
+.is-large-type .draft-couple { font-size:30px; column-gap:24px; }
+.is-large-type .draft-couple small { font-size:18px; line-height:1.8; }
+.is-large-type .draft-date-card { padding:24px 12px; margin-inline:2px; }
+.is-large-type .draft-date-card .draft-date-text { font-size:19px; }
+.is-large-type .draft-ceremony-venue { font-size:18px; }
+.is-large-type .draft-calendar caption>span { font-size:15px; }
+.is-large-type .draft-calendar caption small { font-size:13px; }
+.is-large-type .draft-calendar th { font-size:16px; }
+.is-large-type .draft-calendar td { font-size:18px; height:48px; }
+.is-large-type .draft-calendar-add { font-size:16px; min-height:44px; }
+.is-large-type .draft-countdown>span { font-size:10px; }
+.is-large-type .draft-countdown>strong { font-size:24px; }
+.is-large-type .draft-location-title strong,
+.is-large-type .draft-location-card .draft-location-hall { font-size:20px; }
+.is-large-type .draft-location-card address { font-size:17px; line-height:1.85; }
+.is-large-type .draft-map-links>:is(a,button) { font-size:17px; min-height:52px; white-space:normal; }
+.is-large-type .draft-account-trigger { font-size:18px; min-height:56px; }
+.is-large-type .draft-account-copy :is(strong,.draft-account-bank,.draft-account-number) { font-size:19px; }
+.is-large-type .draft-account-group ul { display:block; padding-inline:12px; }
+.is-large-type .draft-account-group li { display:block; }
+.is-large-type .draft-account-copy { display:flex; flex-wrap:wrap; gap:6px 10px; padding-block:16px; }
+.is-large-type .draft-account-identity { display:flex; align-items:center; flex-basis:100%; gap:10px; }
+.is-large-type .draft-account-copy-icon { width:22px; height:22px; }
+.is-large-type .draft-accounts .draft-account-status { font-size:15px; }
+.is-large-type .draft-poster-footer>span { font-size:11px; }
+.is-large-type .draft-poster-footer .draft-footer-verse { font-size:18px; }
+.is-large-type .draft-skip { font-size:14px; min-height:44px; }
+.is-large-type .draft-ticker { font-size:12px; letter-spacing:.05em; gap:7px; }
+.is-large-type .draft-intro-caption { font-size:12px; letter-spacing:.12em; }
+.is-large-type .draft-scroll-note { font-size:13px; letter-spacing:.14em; }
+.is-large-type .draft-scroll-note span { font-size:32px; }
+.is-large-type .draft-naver-credit { font-size:13px; }
+.is-large-type .draft-naver-marker strong { font-size:13px; }
+.is-large-type .draft-shuttle-modal header h2 { font-size:18px; }
+.is-large-type .draft-shuttle-modal footer { font-size:15px; }
+@media (max-width:350px) {
+  .is-large-type .draft-poster-section { padding-inline:18px; }
+  .is-large-type .draft-couple small { font-size:17px; }
+  .is-large-type .draft-map-links>:is(a,button) { font-size:16px; gap:4px; }
+  .is-large-type .draft-date-card .draft-date-text { font-size:18px; }
+}
