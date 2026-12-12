@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { galleryPhotos } from '../src/draftGallery'
-import { maskedAccount } from '../src/accountPrivacy'
+import { exampleAccount } from '../src/accountPrivacy'
 
 const manifest = JSON.parse(readFileSync('docs/illustration-assets.json', 'utf8')) as { assets: Record<string, string> }
 
@@ -15,16 +15,16 @@ test('every published illustration matches the reviewed asset, including share c
 })
 
 for (const edition of ['main', 'a', 'b']) {
-  test(`archive ${edition} retains gallery order and hides every account`, async ({ page }) => {
+  test(`archive ${edition} retains gallery order and shows example accounts`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 })
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto(edition === 'main' ? './' : `invitation-${edition}/`)
     await expect(page.locator('.draft-intro-layer')).toHaveCount(0)
     await page.getByRole('button', { name: '신랑측 계좌 안내', exact: true }).click()
     await page.getByRole('button', { name: '신부측 계좌 안내', exact: true }).click()
-    await expect(page.locator('.draft-account-number')).toHaveText(Array(edition === 'main' ? 2 : 4).fill(maskedAccount))
-    await expect(page.getByRole('button', { name: /계좌번호 복사/ })).toHaveCount(0)
-    await expect(page.locator('.draft-account-status')).toContainText('비공개')
+    await expect(page.locator('.draft-account-number')).toHaveText(Array(edition === 'main' ? 2 : 4).fill(exampleAccount))
+    await expect(page.getByRole('button', { name: /계좌번호 복사/ })).toHaveCount(edition === 'main' ? 2 : 4)
+    await expect(page.locator('.draft-account-status')).toContainText('복사')
     await page.getByRole('button', { name: '1번 사진 보기', exact: true }).click()
     await expect(page.locator('.draft-lightbox-slide img')).toHaveCount(27)
     expect(await page.locator('.draft-lightbox-slide img').evaluateAll(images => images.map(image => image.getAttribute('alt'))))

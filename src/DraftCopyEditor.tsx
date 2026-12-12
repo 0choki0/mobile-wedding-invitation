@@ -17,8 +17,8 @@ export default function DraftCopyEditor({ group, copy, onChange, saveState }: {
         }} />
         : <textarea aria-label={`${title} · ${label}`} value={copy[key]} rows={copy[key].includes('\n') ? 3 : 2} maxLength={1000} onChange={event => onChange(key, event.target.value)} />}</label>)}
       {group === 'date' && <p>날짜를 바꾸면 달력·강조 표시·요일이 함께 바뀝니다. 시간은 24시간제로 입력해주세요. 캘린더 종료 시간은 같은 날의 시작 시간 이후로 입력해주세요.</p>}
-      {group === 'accounts' && <p>보존판에서는 계좌번호가 항상 마스킹됩니다. 빈칸으로 두면 해당 계좌를 숨기며, 불러오기·저장·내보내기에도 마스킹이 적용됩니다.</p>}
-      {group === 'location' && <p>예식장·홀은 날짜 카드에도 반영됩니다. 주소를 입력하면 지도 검색 버튼이 표시됩니다.</p>}
+      {group === 'accounts' && <p>계좌번호는 입력한 그대로 표시·저장됩니다. 빈칸으로 두면 해당 계좌를 숨깁니다.</p>}
+      {group === 'location' && <p>예식장·홀은 날짜 카드에도 반영됩니다. 현재 지도·약도·셔틀 영상은 예시입니다. 실제 장소가 정해지면 안내 자료를 함께 교체해주세요.</p>}
       <p role="status">{saveState}</p>
     </div>
   </details>

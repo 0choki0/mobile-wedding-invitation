@@ -1,9 +1,17 @@
 import { useId, useState } from 'react'
-import { maskAccount } from './accountPrivacy'
 import type { DraftCopy } from './draftCopy'
 
 export default function DraftAccounts({ copy, familyFirst = false }: { copy: DraftCopy; familyFirst?: boolean }) {
   const [expanded, setExpanded] = useState<Record<string, boolean>>({})
+  const [status, setStatus] = useState('')
+  const copyNumber = async (number: string) => {
+    try {
+      await navigator.clipboard.writeText(number)
+      setStatus('계좌번호를 복사했어요.')
+    } catch {
+      setStatus(`복사가 안 되면 번호를 직접 입력해주세요: ${number}`)
+    }
+  }
   const id = useId()
   const groomAccounts = [
       [copy.groomAccountName, copy.groomAccountBank, copy.groomAccountNumber],
@@ -21,12 +29,12 @@ export default function DraftAccounts({ copy, familyFirst = false }: { copy: Dra
       </button>
       <div className="draft-account-panel" id={`${id}-${side}-panel`} role="region" aria-labelledby={`${id}-${side}-trigger`} aria-hidden={!expanded[side]} inert={!expanded[side]}>
         <div className="draft-account-panel-inner"><ul>{accounts.filter(([, , number]) => number.trim()).map(([name, bank, number], index) => <li key={index}>
-          <div className="draft-account-copy" aria-label={`${name} 계좌번호 비공개`}>
-            {familyFirst ? <span className="draft-account-identity"><strong>{name}</strong><span className="draft-account-bank">{bank}</span></span> : <><strong>{name}</strong><span className="draft-account-bank">{bank}</span></>}<span className="draft-account-number">{maskAccount(number)}</span><svg className="draft-account-copy-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="10" width="14" height="11" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></svg>
-          </div>
+          <button type="button" className="draft-account-copy" aria-label={`${name} ${bank} 계좌번호 복사`} onClick={() => void copyNumber(number)}>
+            {familyFirst ? <span className="draft-account-identity"><strong>{name}</strong><span className="draft-account-bank">{bank}</span></span> : <><strong>{name}</strong><span className="draft-account-bank">{bank}</span></>}<span className="draft-account-number">{number}</span><svg className="draft-account-copy-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="13" rx="2" /><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3" /></svg>
+          </button>
         </li>)}</ul></div>
       </div>
     </div>)}
-    <p className="draft-account-status">결혼식이 종료되어 계좌번호를 비공개로 전환했습니다.</p>
+    <p className="draft-account-status" role="status">{status || '계좌번호를 누르면 복사됩니다.'}</p>
   </div>
 }

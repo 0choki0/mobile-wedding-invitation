@@ -1,5 +1,4 @@
 import { copyDefaults } from './draftCopy'
-import { maskAccounts } from './accountPrivacy'
 import type { CopyKey, DraftCopy } from './draftCopy'
 import { parseCeremonyDate, validCeremonyTime } from './draftDate'
 export type Scene = 'intro' | 'main'
@@ -78,6 +77,6 @@ export function parseConfig(raw: unknown): DraftConfig {
     intro: { ...item.intro, text: normalizeText(item.intro.text), rotation: item.intro.rotation ?? 0 },
     main: { ...item.main, text: normalizeText(item.main.text), rotation: item.main.rotation ?? 0 },
     palette: { background: item.palette.background, blue: item.palette.blue, pink: item.palette.pink },
-    copy: maskAccounts(copy),
+    copy: { ...copy },
   }
 }

@@ -21,8 +21,4 @@ for (const folder of ['public/images/draft/gallery/', 'public/images/share/']) {
   const actual = (await readdir(new URL(folder, root))).map(name => folder + name).sort()
   assert.deepEqual(actual, expected.filter(path => path.startsWith(folder)), `Unexpected file in ${folder}`)
 }
-const copy = (await read('src/draftCopy.ts')).toString()
-for (const key of ['groomAccountNumber', 'groomFamily1Number', 'groomFamily2Number', 'brideAccountNumber']) {
-  assert.match(copy, new RegExp(`${key}: '\\*\\*\\*-\\*\\*\\*-\\*\\*\\*\\*\\*\\*'`), `Unmasked default: ${key}`)
-}
-console.log('Archive verified: 27 gallery illustrations, 4 covers, 3 share cards and masked account defaults.')
+console.log('Archive verified: 27 gallery illustrations, 4 covers and 3 share cards.')
