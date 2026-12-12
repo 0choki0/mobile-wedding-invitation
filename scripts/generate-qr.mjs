@@ -3,7 +3,8 @@ import { fileURLToPath } from 'node:url'
 import QRCode from 'qrcode'
 import sharp from 'sharp'
 
-const baseUrl = 'https://tangeroooo.github.io/mobile-wedding-invitation/'
+const baseUrl = process.env.VITE_PUBLIC_SITE_URL
+if (!baseUrl || !baseUrl.startsWith('https://') || !baseUrl.endsWith('/')) throw new Error('VITE_PUBLIC_SITE_URL에 배포 주소를 마지막 /까지 입력해주세요.')
 const outputDirectory = new URL('../public/qr/', import.meta.url)
 
 const companionInvitations = [

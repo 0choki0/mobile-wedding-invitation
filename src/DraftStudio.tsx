@@ -105,7 +105,7 @@ export default function DraftStudio({ variant }: { variant?: InvitationVariant }
   const copy = config.copy
   const coverScrollLocked = preview && (phase !== 'main' || (motion.waitForMainLetters && !mainLetteringReady && !fontError))
   const introReady = mainReady && (!motion.waitForIntroLetters || !!outlines || fontError)
-  const [ceremonyDay, ceremonyHour] = ceremonyLabel(copy.ceremonyDate, copy.ceremonyTime).split('\n')
+  const [ceremonyDay, ceremonyHour] = (ceremonyLabel(copy.ceremonyDate, copy.ceremonyTime) || copy.dateText).split('\n')
   const mapQuery = encodeURIComponent(`${copy.venueName} ${copy.venueAddress}`)
   useEffect(() => { document.title = published ? `${copy.groom} ♥ ${copy.bride} 결혼합니다` : preview ? 'Our invitation — 미리보기' : 'Our invitation — 초안 스튜디오' }, [published, copy.groom, copy.bride, preview])
 
@@ -518,7 +518,7 @@ export default function DraftStudio({ variant }: { variant?: InvitationVariant }
             <section className="draft-poster-section draft-date">
               <div className="draft-section-index">02 <span>{copy.dateLabel}</span></div>
               <div className="draft-date-heading"><h2>{copy.dateTitle}<em>{copy.dateAccent}</em></h2><DraftCountdown dateValue={copy.ceremonyDate} /></div>
-              <div ref={dateCard} className="draft-date-card"><DraftCalendar dateValue={copy.ceremonyDate} /><div className="draft-ceremony-details"><p className="draft-date-text"><time dateTime={`${copy.ceremonyDate}T${copy.ceremonyTime}:00+09:00`}><span>{ceremonyDay}</span>{'\n'}<span className="draft-ceremony-hour">{ceremonyHour}</span></time></p><div className="draft-ceremony-venue"><span>{copy.venueName}</span>{' '}<span className="draft-ceremony-hall">{copy.venueHall}</span></div></div></div><DraftCalendarAdd copy={copy} variant={variant} />{editCopy('date')}
+              <div ref={dateCard} className="draft-date-card"><DraftCalendar dateValue={copy.ceremonyDate} /><div className="draft-ceremony-details"><p className="draft-date-text"><time dateTime={copy.ceremonyDate && copy.ceremonyTime ? `${copy.ceremonyDate}T${copy.ceremonyTime}:00+09:00` : undefined}><span>{ceremonyDay}</span>{'\n'}<span className="draft-ceremony-hour">{ceremonyHour}</span></time></p><div className="draft-ceremony-venue"><span>{copy.venueName}</span>{' '}<span className="draft-ceremony-hall">{copy.venueHall}</span></div></div></div><DraftCalendarAdd copy={copy} variant={variant} />{editCopy('date')}
             </section>
             <section className="draft-poster-section draft-gallery">
               <div className="draft-section-index">03 <span>{copy.galleryLabel}</span></div><h2>{copy.galleryTitle}<em>{copy.galleryAccent}</em></h2>{copy.galleryMessage && <p>{copy.galleryMessage}</p>}
@@ -534,12 +534,12 @@ export default function DraftStudio({ variant }: { variant?: InvitationVariant }
               {editCopy('gallery')}
             </section>
             <section className="draft-poster-section draft-location">
-              <div className="draft-section-index">04 <span>{copy.locationLabel}</span></div><h2>{copy.locationTitle}</h2><div className="draft-location-card"><div className="draft-location-title"><strong>{copy.venueName}</strong><span className="draft-location-hall">{copy.venueHall}</span><span className="draft-location-arrow" aria-hidden="true">↗</span></div><address>{copy.venueAddress}{copy.transitStop && <span className="draft-transit-stop">({copy.transitStop})</span>}</address></div><DraftMap />
-              <nav className="draft-map-links" aria-label="예식장 지도 및 교통 안내">
+              <div className="draft-section-index">04 <span>{copy.locationLabel}</span></div><h2>{copy.locationTitle}</h2><div className="draft-location-card"><div className="draft-location-title"><strong>{copy.venueName}</strong><span className="draft-location-hall">{copy.venueHall}</span><span className="draft-location-arrow" aria-hidden="true">↗</span></div><address>{copy.venueAddress}{copy.transitStop && <span className="draft-transit-stop">({copy.transitStop})</span>}</address></div><DraftMap address={copy.venueAddress} />
+              {!copy.venueAddress.includes('000') && <nav className="draft-map-links" aria-label="예식장 지도 및 교통 안내">
                 <a href={`https://map.naver.com/p/search/${mapQuery}`} target="_blank" rel="noopener noreferrer"><img src="https://ssl.pstatic.net/static/maps/assets/icons/apple-icon-180x180.png" width="22" height="22" alt="" loading="lazy" />네이버지도 ↗</a>
                 <a href={`https://map.kakao.com/link/search/${mapQuery}`} target="_blank" rel="noopener noreferrer"><img src="https://map.kakao.com/favicon.ico" width="22" height="22" alt="" loading="lazy" />카카오맵 ↗</a>
                 <DraftDirections />
-              </nav>{copy.transport && <p className="draft-transport">{copy.transport}</p>}{editCopy('location')}
+              </nav>}{copy.transport && <p className="draft-transport">{copy.transport}</p>}{editCopy('location')}
             </section>
             <section className="draft-poster-section draft-accounts-section">
               <div className="draft-section-index">05 <span>{copy.accountsLabel}</span></div><h2>{copy.accountsTitle}</h2><p>{copy.accountsMessage}</p><DraftAccounts copy={copy} familyFirst={variant === 'a' || variant === 'b'} />{editCopy('accounts')}

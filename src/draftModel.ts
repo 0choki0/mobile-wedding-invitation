@@ -11,7 +11,7 @@ export type DraftConfig = {
   palette: { background: string; blue: string; pink: string }
   copy: DraftCopy
 }
-export const storageKey = 'wedding-draft-v1'
+export const storageKey = 'wedding-template-v1'
 export const defaults: DraftConfig = {
   version: 1,
   // Approved snapshot exported from Zen on 2026-09-25; percentages stay exact.
@@ -72,7 +72,7 @@ export function parseConfig(raw: unknown): DraftConfig {
   if (copy.bride === '신부 이름') copy.bride = copyDefaults.bride
   if (copy.venueName === '더링크호텔') copy.venueName = copyDefaults.venueName
   if (copy.rsvpMessage === '참석 여부와 마음 전하실 곳은\n정보가 정해지면 연결할 예정입니다.') copy.rsvpMessage = copyDefaults.rsvpMessage
-  if (!parseCeremonyDate(copy.ceremonyDate) || !validCeremonyTime(copy.ceremonyTime) || !validCeremonyTime(copy.ceremonyEndTime)) throw new Error('예식 날짜와 시간을 확인해주세요.')
+  if ((copy.ceremonyDate && !parseCeremonyDate(copy.ceremonyDate)) || (copy.ceremonyTime && !validCeremonyTime(copy.ceremonyTime)) || (copy.ceremonyEndTime && !validCeremonyTime(copy.ceremonyEndTime))) throw new Error('예식 날짜와 시간을 확인해주세요.')
   return {
     version: 1,
     intro: { ...item.intro, text: normalizeText(item.intro.text), rotation: item.intro.rotation ?? 0 },

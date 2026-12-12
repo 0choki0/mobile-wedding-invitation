@@ -1,12 +1,13 @@
-import type { InvitationVariant } from './invitationVariants'
+import { invitationCopy, type InvitationVariant } from './invitationVariants'
 
-const site = 'https://tangeroooo.github.io/mobile-wedding-invitation/'
+const site = import.meta.env?.VITE_PUBLIC_SITE_URL || (typeof window !== 'undefined' ? new URL(import.meta.env?.BASE_URL, window.location.origin).href : 'http://localhost:5173/mobile-wedding-invitation/')
 
-// Never share the editor, localhost, query parameters, or a different edition.
+// Share only the invitation root or the selected edition, without editor paths or query parameters.
 export function invitationShare(variant: InvitationVariant = 'main') {
   const url = `${site}${variant === 'main' ? '' : `invitation-${variant}/`}`
-  const title = `${variant === 'b' ? '주현 ♥ 하니' : '정주현 ♥ 임하니'} 결혼합니다`
-  const text = '2026년 11월 7일 토요일 오후 7시 20분 · 더링크호텔 3층 베일리홀'
+  const copy = invitationCopy(variant)
+  const title = `${copy.groom} ♥ ${copy.bride} 결혼합니다`
+  const text = `${copy.dateText.replace(/\n/g, ' ')} · ${copy.venueName} ${copy.venueHall}`
   return {
     url, title, text,
     // Share only the URL; receiving apps may generate their own link preview.

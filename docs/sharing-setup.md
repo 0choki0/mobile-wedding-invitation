@@ -5,8 +5,8 @@
 ## 카카오톡 전용 공유
 
 1. https://developers.kakao.com 에서 본인의 앱을 등록합니다.
-2. 앱 > 플랫폼 키 > JavaScript 키의 JavaScript SDK 도메인에 `https://tangeroooo.github.io`를 등록합니다.
-3. 제품 링크 관리 > 웹 도메인에도 `https://tangeroooo.github.io`를 등록합니다.
+2. 앱 > 플랫폼 키 > JavaScript 키의 JavaScript SDK 도메인에 `https://0choki0.github.io`를 등록합니다.
+3. 제품 링크 관리 > 웹 도메인에도 `https://0choki0.github.io`를 등록합니다.
 4. GitHub 저장소 Settings > Secrets and variables > Actions > Variables에 `VITE_KAKAO_JS_KEY`로 JavaScript 키를 등록하고 다시 배포합니다.
 5. 로컬 확인에는 `.env.local`에 `VITE_KAKAO_JS_KEY=공개_JavaScript_키`를 설정하고 로컬 도메인도 등록합니다.
 

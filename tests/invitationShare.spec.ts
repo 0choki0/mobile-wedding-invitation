@@ -2,13 +2,13 @@ import { test, expect } from '@playwright/test'
 import { invitationShare } from '../src/invitationShare'
 
 test('sharing data preserves each published edition and never shares the editor', () => {
-  const base = 'https://tangeroooo.github.io/mobile-wedding-invitation/'
+  const base = 'http://localhost:5173/mobile-wedding-invitation/'
   for (const variant of ['main', 'a', 'b'] as const) {
     const data = invitationShare(variant)
     const url = base + (variant === 'main' ? '' : `invitation-${variant}/`)
     expect(data.url).toBe(url)
-    expect(data.title).toBe(`${variant === 'b' ? '주현 ♥ 하니' : '정주현 ♥ 임하니'} 결혼합니다`)
-    expect(data.text).toBe('2026년 11월 7일 토요일 오후 7시 20분 · 더링크호텔 3층 베일리홀')
+    expect(data.title).toBe('000 ♥ 000 결혼합니다')
+    expect(data.text).toBe('0000년 00월 00일 시간 미정 · 000 웨딩홀 00층 000홀')
     expect(data.kakao.content.description).toBe(data.text)
     expect(data.native).toEqual({url})
     expect(data.native).not.toHaveProperty('text')

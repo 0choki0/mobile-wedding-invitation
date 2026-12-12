@@ -33,7 +33,7 @@ export function createWeddingCalendar(copy: DraftCopy, now = new Date()) {
   if (!event) return null
   return [
     'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Our Wedding//Invitation//KO', 'CALSCALE:GREGORIAN',
-    'BEGIN:VEVENT', 'UID:our-wedding@tangeroooo.github.io', `DTSTAMP:${stamp(now)}`,
+    'BEGIN:VEVENT', 'UID:our-wedding@mobile-wedding-invitation', `DTSTAMP:${stamp(now)}`,
     `DTSTART:${stamp(event.start)}`, `DTEND:${stamp(event.end)}`,
     `SUMMARY:${escapeText(event.title)}`,
     `LOCATION:${escapeText(event.location)}`,
