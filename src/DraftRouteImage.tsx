@@ -36,7 +36,7 @@ export default function DraftRouteImage() {
     resize.observe(element)
     return () => resize.disconnect()
   }, [])
-  return <div ref={frame} className="draft-route-image" style={{ aspectRatio:'auto' }} data-scale={view.scale} tabIndex={0} role="region" aria-label="약도: 두 손가락으로 확대·축소, 확대한 뒤 밀어서 이동. 키보드는 더하기·빼기와 방향키 사용."
+  return <div ref={frame} className="draft-route-image" data-scale={view.scale} tabIndex={0} role="region" aria-label="약도: 두 손가락으로 확대·축소, 확대한 뒤 밀어서 이동. 키보드는 더하기·빼기와 방향키 사용."
     onPointerDown={event => {
       if (event.button !== 0) return
       pointers.current.set(event.pointerId, point(event)); resetGesture()
@@ -64,7 +64,7 @@ export default function DraftRouteImage() {
       update(next)
     }}>
     <img src={`${import.meta.env.BASE_URL}images/draft/venue-directions.webp`} draggable={false}
-      style={{ width:'100%', height:'auto', transform:`translate(${view.x}px,${view.y}px) scale(${view.scale})` }}
+      style={{ width:'100%', height:'100%', transform:`translate(${view.x}px,${view.y}px) scale(${view.scale})` }}
       alt="예식장 찾아오는 길 약도" />
   </div>
 }
