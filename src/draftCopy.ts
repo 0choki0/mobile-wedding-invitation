@@ -12,7 +12,7 @@ export const copyDefaults = {
   "greetingInvite": "따뜻한 마음으로 오셔서 저희의 새로운 시작을 축복해 주시면 감사하겠습니다.",
   "groom": "이준호",
   "bride": "전예슬",
-  "groomParents": "故)이상원 · 신유의 아들",
+  "groomParents": "故이상원 · 신유의 아들",
   "brideParents": "전명수 · 정은희의 딸",
   "dateLabel": "SAVE THE DATE",
   "dateTitle": "정중히",
