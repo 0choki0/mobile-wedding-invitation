@@ -2,10 +2,9 @@ import { invitationCopy, type InvitationVariant } from './invitationVariants'
 
 const site = import.meta.env?.VITE_PUBLIC_SITE_URL || (typeof window !== 'undefined' ? new URL(import.meta.env?.BASE_URL, window.location.origin).href : 'http://localhost:5173/mobile-wedding-invitation/')
 
-// Share the selected invitation with a controlled preview version; never share editor paths.
+// Keep the original invitation URL; version only the image asset, never the page link.
 export function invitationShare(variant: InvitationVariant = 'main') {
-  const pageUrl = `${site}${variant === 'main' ? '' : `invitation-${variant}/`}`
-  const url = pageUrl + '?share=photo-top-31f082c03e16'
+  const url = `${site}${variant === 'main' ? '' : `invitation-${variant}/`}`
   const copy = invitationCopy(variant)
   const title = `${copy.groom} ♥ ${copy.bride} 결혼합니다`
   const text = `${copy.dateText.replace(/\n/g, ' ')} · ${copy.venueName} ${copy.venueHall}`
@@ -17,7 +16,7 @@ export function invitationShare(variant: InvitationVariant = 'main') {
       objectType: 'feed' as const,
       content: {
         title, description: text,
-        imageUrl: `${site}images/share/wedding-${variant}.jpg?v=photo-top-31f082c03e16`,
+        imageUrl: site + "images/share-preview/wedding-31f082c03e16.jpg",
         imageWidth: 1200, imageHeight: 600,
         link: { mobileWebUrl: url, webUrl: url },
       },

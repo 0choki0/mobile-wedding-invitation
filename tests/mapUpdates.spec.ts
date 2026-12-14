@@ -72,7 +72,7 @@ test('all share cards use the supplied top-aligned photo with matching metadata'
     expect(readFileSync(file).equals(original)).toBe(true)
     await page.goto(variant==='main'?'./':'invitation-'+variant+'/')
     const url=(await page.locator('meta[property="og:image"]').getAttribute('content'))!
-    expect(url).toContain('v=photo-top-')
+    expect(url).toContain('/images/share-preview/wedding-')
     expect(url).not.toContain('illustration-20261125')
     await expect(page.locator('meta[property="og:image:height"]')).toHaveAttribute('content','600')
     const asset=new URL(url)

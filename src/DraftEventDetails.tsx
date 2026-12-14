@@ -48,51 +48,21 @@ export function DraftCountdown({ dateValue }: { dateValue: string }) {
   </div>
 }
 
-export function DraftEventFloat({ dateValue, time, venue, hall, quietRegion, enabled = true }: { dateValue: string; time: string; venue: string; hall: string; quietRegion: RefObject<HTMLElement | null>; enabled?: boolean }) {
-  const [quiet, setQuiet] = useState(false)
+export function DraftEventFloat({ dateValue, time, venue, hall, enabled = true }: { dateValue: string; time: string; venue: string; hall: string; quietRegion?: RefObject<HTMLElement | null>; enabled?: boolean }) {
   const [collapsed, setCollapsed] = useState(() => {
     try { return sessionStorage.getItem('wedding-event-float-collapsed') === 'true' } catch { return false }
   })
-  const float = useRef<HTMLElement>(null)
   const gesture = useRef<{ id: number; x: number; y: number } | null>(null)
   const swiped = useRef(false)
   useEffect(() => {
     try { sessionStorage.setItem('wedding-event-float-collapsed', String(collapsed)) } catch { /* Browser storage may be unavailable. */ }
   }, [collapsed])
-  useEffect(() => {
-    const card = quietRegion.current, summary = float.current
-    if (!card || !summary) return
-    let frame = 0
-    const measure = () => {
-      frame = 0
-      const a = card.getBoundingClientRect(), b = summary.getBoundingClientRect()
-      setQuiet(a.top < b.bottom && a.bottom > b.top && a.left < b.right && a.right > b.left)
-    }
-    const schedule = () => { if (!frame) frame = requestAnimationFrame(measure) }
-    const observer = new ResizeObserver(schedule)
-    observer.observe(card)
-    observer.observe(summary)
-    const invitation = card.closest('.draft-invitation')
-    if (invitation) observer.observe(invitation)
-    window.addEventListener('scroll', schedule, { passive: true })
-    window.addEventListener('resize', schedule)
-    card.addEventListener('animationend', schedule)
-    window.visualViewport?.addEventListener('resize', schedule)
-    schedule()
-    return () => {
-      cancelAnimationFrame(frame)
-      observer.disconnect()
-      window.removeEventListener('scroll', schedule)
-      window.removeEventListener('resize', schedule)
-      card.removeEventListener('animationend', schedule)
-      window.visualViewport?.removeEventListener('resize', schedule)
-    }
-  }, [quietRegion, collapsed])
+
   const date = parseCeremonyDate(dateValue)
   if (!date || !validCeremonyTime(time)) return null
-  const hidden = quiet || !enabled
+  const hidden = !enabled
   const shortVenue = venue === '더링크서울 트리뷰트 포트폴리오 호텔' ? '더링크호텔' : venue
-  return <aside ref={float} className={'draft-event-float' + (hidden ? ' is-quiet' : '') + (collapsed ? ' is-collapsed' : '')} aria-label="예식 일정 요약" aria-hidden={hidden || undefined} inert={hidden}
+  return <aside className={'draft-event-float' + (hidden ? ' is-quiet' : '') + (collapsed ? ' is-collapsed' : '')} aria-label="예식 일정 요약" aria-hidden={hidden || undefined} inert={hidden}
     style={{ backdropFilter: 'blur(12px) saturate(160%)', WebkitBackdropFilter: 'blur(12px) saturate(160%)' }}>
     <button type="button" className="draft-event-float-toggle" aria-expanded={!collapsed} aria-label={collapsed ? '예식 일정 요약 열기' : '예식 일정 요약 접기'}
       onClick={() => { if (swiped.current) { swiped.current = false; return } setCollapsed(value => !value) }}

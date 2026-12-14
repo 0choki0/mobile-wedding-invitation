@@ -380,3 +380,8 @@ html.draft-preview-page body { background:transparent; }
 .draft-event-peek { display:flex; flex-direction:column; align-items:center; gap:6px; font-size:11px; line-height:1.4; }
 .draft-event-peek>span { writing-mode:vertical-rl; letter-spacing:.2em; }
 @media (prefers-reduced-motion:reduce) { .draft-event-float { transition:none; } }
+
+/* Place the schedule directly below the music control; keep it visible at the calendar. */
+.draft-event-float { left:auto; right:max(12px,env(safe-area-inset-right)); top:calc(max(4px,env(safe-area-inset-top)) + 54px); transform:none; }
+.draft-event-float.is-collapsed { left:auto; right:0; border-radius:12px 0 0 12px; }
+.draft-studio .is-collapsed .draft-event-float-toggle { margin-left:-12px; margin-right:0; padding:12px 0 12px 12px; }
