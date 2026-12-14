@@ -190,8 +190,10 @@
 .draft-share-actions button:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
 .draft-share-actions button:disabled { opacity:.6; cursor:wait; }
 .draft-share-actions svg { width:19px; height:19px; flex:none; }
-.draft-studio .draft-toast, .draft-studio dialog.draft-calendar-guide .draft-toast { position:fixed; z-index:40; left:50%; bottom:max(24px,env(safe-area-inset-bottom)); transform:translateX(-50%); width:max-content; max-width:calc(100vw - 40px); margin:0; padding:10px 16px; border:1px solid color-mix(in srgb,var(--draft-blue) 20%,transparent); border-radius:8px; background:var(--draft-paper); color:var(--draft-blue); box-shadow:0 3px 16px #17283a18; text-align:center; font-size:12px; line-height:1.6; word-break:keep-all; pointer-events:none; }
-.draft-studio .draft-toast:empty { display:none; }
+.draft-toast, .draft-studio dialog.draft-calendar-guide .draft-toast { position:fixed; z-index:10000; left:50%; bottom:calc(24px + env(safe-area-inset-bottom,0px)); transform:translateX(-50%); width:max-content; max-width:calc(100vw - 40px); margin:0; padding:10px 16px; border:1px solid color-mix(in srgb,var(--draft-blue) 20%,transparent); border-radius:8px; background:var(--draft-paper); color:var(--draft-blue); box-shadow:0 3px 16px #17283a18; text-align:center; font-size:12px; line-height:1.6; word-break:keep-all; font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif; pointer-events:none; animation:draft-toast-enter .28s cubic-bezier(.22,1,.36,1) both; }
+.draft-toast:empty { display:none; }
+@keyframes draft-toast-enter { from { opacity:0; transform:translate(-50%,calc(100% + 40px)); } to { opacity:1; transform:translate(-50%,0); } }
+@media (prefers-reduced-motion:reduce) { .draft-toast { animation:none; } }
 .draft-share-url { display:block; width:100%; margin-top:8px; padding:10px; border:1px solid currentColor; border-radius:4px; color:inherit; background:transparent; font-size:13px; }
 .is-large-type .draft-share-actions button { font-size:17px; }
 .is-large-type .draft-toast, .is-large-type dialog.draft-calendar-guide .draft-toast { font-size:15px; }
@@ -366,7 +368,7 @@ html.draft-preview-page body { background:transparent; }
 
 /* Touch to tuck the schedule away; pull the edge tab left to reopen it. */
 .draft-event-float { padding:0; pointer-events:auto; transition:width .2s ease,right .2s ease,opacity .25s ease,visibility .25s ease; }
-.draft-studio .draft-event-float-toggle,.draft-studio .draft-event-float-toggle:hover:not(:disabled) { display:block; width:100%; min-height:44px; padding:8px 4px; border:0; border-radius:inherit; background:transparent; color:inherit; font:inherit; text-align:center; text-shadow:inherit; touch-action:pan-y; cursor:pointer; }
+.draft-studio .draft-event-float-toggle { display:block; width:100%; min-height:44px; padding:8px 4px; border:0; border-radius:inherit; background:transparent; color:inherit; font:inherit; text-align:center; text-shadow:inherit; touch-action:pan-y; cursor:pointer; }
 .draft-event-float-toggle:focus-visible { outline:2px solid #fff9ea; outline-offset:3px; }
 .draft-event-close-hint { display:block; margin-top:7px; font-size:9px; line-height:1.5; opacity:.8; }
 .draft-event-float.is-collapsed { width:32px; right:0; border-radius:12px 0 0 12px; }
@@ -379,3 +381,5 @@ html.draft-preview-page body { background:transparent; }
 .draft-event-float { left:auto; right:max(12px,env(safe-area-inset-right)); top:calc(max(4px,env(safe-area-inset-top)) + 54px); transform:none; }
 .draft-event-float.is-collapsed { left:auto; right:0; border-radius:12px 0 0 12px; }
 .draft-studio .is-collapsed .draft-event-float-toggle { margin-left:-12px; margin-right:0; padding:12px 0 12px 12px; }
+
+.draft-studio .draft-event-float-toggle:hover:not(:disabled) { background:transparent; color:inherit; }
