@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
+import { useDraftToast } from './useDraftToast'
 
 export default function DraftCalendarGuide({ browserName, onClose }: { browserName: string; onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null)
-  const [status, setStatus] = useState('')
+  const setStatus = useDraftToast()
   const url = window.location.href
   useEffect(() => {
     const viewer = dialog.current!
@@ -37,6 +38,5 @@ export default function DraftCalendarGuide({ browserName, onClose }: { browserNa
     <p className="draft-calendar-guide-help">메뉴가 없다면 주소를 복사해 직접 열어주세요. 구독 화면은 취소해주세요.</p>
     <button type="button" className="draft-calendar-guide-copy" onClick={() => void copyUrl()}>청첩장 주소 복사</button>
     <label className="draft-calendar-guide-url">청첩장 주소<input aria-label="복사할 청첩장 주소" readOnly value={url} onFocus={event => event.currentTarget.select()} /></label>
-    <p className="draft-calendar-guide-status" role="status">{status}</p>
   </dialog>
 }

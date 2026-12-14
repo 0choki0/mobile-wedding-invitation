@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { useDraftToast } from './useDraftToast'
 
 export default function DraftBgm({ src, autoStart = false }: { src: string; autoStart?: boolean }) {
   const audio = useRef<HTMLAudioElement>(null)
@@ -6,7 +7,7 @@ export default function DraftBgm({ src, autoStart = false }: { src: string; auto
   const userPaused = useRef(false)
   const [enabled, setEnabled] = useState(false)
   const [pending, setPending] = useState(false)
-  const [message, setMessage] = useState('')
+  const setMessage = useDraftToast()
 
   const stop = useCallback(() => {
     attempt.current += 1
@@ -19,7 +20,6 @@ export default function DraftBgm({ src, autoStart = false }: { src: string; auto
     const player = audio.current
     if (!player || document.hidden) return
     const id = ++attempt.current
-    setMessage('')
     setPending(true)
     try { await player.play() }
     catch (error) {
@@ -30,7 +30,7 @@ export default function DraftBgm({ src, autoStart = false }: { src: string; auto
         : '음악을 재생하지 못했어요. 잠시 후 다시 눌러주세요.')
     }
     finally { if (id === attempt.current) setPending(false) }
-  }, [])
+  }, [setMessage])
 
   useEffect(() => {
     const player = audio.current
@@ -48,7 +48,6 @@ export default function DraftBgm({ src, autoStart = false }: { src: string; auto
     if (!audio.current) return
     if (pending || !audio.current.paused) {
       userPaused.current = true
-      setMessage('')
       stop()
     } else {
       userPaused.current = false
@@ -57,7 +56,7 @@ export default function DraftBgm({ src, autoStart = false }: { src: string; auto
   }
 
   return <div className="draft-bgm">
-    <audio ref={audio} src={src} loop preload="none" onPlaying={() => { setEnabled(true); setPending(false); setMessage('') }} onPause={() => setEnabled(false)} onError={() => { stop(); setMessage('음악을 불러오지 못했어요. 잠시 후 다시 눌러주세요.') }} />
+    <audio ref={audio} src={src} loop preload="none" onPlaying={() => { setEnabled(true); setPending(false) }} onPause={() => setEnabled(false)} onError={() => { stop(); setMessage('음악을 불러오지 못했어요. 잠시 후 다시 눌러주세요.') }} />
     {/* Keep both filter properties out of CSS minification, which merges aliases. */}
     <button type="button" className="draft-bgm-toggle" role="switch" aria-label="배경음악" aria-checked={enabled} aria-busy={pending} onClick={toggle}>
       <span className="draft-bgm-glass" style={{ backdropFilter: 'blur(10px) saturate(140%)', WebkitBackdropFilter: 'blur(10px) saturate(140%)' }} aria-hidden="true">
@@ -65,6 +64,5 @@ export default function DraftBgm({ src, autoStart = false }: { src: string; auto
       <span className="draft-bgm-track" aria-hidden="true"><span /></span>
       </span>
     </button>
-    <span className="draft-bgm-status" role="status">{message}</span>
   </div>
 }

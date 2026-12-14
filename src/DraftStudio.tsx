@@ -3,6 +3,7 @@ import type { CSSProperties, PointerEvent as ReactPointerEvent, SyntheticEvent }
 import DraftLettering from './DraftLettering'
 import DraftMap from './DraftMap'
 import DraftShare from './DraftShare'
+import { DraftToastProvider } from './DraftToast'
 import { galleryPhotos, galleryStartingAt } from './draftGallery'
 import { coverMotion } from './coverMotion'
 import { useReducedMotion } from './useReducedMotion'
@@ -425,6 +426,7 @@ export default function DraftStudio({ variant }: { variant?: InvitationVariant }
   </div>
 
   return <main className={`draft-studio ${preview ? 'is-preview' : ''} ${published ? 'is-published' : ''} ${variant === 'a' || variant === 'b' ? 'is-large-type' : ''}`} data-invitation-variant={variant} style={{ '--draft-paper': config.palette.background, '--draft-blue': config.palette.blue, '--draft-pink': config.palette.pink } as CSSProperties}>
+    <DraftToastProvider>
     {!preview && <>
       <header className="draft-header">
         <a href={`${import.meta.env.BASE_URL}design-lab/`}>← DESIGN LAB</a>
@@ -545,11 +547,6 @@ export default function DraftStudio({ variant }: { variant?: InvitationVariant }
             </section>
             <DraftShare variant={variant} />
             <footer className="draft-poster-footer"><span className="draft-footer-verse">{copy.footerLabel}</span><strong>{copy.footerTitle}</strong><span>{copy.footerNote}</span>{editCopy('footer')}
-              {musicEnabled && <details className="draft-music-credit">
-                <summary>음악 출처</summary>
-                <p><a href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400037" target="_blank" rel="noopener noreferrer">Carefree — Kevin MacLeod (incompetech.com)</a><br />
-                  Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · 원본 음원, 편집 없음</p>
-              </details>}
             </footer>
           </div>
         </article>
@@ -576,5 +573,6 @@ export default function DraftStudio({ variant }: { variant?: InvitationVariant }
         {(['previous', 'next'] as const).filter(direction => lightbox !== null && (direction === 'previous' ? lightbox > 1 : lightbox < galleryPhotos.length)).map(direction => <button key={direction} className={`draft-lightbox-arrow is-${direction}`} aria-label={direction === 'previous' ? '이전 사진' : '다음 사진'} style={{ backdropFilter:'blur(2px)', WebkitBackdropFilter:'blur(2px)' }} onClick={() => changePhoto(direction === 'previous' ? -1 : 1)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={direction === 'previous' ? 'm14 5-7 7 7 7' : 'm10 5 7 7-7 7'} /></svg></button>)}
       </div>
     </dialog>
+    </DraftToastProvider>
   </main>
 }

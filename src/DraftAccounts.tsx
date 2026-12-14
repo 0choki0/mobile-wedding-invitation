@@ -1,9 +1,10 @@
 import { useId, useState } from 'react'
+import { useDraftToast } from './useDraftToast'
 import type { DraftCopy } from './draftCopy'
 
 export default function DraftAccounts({ copy, familyFirst = false }: { copy: DraftCopy; familyFirst?: boolean }) {
   const [expanded, setExpanded] = useState<Record<string, boolean>>({})
-  const [status, setStatus] = useState('')
+  const setStatus = useDraftToast()
   const copyNumber = async (number: string) => {
     try {
       await navigator.clipboard.writeText(number)
@@ -40,6 +41,6 @@ export default function DraftAccounts({ copy, familyFirst = false }: { copy: Dra
         </li>)}</ul></div>
       </div>
     </div>)}
-    <p className="draft-account-status" role="status">{status || '계좌번호를 누르면 복사됩니다.'}</p>
+    <p className="draft-account-status">계좌번호를 누르면 복사됩니다.</p>
   </div>
 }

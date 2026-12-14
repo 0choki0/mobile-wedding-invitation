@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { useDraftToast } from './useDraftToast'
 import type { InvitationVariant } from './invitationVariants'
 import { invitationShare } from './invitationShare'
 import { kakaoKey, loadKakaoShare } from './kakaoShare'
@@ -7,14 +8,9 @@ export default function DraftShare({ variant }: { variant?: InvitationVariant })
   const share = invitationShare(variant)
   const section = useRef<HTMLElement>(null)
   const [ready, setReady] = useState(false)
-  const [status, setStatus] = useState('')
+  const setStatus = useDraftToast()
   const [manual, setManual] = useState(false)
   const [busy, setBusy] = useState(false)
-  useEffect(() => {
-    if (!status) return
-    const timer = window.setTimeout(() => setStatus(''), 4500)
-    return () => window.clearTimeout(timer)
-  }, [status])
   useEffect(() => {
     if (!kakaoKey || !section.current) return
     let active = true
@@ -74,7 +70,6 @@ export default function DraftShare({ variant }: { variant?: InvitationVariant })
         <span>{kakaoKey ? '카카오톡으로 공유' : '청첩장 공유하기'}</span>
       </button>
     </div>
-    <p className="draft-share-status" role="status">{status}</p>
     {manual && <input className="draft-share-url" aria-label="복사할 청첩장 링크" readOnly value={share.url} onFocus={event => event.currentTarget.select()} onClick={event => event.currentTarget.select()} />}
   </section>
 }

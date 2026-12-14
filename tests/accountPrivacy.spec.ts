@@ -21,7 +21,7 @@ test('accounts can be copied, edited and saved without masking', async ({ page, 
   await page.getByRole('button', { name: '신랑측 계좌 안내', exact: true }).click()
   await expect(page.locator('.groom .draft-account-number').first()).toHaveText(defaults.copy.groomAccountNumber)
   await page.locator('.groom .draft-account-copy').first().click()
-  await expect(page.locator('.draft-account-status')).toHaveText('계좌번호를 복사했어요.')
+  await expect(page.locator('.draft-toast')).toHaveText('계좌번호를 복사했어요.')
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(defaults.copy.groomAccountNumber)
   await page.locator('#edit-accounts summary').click()
   await page.getByLabel('마음 전하실 곳 · 신랑측 1 · 계좌번호', { exact: true }).fill('123456-789012')

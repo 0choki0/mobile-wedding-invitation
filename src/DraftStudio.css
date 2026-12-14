@@ -190,17 +190,13 @@
 .draft-share-actions button:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
 .draft-share-actions button:disabled { opacity:.6; cursor:wait; }
 .draft-share-actions svg { width:19px; height:19px; flex:none; }
-.draft-share-status { position:fixed; z-index:40; left:50%; bottom:max(24px,env(safe-area-inset-bottom)); transform:translateX(-50%); width:max-content; max-width:calc(100vw - 40px); margin:0; padding:10px 16px; border:1px solid color-mix(in srgb,var(--draft-blue) 20%,transparent); border-radius:8px; background:var(--draft-paper); color:var(--draft-blue); box-shadow:0 3px 16px #17283a18; text-align:center; font-size:12px; line-height:1.6; word-break:keep-all; pointer-events:none; }
-.draft-share-status:empty { display:none; }
+.draft-studio .draft-toast, .draft-studio dialog.draft-calendar-guide .draft-toast { position:fixed; z-index:40; left:50%; bottom:max(24px,env(safe-area-inset-bottom)); transform:translateX(-50%); width:max-content; max-width:calc(100vw - 40px); margin:0; padding:10px 16px; border:1px solid color-mix(in srgb,var(--draft-blue) 20%,transparent); border-radius:8px; background:var(--draft-paper); color:var(--draft-blue); box-shadow:0 3px 16px #17283a18; text-align:center; font-size:12px; line-height:1.6; word-break:keep-all; pointer-events:none; }
+.draft-studio .draft-toast:empty { display:none; }
 .draft-share-url { display:block; width:100%; margin-top:8px; padding:10px; border:1px solid currentColor; border-radius:4px; color:inherit; background:transparent; font-size:13px; }
 .is-large-type .draft-share-actions button { font-size:17px; }
-.is-large-type .draft-share-status { font-size:15px; }
+.is-large-type .draft-toast, .is-large-type dialog.draft-calendar-guide .draft-toast { font-size:15px; }
 .draft-poster-footer { padding:44px 20px; background:var(--draft-blue); color:var(--draft-paper); text-align:center; }.draft-poster-footer span { display:block; font-size:8px; letter-spacing:.23em; }.draft-poster-footer strong { display:block; font:italic 37px/1.3 Georgia,serif; margin:17px 0 24px; font-weight:normal; }
-.draft-music-credit { margin-top:20px; font-size:10px; line-height:1.8; }
 .draft-poster-footer .draft-footer-verse { margin:0 auto 32px; font-size:15px; line-height:1.9; letter-spacing:-.025em; word-break:keep-all; }
-.draft-music-credit summary { cursor:pointer; width:fit-content; margin:auto; color:color-mix(in srgb,var(--draft-paper) 75%,transparent); }
-.draft-music-credit p { margin:10px 0 0; }
-.draft-music-credit a { text-decoration:underline; text-underline-offset:3px; }
 .draft-bottom-note { font-size:10px; text-align:center; color:#74806f; line-height:1.8; margin:22px 0; }
 .is-preview .draft-workspace { display:block; max-width:none; padding:0; }.is-preview .draft-preview-column { max-width:none; }.is-preview .draft-invitation { max-width:480px; }.is-preview .draft-stage { height:100svh; min-height:480px; }.is-preview { background:#dcded7; }
 .draft-preview-controls { position:fixed; z-index:10; top:max(12px,env(safe-area-inset-top)); right:16px; display:flex; gap:6px; }.draft-preview-controls button { padding:9px 12px; font-size:10px; background:#fffffff0; border-radius:24px; }
@@ -307,7 +303,6 @@ html.draft-preview-page body { background:transparent; }
 .draft-studio .draft-calendar-guide-copy { width:100%; min-height:48px; margin-top:8px; background:var(--draft-blue); color:var(--draft-paper); border:0; font-size:16px; }
 .draft-calendar-guide-url { display:block; margin-top:16px; font-size:13px; }
 .draft-calendar-guide-url input { display:block; width:100%; min-width:0; padding:10px; margin-top:6px; border:1px solid #274d8540; border-radius:5px; color:var(--draft-blue); background:transparent; font-size:16px; user-select:text; }
-.draft-studio dialog.draft-calendar-guide .draft-calendar-guide-status { margin-bottom:0; font-size:14px; }
 .is-large-type dialog.draft-calendar-guide :is(p,ol) { font-size:18px; }
 .is-large-type .draft-calendar-guide-copy { font-size:18px; }
 .draft-shuttle-modal header { display:flex; align-items:center; min-height:60px; padding:8px 60px 8px 18px; }
@@ -344,7 +339,6 @@ html.draft-preview-page body { background:transparent; }
 .draft-bgm-track>span { position:absolute; left:3px; top:3px; width:12px; height:12px; border-radius:50%; background:#FFF9EA; box-shadow:0 1px 3px #10232c30; transition:transform .2s ease,background .2s ease; }
 .draft-bgm-toggle[aria-checked=true] .draft-bgm-track { background:#fff9ea66; }
 .draft-bgm-toggle[aria-checked=true] .draft-bgm-track>span { transform:translateX(10px); background:#fff; }
-.draft-bgm-status { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 .is-preview .draft-preview-controls { right:calc(max(12px,env(safe-area-inset-right)) + 68px); }
 @media (prefers-reduced-motion:reduce) { .draft-scroll-note { animation:none; } }
 @media (prefers-reduced-motion:reduce) { .draft-bgm-track,.draft-bgm-track>span { transition:none; } }
