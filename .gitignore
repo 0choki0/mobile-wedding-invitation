@@ -26,3 +26,9 @@ playwright-report/
 *.njsproj
 *.sln
 *.sw?
+
+# Private workroom state, credentials and generated previews
+/.workroom/
+.env
+.env.*
+!.env.example
