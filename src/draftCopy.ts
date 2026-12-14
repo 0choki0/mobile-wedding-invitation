@@ -55,7 +55,7 @@ export const copyDefaults = {
   "groomFamily2Number": "",
   "brideAccountName": "전예슬",
   "brideAccountBank": "카카오뱅크",
-  "brideAccountNumber": "3333049175496",
+  "brideAccountNumber": "3333-04-9175496",
   "footerLabel": "에베소서 5:31–32 · Ephesians 5:31–32",
   "footerTitle": "Better, together.",
   "footerNote": "OUR WEDDING INVITATION",
