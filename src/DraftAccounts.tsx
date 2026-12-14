@@ -18,9 +18,14 @@ export default function DraftAccounts({ copy, familyFirst = false }: { copy: Dra
       [copy.groomFamily1Name, copy.groomFamily1Bank, copy.groomFamily1Number],
       [copy.groomFamily2Name, copy.groomFamily2Bank, copy.groomFamily2Number],
   ]
+  const brideAccounts = [
+    [copy.brideAccountName, copy.brideAccountBank, copy.brideAccountNumber],
+    [copy.brideFamily1Name, copy.brideFamily1Bank, copy.brideFamily1Number],
+    [copy.brideFamily2Name, copy.brideFamily2Bank, copy.brideFamily2Number],
+  ]
   const groups = [
     { label: '신랑측', side: 'groom', accounts: familyFirst ? [groomAccounts[1], groomAccounts[2], groomAccounts[0]] : groomAccounts },
-    { label: '신부측', side: 'bride', accounts: [[copy.brideAccountName, copy.brideAccountBank, copy.brideAccountNumber]] },
+    { label: '신부측', side: 'bride', accounts: familyFirst ? [brideAccounts[1], brideAccounts[2], brideAccounts[0]] : brideAccounts },
   ]
   return <div className="draft-accounts">
     {groups.filter(group => group.accounts.some(([, , number]) => number.trim())).map(({ label, side, accounts }) => <div key={side} className={`draft-account-group ${side} ${expanded[side] ? 'is-open' : ''}`}>

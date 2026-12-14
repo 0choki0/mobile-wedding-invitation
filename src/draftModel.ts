@@ -10,7 +10,7 @@ export type DraftConfig = {
   palette: { background: string; blue: string; pink: string }
   copy: DraftCopy
 }
-export const storageKey = 'wedding-template-v1'
+export const storageKey = 'wedding-junho-yeseul-v1'
 export const defaults: DraftConfig = {
   version: 1,
   // Approved snapshot exported from Zen on 2026-09-25; percentages stay exact.

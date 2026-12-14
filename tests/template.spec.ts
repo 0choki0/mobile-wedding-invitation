@@ -1,17 +1,20 @@
 import { test, expect } from '@playwright/test'
-import { defaults, parseConfig } from '../src/draftModel'
+import { defaults, parseConfig, storageKey } from '../src/draftModel'
 import { createWeddingCalendar } from '../src/draftCalendarFile'
 
+const blank = { ...defaults, copy: { ...defaults.copy, ceremonyDate:'', ceremonyTime:'', ceremonyEndTime:'', venueAddress:'000시 000구 000로 00' } }
+
 test('blank dates round-trip and only configured dates create a calendar', () => {
-  expect(parseConfig(defaults).copy.ceremonyDate).toBe('')
-  expect(createWeddingCalendar(defaults.copy)).toBeNull()
+  expect(parseConfig(blank).copy.ceremonyDate).toBe('')
+  expect(createWeddingCalendar(blank.copy)).toBeNull()
   const copy = { ...defaults.copy, ceremonyDate: '2028-02-29', ceremonyTime: '12:00', ceremonyEndTime: '13:00' }
   expect(createWeddingCalendar(copy)).toContain('DTSTART:20280229T030000Z')
-  expect(createWeddingCalendar(copy)).toContain('SUMMARY:000 ♥ 000 결혼식')
+  expect(createWeddingCalendar(copy)).toContain('SUMMARY:이준호 ♥ 전예슬 결혼식')
   expect(() => parseConfig({ ...defaults, copy: { ...copy, ceremonyDate: '2028-02-30' } })).toThrow()
 })
 
 test('blank invitation retains example directions without a calendar and dates can be entered and cleared', async ({ page }) => {
+  await page.addInitScript(({key,value}) => { if (!localStorage.getItem(key)) localStorage.setItem(key,JSON.stringify(value)) },{key:storageKey,value:blank})
   await page.goto('draft/')
   await expect(page.locator('.draft-date-text')).toContainText('0000년 00월 00일')
   await expect(page.locator('.draft-location-map')).toContainText('예시 지도')

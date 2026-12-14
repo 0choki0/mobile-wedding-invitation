@@ -104,7 +104,7 @@ export default function DraftStudio({ variant }: { variant?: InvitationVariant }
   const copy = config.copy
   const coverScrollLocked = preview && (phase !== 'main' || (motion.waitForMainLetters && !mainLetteringReady && !fontError))
   const introReady = mainReady && (!motion.waitForIntroLetters || !!outlines || fontError)
-  const [ceremonyDay, ceremonyHour] = (ceremonyLabel(copy.ceremonyDate, copy.ceremonyTime) || copy.dateText).split('\n')
+  const [ceremonyDay, ceremonyHour] = (ceremonyLabel(copy.ceremonyDate, copy.ceremonyTime) || '0000년 00월 00일\n시간 미정').split('\n')
   const mapQuery = encodeURIComponent(copy.venueAddress.includes('000') ? '더링크호텔' : `${copy.venueName} ${copy.venueAddress}`)
   useEffect(() => { document.title = published ? `${copy.groom} ♥ ${copy.bride} 결혼합니다` : preview ? 'Our invitation — 미리보기' : 'Our invitation — 초안 스튜디오' }, [published, copy.groom, copy.bride, preview])
 
@@ -512,7 +512,7 @@ export default function DraftStudio({ variant }: { variant?: InvitationVariant }
           <div className="draft-poster-body" id="draft-body" inert={coverScrollLocked}>
             <div className="draft-ticker"><span>{copy.tickerLeft}</span><b><DraftTickerAsterisk /></b><span>{copy.tickerRight}</span><b><DraftTickerAsterisk /></b></div>
             <section className="draft-poster-section draft-greeting">
-              <div className="draft-section-index">01 <span>{copy.greetingLabel}</span></div><h2>{copy.greetingTitle}<em>{copy.greetingAccent}</em></h2><div className="draft-flower" aria-hidden="true"><DraftAsterisk /></div><p>{copy.greetingMessage}</p><p>{copy.greetingInvite}</p><div className="draft-couple"><span><small>{copy.groomParents}</small><strong>{copy.groom}</strong></span><i aria-hidden="true">&</i><span><small>{copy.brideParents}</small><strong>{copy.bride}</strong></span></div>{editCopy('greeting')}
+              <div className="draft-section-index">01 <span>{copy.greetingLabel}</span></div><h2>{copy.greetingTitle}<em>{copy.greetingAccent}</em></h2><div className="draft-flower" aria-hidden="true"><DraftAsterisk /></div>{(copy.scriptureKorean || copy.scriptureEnglish) && <div className="draft-scripture">{copy.scriptureKorean && <blockquote lang="ko"><p>{copy.scriptureKorean}</p><cite>에베소서 5:31–32 · 우리말성경</cite></blockquote>}{copy.scriptureEnglish && <blockquote lang="en"><p>{copy.scriptureEnglish}</p><cite>Ephesians 5:31–32 · ESV</cite></blockquote>}</div>}{copy.greetingMessage && <p>{copy.greetingMessage}</p>}<p>{copy.greetingInvite}</p><div className="draft-couple"><span><small>{copy.groomParents}</small><strong>{copy.groom}</strong></span><i aria-hidden="true">&</i><span><small>{copy.brideParents}</small><strong>{copy.bride}</strong></span></div>{editCopy('greeting')}
             </section>
             <section className="draft-poster-section draft-date">
               <div className="draft-section-index">02 <span>{copy.dateLabel}</span></div>
@@ -533,12 +533,12 @@ export default function DraftStudio({ variant }: { variant?: InvitationVariant }
               {editCopy('gallery')}
             </section>
             <section className="draft-poster-section draft-location">
-              <div className="draft-section-index">04 <span>{copy.locationLabel}</span></div><h2>{copy.locationTitle}</h2><div className="draft-location-card"><div className="draft-location-title"><strong>{copy.venueName}</strong><span className="draft-location-hall">{copy.venueHall}</span><span className="draft-location-arrow" aria-hidden="true">↗</span></div><address>{copy.venueAddress}{copy.transitStop && <span className="draft-transit-stop">({copy.transitStop})</span>}</address></div><DraftMap address={copy.venueAddress} />
+              <div className="draft-section-index">04 <span>{copy.locationLabel}</span></div><h2>{copy.locationTitle}</h2><div className="draft-location-card"><div className="draft-location-title"><strong>{copy.venueName}</strong><span className="draft-location-hall">{copy.venueHall}</span><span className="draft-location-arrow" aria-hidden="true">↗</span></div><address>{copy.venueAddress}{copy.transitStop && <span className="draft-transit-stop">({copy.transitStop})</span>}</address></div><DraftMap address={copy.venueAddress} venue={copy.venueName} transit={copy.transitStop} />
               <nav className="draft-map-links" aria-label="예식장 지도 및 교통 안내">
                 <a href={`https://map.naver.com/p/search/${mapQuery}`} target="_blank" rel="noopener noreferrer"><img src="https://ssl.pstatic.net/static/maps/assets/icons/apple-icon-180x180.png" width="22" height="22" alt="" loading="lazy" />네이버지도 ↗</a>
                 <a href={`https://map.kakao.com/link/search/${mapQuery}`} target="_blank" rel="noopener noreferrer"><img src="https://map.kakao.com/favicon.ico" width="22" height="22" alt="" loading="lazy" />카카오맵 ↗</a>
-                <DraftDirections />
-              </nav>{copy.transport && <p className="draft-transport">{copy.transport}</p>}{editCopy('location')}
+                {copy.venueAddress.includes('000') && <DraftDirections />}
+              </nav>{copy.venuePhone && <a className="draft-venue-phone" href={'tel:' + copy.venuePhone.replace(/[^+\d]/g, '')}>예식장 문의 · {copy.venuePhone}</a>}{copy.transport && <p className="draft-transport">{copy.transport}</p>}{editCopy('location')}
             </section>
             <section className="draft-poster-section draft-accounts-section">
               <div className="draft-section-index">05 <span>{copy.accountsLabel}</span></div><h2>{copy.accountsTitle}</h2><p>{copy.accountsMessage}</p><DraftAccounts copy={copy} familyFirst={variant === 'a' || variant === 'b'} />{editCopy('accounts')}

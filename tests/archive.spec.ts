@@ -2,7 +2,6 @@ import { test, expect } from '@playwright/test'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { galleryPhotos } from '../src/draftGallery'
-import { exampleAccount } from '../src/accountPrivacy'
 
 const manifest = JSON.parse(readFileSync('docs/illustration-assets.json', 'utf8')) as { assets: Record<string, string> }
 
@@ -22,8 +21,8 @@ for (const edition of ['main', 'a', 'b']) {
     await expect(page.locator('.draft-intro-layer')).toHaveCount(0)
     await page.getByRole('button', { name: '신랑측 계좌 안내', exact: true }).click()
     await page.getByRole('button', { name: '신부측 계좌 안내', exact: true }).click()
-    await expect(page.locator('.draft-account-number')).toHaveText(Array(edition === 'main' ? 2 : 4).fill(exampleAccount))
-    await expect(page.getByRole('button', { name: /계좌번호 복사/ })).toHaveCount(edition === 'main' ? 2 : 4)
+    await expect(page.locator('.draft-account-number')).toHaveText(edition === 'main' ? ['313502-04-159419','246240-06-9376','3333049175496','115-02-221870','205103-56-056736'] : ['246240-06-9376','313502-04-159419','115-02-221870','205103-56-056736','3333049175496'])
+    await expect(page.getByRole('button', { name: /계좌번호 복사/ })).toHaveCount(5)
     await expect(page.locator('.draft-account-status')).toContainText('복사')
     await page.getByRole('button', { name: '1번 사진 보기', exact: true }).click()
     await expect(page.locator('.draft-lightbox-slide img')).toHaveCount(27)
