@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { InvitationVariant } from './invitationVariants'
 import { invitationShare } from './invitationShare'
+import { copyText } from './copyText'
 import { kakaoKey, loadKakaoShare } from './kakaoShare'
 
 export default function DraftShare({ variant }: { variant?: InvitationVariant }) {
@@ -28,14 +29,9 @@ export default function DraftShare({ variant }: { variant?: InvitationVariant })
   }, [])
 
   const copyLink = async () => {
-    try {
-      await navigator.clipboard.writeText(share.url)
-      setManual(false)
-      setStatus('청첩장 링크를 복사했어요.')
-    } catch {
-      setManual(true)
-      setStatus('아래 주소를 선택해 복사해주세요.')
-    }
+    const copied = await copyText(share.url)
+    setManual(!copied)
+    setStatus(copied ? '청첩장 링크를 복사했어요.' : '아래 주소를 선택해 복사해주세요.')
   }
   const shareLink = async () => {
     if (busy) return
