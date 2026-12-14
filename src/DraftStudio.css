@@ -348,3 +348,24 @@ html.draft-preview-page body { background:transparent; }
 .is-preview .draft-preview-controls { right:calc(max(12px,env(safe-area-inset-right)) + 68px); }
 @media (prefers-reduced-motion:reduce) { .draft-scroll-note { animation:none; } }
 @media (prefers-reduced-motion:reduce) { .draft-bgm-track,.draft-bgm-track>span { transition:none; } }
+
+/* Personal invitation: scripture, destination and readable account rows. */
+.draft-scripture { margin:26px 0 34px; }
+.draft-scripture blockquote { margin:0; text-align:left; }
+.draft-scripture blockquote+blockquote { margin-top:26px; padding-top:24px; border-top:1px solid color-mix(in srgb,var(--draft-blue) 15%,transparent); }
+.draft-scripture p { margin:0; font-size:15px; line-height:1.95; white-space:pre-line; word-break:keep-all; overflow-wrap:anywhere; }
+.draft-scripture blockquote[lang=en] p { font-size:14px; line-height:1.8; word-break:normal; }
+.draft-scripture cite { display:block; margin-top:12px; font-size:11px; line-height:1.6; font-style:normal; opacity:.72; }
+.draft-location-destination a { display:flex; min-height:200px; flex-direction:column; align-items:center; justify-content:center; gap:12px; padding:24px 18px; text-align:center; color:var(--draft-blue); text-decoration:none; background:color-mix(in srgb,var(--draft-blue) 5%,var(--draft-paper)); }
+.draft-location-destination strong { font-size:17px; word-break:keep-all; }
+.draft-location-destination span { font-size:12px; line-height:1.8; }
+.draft-location-destination em { font-size:12px; font-style:normal; color:var(--draft-pink); }
+.draft-venue-phone { display:block; margin:16px 0; font-size:14px; line-height:1.8; color:var(--draft-blue); }
+.draft-studio .draft-transport { white-space:pre-line; text-align:left; line-height:1.9; overflow-wrap:anywhere; }
+.draft-studio .draft-accounts ul,.draft-studio .draft-accounts li { display:block; }
+.draft-studio .draft-accounts .draft-account-copy { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:6px 10px; white-space:normal; padding:14px 0; }
+.draft-account-copy>strong { grid-column:1; grid-row:1; }
+.draft-account-copy>.draft-account-bank { grid-column:2; grid-row:1; justify-self:end; }
+.draft-account-copy>.draft-account-identity { grid-column:1 / -1; grid-row:1; display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+.draft-account-copy>.draft-account-number { grid-column:1; grid-row:2; min-width:0; overflow-wrap:anywhere; }
+.draft-account-copy>.draft-account-copy-icon { grid-column:2; grid-row:2; justify-self:end; }
