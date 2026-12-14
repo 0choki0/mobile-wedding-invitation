@@ -32,7 +32,7 @@ test('sharing buttons have equal vertical spacing even after copying', async ({ 
     return {top:buttons.top-outer.top,bottom:outer.bottom-buttons.bottom}
   })
   expect(spacing).toEqual({top:30,bottom:30})
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(invitationShare('b').url)
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(await page.locator('meta[property="og:url"]').getAttribute('content'))
 })
 
 test('mobile copy notifications share one bottom toast and restart its timer', async ({ page, context }) => {

@@ -1,3 +1,2 @@
-// Kevin MacLeod — Carefree, CC BY 4.0. Attribution is in the invitation footer
-// and public/audio/README.md. Keep the project Pages base path intact.
-export const draftMusicSrc = `${import.meta.env.BASE_URL}audio/carefree-kevin-macleod.mp3`
+// User-uploaded background audio. Preserve the project Pages base path.
+export const draftMusicSrc = `${import.meta.env.BASE_URL}audio/carefree-kevin-macleod.mp3?v=258af71cde042382a1d859bf3818817c4425c0c4a78a9b3cdbcc08a81b2e2256`

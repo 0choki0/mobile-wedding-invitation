@@ -22,6 +22,16 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Verify latest customer edits are included
+        run: |
+          git fetch origin workroom-source:refs/remotes/origin/workroom-source
+          if ! git merge-base --is-ancestor origin/workroom-source HEAD; then
+            echo "Customer edits are newer than main. Merge workroom-source before deploying."
+            exit 1
+          fi
 
       - name: Set up Node
         uses: actions/setup-node@v6

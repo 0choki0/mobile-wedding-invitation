@@ -34,3 +34,5 @@ or commercial reuse. SVG conversion does not change the source license.
 
 Regenerate images with node scripts/prepare-draft.mjs. To regenerate lettering,
 provide a locally obtained Blackrush.ttf path as the optional first argument.
+
+2026-12-14: The customer supplied the currently published venue-directions.webp (1600 × 1007); it is displayed without stretching. The customer also supplied the real wedding photo used for the three share cards. Share cards are prepared at 1200 × 600 using the top of the original image, without changing faces or applying generative edits.

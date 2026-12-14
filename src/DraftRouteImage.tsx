@@ -63,8 +63,8 @@ export default function DraftRouteImage() {
       if (event.key === 'ArrowDown') next.y -= 50
       update(next)
     }}>
-    <img src={`${import.meta.env.BASE_URL}images/draft/venue-directions.webp`} width="1327" height="2200" draggable={false}
-      style={{ transform:`translate(${view.x}px,${view.y}px) scale(${view.scale})` }}
-      alt="더링크호텔서울 오시는 길. 신도림역 1번 출구 셔틀버스 탑승 위치, 주변 약도, 자가용·지하철·버스 이용 안내" />
+    <img onLoad={event => { const image = event.currentTarget; if (frame.current) frame.current.style.aspectRatio = image.naturalWidth + ' / ' + image.naturalHeight }} src={`${import.meta.env.BASE_URL}images/draft/venue-directions.webp?v=85331eee2450d2e3b7e2881b00779951cc96a0df6f9065071564e685be1778bd`} draggable={false}
+      style={{ width:'100%', height:'auto', transform:`translate(${view.x}px,${view.y}px) scale(${view.scale})` }}
+      alt="예식장 찾아오는 길 약도" />
   </div>
 }

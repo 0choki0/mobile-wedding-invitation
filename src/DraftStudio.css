@@ -314,8 +314,8 @@ html.draft-preview-page body { background:transparent; }
 .draft-shuttle-modal footer span { color:#aab1b9; }
 .draft-shuttle-modal footer a { text-decoration:underline; text-underline-offset:3px; }
 .draft-shuttle-modal.is-map { width:min(94vw,calc((100dvh - 32px)*1327/2200),720px); border:0; border-radius:3px; overflow:hidden; background:transparent; }
-.draft-route-image { width:100%; aspect-ratio:1327/2200; overflow:hidden; background:#fff; touch-action:none; user-select:none; -webkit-user-select:none; }
-.draft-route-image img { display:block; width:100%; height:100%; max-width:none; transform-origin:center; pointer-events:none; will-change:transform; }
+.draft-route-image { width:100%; aspect-ratio:auto; overflow:hidden; background:#fff; touch-action:none; user-select:none; -webkit-user-select:none; }
+.draft-route-image img { display:block; width:100%; height:auto; object-fit:contain; max-width:none; transform-origin:center; pointer-events:none; will-change:transform; }
 @media (max-width:380px) { .draft-header { padding-inline:12px; }.draft-mode-switch { gap:7px; }.draft-mode-switch>span { display:none; }.draft-mode-switch .draft-primary { padding:11px 14px; } }
 @media (max-width:380px) { .draft-accounts-section { padding-inline:12px; }.draft-account-group ul { padding-inline:6px; }.draft-studio .draft-account-copy { gap:3px; }.draft-couple { font-size:24px; gap:8px; } }
 @media (max-width:380px) { .draft-studio:not(.is-preview) .draft-preview-column { width:calc(100% + 32px); max-width:none; margin-inline:-16px; }.draft-studio:not(.is-preview) .draft-canvas-caption { padding-inline:12px; } }
@@ -363,3 +363,19 @@ html.draft-preview-page body { background:transparent; }
 .draft-account-copy>.draft-account-identity { grid-column:1 / -1; grid-row:1; display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
 .draft-account-copy>.draft-account-number { grid-column:1; grid-row:2; min-width:0; overflow-wrap:anywhere; }
 .draft-account-copy>.draft-account-copy-icon { grid-column:2; grid-row:2; justify-self:end; }
+
+/* Touch to tuck the schedule away; pull the edge tab left to reopen it. */
+.draft-event-float { padding:0; pointer-events:auto; transition:width .2s ease,right .2s ease,opacity .25s ease,visibility .25s ease; }
+.draft-studio .draft-event-float-toggle,.draft-studio .draft-event-float-toggle:hover:not(:disabled) { display:block; width:100%; min-height:44px; padding:8px 4px; border:0; border-radius:inherit; background:transparent; color:inherit; font:inherit; text-align:center; text-shadow:inherit; touch-action:pan-y; cursor:pointer; }
+.draft-event-float-toggle:focus-visible { outline:2px solid #fff9ea; outline-offset:3px; }
+.draft-event-close-hint { display:block; margin-top:7px; font-size:9px; line-height:1.5; opacity:.8; }
+.draft-event-float.is-collapsed { width:32px; right:0; border-radius:12px 0 0 12px; }
+.draft-studio .is-collapsed .draft-event-float-toggle { width:44px; margin-left:-12px; padding:12px 0 12px 12px; min-height:84px; }
+.draft-event-peek { display:flex; flex-direction:column; align-items:center; gap:6px; font-size:11px; line-height:1.4; }
+.draft-event-peek>span { writing-mode:vertical-rl; letter-spacing:.2em; }
+@media (prefers-reduced-motion:reduce) { .draft-event-float { transition:none; } }
+
+/* Place the schedule directly below the music control; keep it visible at the calendar. */
+.draft-event-float { left:auto; right:max(12px,env(safe-area-inset-right)); top:calc(max(4px,env(safe-area-inset-top)) + 54px); transform:none; }
+.draft-event-float.is-collapsed { left:auto; right:0; border-radius:12px 0 0 12px; }
+.draft-studio .is-collapsed .draft-event-float-toggle { margin-left:-12px; margin-right:0; padding:12px 0 12px 12px; }
