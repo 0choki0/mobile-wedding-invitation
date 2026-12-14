@@ -1,10 +1,15 @@
-import { useId, useState } from 'react'
+import { useEffect, useId, useState } from 'react'
 import type { DraftCopy } from './draftCopy'
 import { copyText } from './copyText'
 
 export default function DraftAccounts({ copy, familyFirst = false }: { copy: DraftCopy; familyFirst?: boolean }) {
   const [expanded, setExpanded] = useState<Record<string, boolean>>({})
   const [status, setStatus] = useState('')
+  useEffect(() => {
+    if (!status) return
+    const timer = window.setTimeout(() => setStatus(''), 4500)
+    return () => window.clearTimeout(timer)
+  }, [status])
   const copyNumber = async (number: string) => {
     const copied = await copyText(number)
     setStatus(copied ? '계좌번호를 복사했어요.' : '계좌번호를 복사하지 못했어요. 번호를 길게 눌러 복사해주세요.')
@@ -37,6 +42,7 @@ export default function DraftAccounts({ copy, familyFirst = false }: { copy: Dra
         </li>)}</ul></div>
       </div>
     </div>)}
-    <p className="draft-account-status" role="status">{status || '계좌번호를 누르면 복사됩니다.'}</p>
+    <p className="draft-account-hint">계좌번호를 누르면 복사됩니다.</p>
+    <p className="draft-account-status" role="status">{status}</p>
   </div>
 }

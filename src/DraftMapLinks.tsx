@@ -1,9 +1,14 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { copyText } from './copyText'
 
 export default function DraftMapLinks({ venue, address }: { venue: string; address: string }) {
   const [status, setStatus] = useState('')
   const query = encodeURIComponent(venue + ' ' + address)
+  useEffect(() => {
+    if (!status) return
+    const timer = window.setTimeout(() => setStatus(''), 4500)
+    return () => window.clearTimeout(timer)
+  }, [status])
   const copyAddress = async () => {
     const copied = await copyText(address)
     setStatus(copied ? '주소를 복사했어요.' : '주소를 복사하지 못했어요. 주소를 길게 눌러 복사해주세요.')
