@@ -537,7 +537,7 @@ export default function DraftStudio({ variant }: { variant?: InvitationVariant }
               <nav className="draft-map-links" aria-label="예식장 지도 및 교통 안내">
                 <a href={`https://map.naver.com/p/search/${mapQuery}`} target="_blank" rel="noopener noreferrer"><img src="https://ssl.pstatic.net/static/maps/assets/icons/apple-icon-180x180.png" width="22" height="22" alt="" loading="lazy" />네이버지도 ↗</a>
                 <a href={`https://map.kakao.com/link/search/${mapQuery}`} target="_blank" rel="noopener noreferrer"><img src="https://map.kakao.com/favicon.ico" width="22" height="22" alt="" loading="lazy" />카카오맵 ↗</a>
-                {copy.venueAddress.includes('000') && <DraftDirections />}
+                <DraftDirections />
               </nav>{copy.venuePhone && <a className="draft-venue-phone" href={'tel:' + copy.venuePhone.replace(/[^+\d]/g, '')}>예식장 문의 · {copy.venuePhone}</a>}{copy.transport && <p className="draft-transport">{copy.transport}</p>}{editCopy('location')}
             </section>
             <section className="draft-poster-section draft-accounts-section">
