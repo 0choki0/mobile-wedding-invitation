@@ -63,8 +63,8 @@ export default function DraftRouteImage() {
       if (event.key === 'ArrowDown') next.y -= 50
       update(next)
     }}>
-    <img src={`${import.meta.env.BASE_URL}images/draft/venue-directions.webp`} draggable={false}
-      style={{ width:'100%', height:'100%', transform:`translate(${view.x}px,${view.y}px) scale(${view.scale})` }}
+    <img onLoad={event => { const image = event.currentTarget; if (frame.current) frame.current.style.aspectRatio = image.naturalWidth + ' / ' + image.naturalHeight }} src={`${import.meta.env.BASE_URL}images/draft/venue-directions.webp`} draggable={false}
+      style={{ width:'100%', height:'auto', transform:`translate(${view.x}px,${view.y}px) scale(${view.scale})` }}
       alt="예식장 찾아오는 길 약도" />
   </div>
 }

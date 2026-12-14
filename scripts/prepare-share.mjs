@@ -1,18 +1,30 @@
-import { mkdir } from 'node:fs/promises'
+import { readFile, writeFile } from 'node:fs/promises'
+import path from 'node:path'
+import { createHash } from 'node:crypto'
 import sharp from 'sharp'
 
-// Sharing cards derive only from the approved illustrated cover.
-// Frame the seated couple above centre so neither face is clipped by the card.
-const out = new URL('../public/images/share/', import.meta.url)
-await mkdir(out, { recursive:true })
-const source = new URL('../public/images/draft/main-1400.webp', import.meta.url).pathname
-const { width, height } = await sharp(source).metadata()
-const cropHeight = Math.round(width * 630 / 1200)
-const top = Math.min(Math.round(height * .22), height - cropHeight)
-for (const edition of ['main', 'a', 'b']) {
-  await sharp(source)
-    .extract({ left:0, top, width, height:cropHeight })
-    .resize(1200, 630)
-    .jpeg({ quality:88, mozjpeg:true })
-    .toFile(new URL(`wedding-${edition}.jpg`, out).pathname)
+const source = process.argv[2]
+if (!source) throw new Error('상단 기준으로 만들 원본 사진의 경로를 전달해주세요.')
+const project = path.resolve(import.meta.dirname, '..')
+const bytes = await sharp(source).rotate().resize(1200, 600, { fit:'cover', position:'north' }).jpeg({ quality:90, mozjpeg:true }).toBuffer()
+const revision = 'photo-top-' + createHash('sha256').update(bytes).digest('hex').slice(0,12)
+for (const edition of ['main','a','b']) {
+  await writeFile(path.join(project,'public/images/share/wedding-'+edition+'.jpg'), bytes)
 }
+const manifestPath = path.join(project,'docs/illustration-assets.json')
+const manifest = JSON.parse(await readFile(manifestPath,'utf8'))
+for (const edition of ['main','a','b']) manifest.assets['public/images/share/wedding-'+edition+'.jpg'] = createHash('sha256').update(bytes).digest('hex')
+manifest.shareImage = { kind:'customer-supplied-photo', crop:'top', width:1200, height:600, revision }
+await writeFile(manifestPath,JSON.stringify(manifest,null,2)+'\n')
+for (const file of ['index.html','invitation-a/index.html','invitation-b/index.html']) {
+  const filePath = path.join(project,file)
+  const html = (await readFile(filePath,'utf8'))
+    .replace(/(wedding-(?:main|a|b)\.jpg)\?v=[^"]+/g,'$1?v='+revision)
+    .replace(/(property="og:image:width" content=")\d+/, '$1'+'1200')
+    .replace(/(property="og:image:height" content=")\d+/, '$1'+'600')
+  await writeFile(filePath,html.replace(/\?share=photo-top-[a-f0-9]+/g,'?share='+revision))
+}
+const sharePath = path.join(project,'src/invitationShare.ts')
+const share = (await readFile(sharePath,'utf8')).replace(/v=illustration-20261125|v=photo-top-[a-f0-9]+/g,'v='+revision).replace(/imageWidth:\s*\d+,\s*imageHeight:\s*\d+/, 'imageWidth: 1200, imageHeight: 600')
+await writeFile(sharePath,share.replace(/\?share=photo-top-[a-f0-9]+/g,'?share='+revision))
+console.log('Share photo prepared from the top: 1200 × 600; '+revision)
