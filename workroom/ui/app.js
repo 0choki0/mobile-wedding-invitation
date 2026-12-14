@@ -1,5 +1,5 @@
 const app=document.querySelector('#app')
-const state={data:null,tab:'content',group:'greeting',files:[],file:'',fileContent:'',dirty:false,prompt:'',latestJob:null,revision:Date.now(),variant:'',settings:null,slot:'intro'}
+const state={data:null,tab:'content',group:'greeting',files:[],file:'',fileContent:'',dirty:false,prompt:'',latestJob:null,revision:Date.now(),variant:'',settings:null,slot:'intro',galleryId:'01'}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 const groups=[
  ['greeting','이름과 인사말',[['groom','신랑 이름'],['bride','신부 이름'],['coverGroomName','신랑 영문 이름'],['coverBrideName','신부 영문 이름'],['groomParents','신랑 부모님·관계'],['brideParents','신부 부모님·관계'],['scriptureKorean','한글 성경 문구'],['scriptureEnglish','영문 성경 문구'],['greetingMessage','인사말'],['greetingInvite','초대 문구']]],
@@ -38,9 +38,10 @@ function contentMarkup(){
  }).join('')+'</div><div class="save-row"><p>배포 전까지 자유롭게 고칠 수 있어요.</p><button class="primary" data-mutating type="submit">저장하고 미리보기</button></div></section></form>'
 }
 function assetsMarkup(){
- const slots=[['intro','첫 화면 이미지'],['main','메인 표지 이미지'],['gallery','갤러리 사진'],['share','카카오톡 공유 이미지'],['map','지도 이미지'],['directions','찾아오는 길 약도'],['music','배경음악 MP3']]
+ const slots=[['intro','첫 화면 이미지'],['main','메인 표지 이미지'],['gallery','갤러리 사진'],['share','카카오톡 공유 이미지'],['directions','찾아오는 길 약도'],['music','배경음악 MP3']]
  const ids=Array.from({length:25},(_,i)=>String(i+1).padStart(2,'0')).flatMap(x=>x==='21'?[x,'21-1','21-2']:x)
- return heading('YOUR PHOTOS & FILES','소중한 순간을 올려요','사진 크기는 자동으로 맞춰드립니다.<br>메인 표지를 바꾸면 공유 이미지도 함께 만들어집니다.')+'<form id="upload-form"><section class="panel"><h3>어디에 사용할 파일인가요?</h3><div class="form-grid"><label class="field">사용할 위치<select name="slot" id="asset-slot">'+slots.map(([v,t])=>'<option value="'+v+'" '+(state.slot===v?'selected':'')+'>'+t+'</option>').join('')+'</select></label><label class="field" id="gallery-field">갤러리 위치<select name="galleryId">'+ids.map(id=>'<option>'+id+'</option>').join('')+'</select></label></div><label class="drop-zone"><span>↥</span><strong>파일을 선택해주세요</strong><small>JPG · PNG · WEBP / 최대 25MB<br>음악은 MP3 형식으로 올려주세요.</small><input type="file" name="asset" required accept="image/jpeg,image/png,image/webp,audio/mpeg"></label><div class="save-row"><p>선택한 위치의 기존 파일을 교체합니다.</p><button class="primary" data-mutating>업로드하고 미리보기</button></div></section></form>'+(state.data.preview?'<div class="asset-list">'+[['intro-800.webp','첫 화면'],['main-800.webp','메인 표지'],['gallery/01-320.webp','갤러리 01']].map(([file,label])=>'<figure class="asset-card"><img src="'+state.data.preview+'images/draft/'+file+'?v='+state.revision+'" alt="'+label+'"><figcaption>'+label+'</figcaption></figure>').join('')+'</div>':'')
+ const card=(slot,file,label,id='')=>'<button type="button" class="asset-card" data-asset-slot="'+slot+'" data-gallery-id="'+id+'" aria-label="'+label+' 교체" aria-pressed="'+(state.slot===slot&&(slot!=='gallery'||state.galleryId===id))+'"><img src="'+state.data.preview+'images/draft/'+file+'?v='+state.revision+'" alt="'+label+'" loading="lazy" decoding="async"><span class="asset-caption">'+label+'</span></button>'
+ return heading('YOUR PHOTOS & FILES','소중한 순간을 올려요','사진 크기는 자동으로 맞춰드립니다.<br>메인 표지를 바꾸면 공유 이미지도 함께 만들어집니다.')+'<form id="upload-form"><section class="panel"><h3>어디에 사용할 파일인가요?</h3><div class="form-grid"><label class="field">사용할 위치<select name="slot" id="asset-slot">'+slots.map(([v,t])=>'<option value="'+v+'" '+(state.slot===v?'selected':'')+'>'+t+'</option>').join('')+'</select></label><label class="field" id="gallery-field">갤러리 위치<select name="galleryId">'+ids.map(id=>'<option '+(state.galleryId===id?'selected':'')+'>'+id+'</option>').join('')+'</select></label></div><p class="hint" id="selected-asset"></p><label class="drop-zone"><span>↥</span><strong>파일을 선택해주세요</strong><small>JPG · PNG · WEBP / 최대 25MB<br>음악은 MP3 형식으로 올려주세요.</small><input type="file" name="asset" required accept="image/jpeg,image/png,image/webp,audio/mpeg"></label><div class="save-row"><p>선택한 위치의 기존 파일을 교체합니다.</p><button class="primary" data-mutating>업로드하고 미리보기</button></div></section></form>'+(state.data.preview?'<section class="asset-section" aria-labelledby="cover-assets-heading"><h3 id="cover-assets-heading">표지 이미지</h3><div class="asset-list">'+card('intro','intro-800.webp','첫 화면')+card('main','main-800.webp','메인 표지')+'</div></section><section class="asset-section" aria-labelledby="gallery-assets-heading"><h3 id="gallery-assets-heading">갤러리 사진 <span>'+ids.length+'장</span></h3><p class="hint">교체할 사진을 누르면 위의 업로드 위치가 선택됩니다.</p><div class="asset-list asset-gallery">'+ids.map(id=>card('gallery','gallery/'+id+'-320.webp','갤러리 '+id,id)).join('')+'</div></section>':'')
 }
 const suggestions=['색상을 차분한 베이지 톤으로 바꿔줘','인사말을 조금 더 다정하게 다듬어줘','모바일에서 글씨가 더 잘 읽히게 해줘']
 function aiMarkup(){
@@ -86,8 +87,21 @@ function bind(){
  document.querySelector('#toggle-preview')?.addEventListener('click',()=>document.querySelector('.shell').classList.toggle('show-preview'))
  document.querySelector('#variant').onchange=e=>{state.variant=e.target.value;reload()}
  if(state.tab==='assets'){
-  const select=document.querySelector('#asset-slot'),field=document.querySelector('#gallery-field');field.style.display=select.value==='gallery'?'flex':'none'
-  select.onchange=()=>{state.slot=select.value;field.style.visibility=select.value==='gallery'?'visible':'hidden'}
+  const select=document.querySelector('#asset-slot'),field=document.querySelector('#gallery-field'),gallery=document.querySelector('select[name=galleryId]')
+  const updateSelection=()=>{
+   state.slot=select.value;state.galleryId=gallery.value
+   field.style.display=state.slot==='gallery'?'flex':'none'
+   document.querySelector('#selected-asset').textContent=state.slot==='gallery'?'교체할 사진: 갤러리 '+state.galleryId:'교체할 파일: '+select.selectedOptions[0].textContent
+   document.querySelectorAll('[data-asset-slot]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.assetSlot===state.slot&&(state.slot!=='gallery'||button.dataset.galleryId===state.galleryId))))
+  }
+  select.onchange=updateSelection;gallery.onchange=updateSelection
+  document.querySelectorAll('[data-asset-slot]').forEach(button=>button.onclick=()=>{
+   select.value=button.dataset.assetSlot
+   if(button.dataset.galleryId)gallery.value=button.dataset.galleryId
+   updateSelection()
+   document.querySelector('#upload-form').scrollIntoView({behavior:'smooth',block:'start'})
+  })
+  updateSelection()
   document.querySelector('#upload-form').onsubmit=async e=>{e.preventDefault();const d=new FormData(e.target),f=d.get('asset');if(!f.size)return notify('파일을 선택해주세요.',true);if(f.size>25*1024*1024)return notify('25MB 이하 파일을 선택해주세요.',true);try{const j=await api('upload?slot='+d.get('slot')+'&galleryId='+d.get('galleryId'),{method:'POST',body:f});state.latestJob=j;state.data.activeJob=j;render()}catch(error){notify(error.message,true)}}
  }
  if(state.tab==='ai'){

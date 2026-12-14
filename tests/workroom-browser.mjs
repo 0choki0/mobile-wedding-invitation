@@ -4,6 +4,35 @@ import { chromium } from '@playwright/test'
 const base=process.env.WORKROOM_TEST_URL||'http://127.0.0.1:4310'
 const codes=(await fs.readFile(new URL('../.workroom/access.txt',import.meta.url),'utf8')).trim().split(/\r?\n/).map(x=>x.split(': ')[1])
 await fs.mkdir(new URL('../.workroom/screenshots/',import.meta.url),{recursive:true})
+
+async function verifyGallery(page){
+ await page.getByRole('button',{name:'사진·파일',exact:true}).click()
+ await page.getByRole('heading',{name:'소중한 순간을 올려요'}).waitFor()
+ const ids=Array.from({length:25},(_,i)=>String(i+1).padStart(2,'0')).flatMap(id=>id==='21'?[id,'21-1','21-2']:id)
+ assert.equal(await page.locator('.asset-gallery .asset-card').count(),27)
+ assert.deepEqual(await page.locator('.asset-gallery .asset-card').evaluateAll(cards=>cards.map(card=>card.dataset.galleryId)),ids)
+ assert.equal(await page.locator('#asset-slot option[value=map]').count(),0)
+ const urls=await page.locator('.asset-gallery img').evaluateAll(images=>images.map(image=>image.src))
+ const responses=await Promise.all(urls.map(url=>page.request.get(url)))
+ assert(responses.every(response=>response.ok()),'Every gallery thumbnail must be available')
+ await page.locator('#asset-slot').selectOption('gallery')
+ assert.equal(await page.locator('#gallery-field').isVisible(),true)
+ await page.locator('select[name=galleryId]').selectOption('25')
+ assert.equal(await page.getByRole('button',{name:'갤러리 25 교체',exact:true}).getAttribute('aria-pressed'),'true')
+ const buffer=await fs.readFile(new URL('../.workroom/project/public/images/draft/gallery/01-320.webp',import.meta.url))
+ await page.locator('input[name=asset]').setInputFiles({name:'replacement.webp',mimeType:'image/webp',buffer})
+ await page.getByRole('button',{name:'갤러리 21-2 교체',exact:true}).click()
+ assert.equal(await page.locator('select[name=galleryId]').inputValue(),'21-2')
+ assert.equal(await page.locator('input[name=asset]').evaluate(input=>input.files.length),1,'Choosing a target must preserve the selected file')
+ await page.locator('#asset-slot').selectOption('intro')
+ assert.equal(await page.locator('#gallery-field').isVisible(),false)
+ await page.locator('#asset-slot').selectOption('gallery')
+ assert.equal(await page.locator('#gallery-field').isVisible(),true)
+ await page.getByRole('button',{name:'AI 수정',exact:true}).click()
+ await page.getByRole('button',{name:'사진·파일',exact:true}).click()
+ assert.equal(await page.locator('select[name=galleryId]').inputValue(),'21-2','Gallery selection must survive tab changes')
+}
+
 const browser=await chromium.launch({channel:'chrome',headless:true})
 try{
  const context=await browser.newContext({viewport:{width:1440,height:1000}})
@@ -17,6 +46,7 @@ try{
  const frame=page.frameLocator('iframe')
  await frame.locator('.draft-couple strong').first().waitFor({state:'attached',timeout:30000})
  assert.equal((await frame.locator('.draft-couple strong').allTextContents()).length,2)
+ await verifyGallery(page)
  await page.screenshot({path:new URL('../.workroom/screenshots/desktop.png',import.meta.url).pathname.replace(/^\/([A-Za-z]:)/,'$1')})
  await page.getByRole('button',{name:'AI 설정',exact:true}).click()
  await page.getByRole('heading',{name:'AI를 작업실에 연결해요'}).waitFor()
@@ -33,6 +63,7 @@ try{
  assert(await customer.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
  await customer.getByRole('button',{name:'사진·파일',exact:true}).click()
  await customer.getByRole('heading',{name:'소중한 순간을 올려요'}).waitFor()
+ await verifyGallery(customer)
  await customer.screenshot({path:new URL('../.workroom/screenshots/mobile.png',import.meta.url).pathname.replace(/^\/([A-Za-z]:)/,'$1')})
  await customer.getByRole('button',{name:'AI 수정',exact:true}).click()
  await customer.getByRole('heading',{name:'원하는 모습을 말해주세요'}).waitFor()
@@ -40,5 +71,5 @@ try{
  await customer.getByRole('button',{name:'미리보기',exact:true}).click()
  await customer.locator('.preview').waitFor({state:'visible'})
  assert.equal(errors.length,0,errors.join('\n'))
- console.log('Browser checks passed: desktop preview, owner settings, mobile customer UI, AI form, no horizontal overflow.')
+ console.log('Browser checks passed: desktop preview, owner settings, mobile customer UI, all 27 gallery thumbnails, image selection, removed map option, AI form, no horizontal overflow.')
 }finally{await browser.close()}
