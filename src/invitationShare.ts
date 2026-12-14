@@ -8,6 +8,11 @@ export function invitationShare(variant: InvitationVariant = 'main') {
   const copy = invitationCopy(variant)
   const title = `${copy.groom} ♥ ${copy.bride} 결혼합니다`
   const text = `${copy.dateText.replace(/\n/g, ' ')} · ${copy.venueName} ${copy.venueHall}`
+  const [year, month, day] = copy.ceremonyDate.split('-')
+  const kakaoDateTime = /^\d{4}$/.test(year ?? '') && /^\d{2}$/.test(month ?? '') && /^\d{2}$/.test(day ?? '') && /^([01]\d|2[0-3]):[0-5]\d$/.test(copy.ceremonyTime)
+    ? `${year}. ${Number(month)}. ${Number(day)}. ${copy.ceremonyTime}`
+    : copy.dateText.replace(/\n/g, ' ')
+  const kakaoDescription = `${kakaoDateTime} · ${copy.venueName} ${copy.venueHall}`
   return {
     url, title, text,
     // Share only the URL; receiving apps may generate their own link preview.
@@ -15,7 +20,7 @@ export function invitationShare(variant: InvitationVariant = 'main') {
     kakao: {
       objectType: 'feed' as const,
       content: {
-        title, description: text,
+        title, description: kakaoDescription,
         imageUrl: site + "images/share-preview/wedding-31f082c03e16.jpg",
         imageWidth: 1200, imageHeight: 600,
         link: { mobileWebUrl: url, webUrl: url },
