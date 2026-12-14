@@ -1,28 +1,26 @@
-import{n as e,t}from"./main-Bdvbr5ti.js";var n=e(),r={introCaption:`TOGETHER, A NEW BEGINNING`,coverCaption:`OUR NEXT CHAPTER`,coverGroomName:``,coverBrideName:``,tickerLeft:`WITH YOU, ALWAYS`,tickerRight:`A NEW CHAPTER`,greetingLabel:`THE INVITATION`,greetingTitle:`우리`,greetingAccent:`결혼합니다.`,greetingMessage:``,greetingInvite:`따뜻한 마음으로 오셔서
-저희의 새로운 시작을
-축복해 주시면 감사하겠습니다.`,groom:`이준호`,bride:`전예슬`,groomParents:`故)이상원 · 신유의 아들`,brideParents:`전명수 · 정은희의 딸`,dateLabel:`SAVE THE DATE`,dateTitle:`정중히`,dateAccent:`초대합니다.`,dateYear:`2027 · OUR DAY`,dateStamp:`03. 13. SAT`,dateText:`2027년 3월 13일 토요일
-오후 1시`,ceremonyDate:`2027-03-13`,ceremonyTime:`13:00`,ceremonyEndTime:``,galleryLabel:`MOMENTS OF US`,galleryTitle:`우리의`,galleryAccent:`행복한 순간들`,galleryMessage:``,galleryFirst:`IN THE GARDEN`,gallerySecond:`SIDE BY SIDE`,galleryNote:`갤러리 구성은 사진을 추가하며 다듬을 예정입니다.`,locationLabel:`MEET US HERE`,locationTitle:`오시는 길`,venueName:`웨딩그룹 위더스 영등포`,venueHall:`8층 엘린홀`,venueAddress:`서울특별시 영등포구 영중로 55 (영등포동6가 7)`,transitStop:`5호선 영등포시장역 4번 출구, 도보 1분`,transport:`지하철 이용 시
-5호선 영등포시장역 4번 출구, 도보 1분
-1호선 영등포역 하차 후 영등포 뉴타운 지하상가 4번 출구 (새길병원 방면)
+import{n as e,t}from"./main-DLUKXbx0.js";var n=e(),r={introCaption:`TOGETHER, A NEW BEGINNING`,coverCaption:`OUR NEXT CHAPTER`,coverGroomName:`JunHo Lee`,coverBrideName:`Yeseul Jeon`,tickerLeft:`WITH YOU, ALWAYS`,tickerRight:`A NEW CHAPTER`,greetingLabel:`THE INVITATION`,greetingTitle:`우리`,greetingAccent:`결혼합니다.`,greetingMessage:``,greetingInvite:`따뜻한 마음으로 오셔서 저희의 새로운 시작을 축복해 주시면 감사하겠습니다.`,groom:`이준호`,bride:`전예슬`,groomParents:`故)이상원 · 신유의 아들`,brideParents:`전명수 · 정은희의 딸`,dateLabel:`SAVE THE DATE`,dateTitle:`정중히`,dateAccent:`초대합니다.`,dateYear:`2027 · OUR DAY`,dateStamp:`03. 13. SAT`,dateText:`2027년 3월 13일 토요일
+오후 1시`,ceremonyDate:`2027-03-13`,ceremonyTime:`13:00`,ceremonyEndTime:``,galleryLabel:`MOMENTS OF US`,galleryTitle:`우리의`,galleryAccent:`행복한 순간들`,galleryMessage:``,galleryFirst:`IN THE GARDEN`,gallerySecond:`SIDE BY SIDE`,galleryNote:`갤러리 구성은 사진을 추가하며 다듬을 예정입니다.`,locationLabel:`MEET US HERE`,locationTitle:`오시는 길`,venueName:`웨딩그룹 위더스 영등포`,venueHall:`8층 엘린홀`,venueAddress:`서울특별시 영등포구 영중로 55 (영등포동6가 7)`,transitStop:`5호선 영등포시장역 4번 출구, 도보 1분`,transport:`🚋 지하철 이용 시
+- 5호선 영등포시장역 4번 출구, 도보 1분
+- 1호선 영등포역 하차 후 영등포 뉴타운 지하상가 4번 출구 (새길병원 방면)
 
-버스 이용 시
+🚎 버스 이용 시
 영등포시장 정류장 하차
-간선버스 : 605, 661, 761
-지선버스 : 5616, 5714, 6514
-광역버스 : 9707
-직행버스 : 1082, 1500, 8000, 9030, G6002
-좌석버스 : 700, 830, 870, 871
-일반버스 : 5, 60, 60-3, 88
-공항버스 : 6007
+- 간선버스 : 605, 661, 761
+- 지선버스 : 5616, 5714, 6514
+- 광역버스 : 9707
+- 직행버스 : 1082, 1500, 8000, 9030, G6002
+- 좌석버스 : 700, 830, 870, 871
+- 일반버스 : 5, 60, 60-3, 88
+- 공항버스 : 6007
 
-자가용 이용 시
+🚗 자가용 이용 시
 내비게이션에 '웨딩그룹 위더스 영등포' 또는 '서울 영등포구 영중로 55'를 검색해 주세요.
 
-주차 안내
+🅿️ 주차 안내
 예식장 건물 내 주차장을 이용하실 수 있습니다.`,rsvpLabel:`WITH LOVE`,rsvpTitle:`당신과 함께라서`,rsvpAccent:`더 특별한 하루.`,rsvpMessage:`참석 여부 안내는
 정보가 정해지면 연결할 예정입니다.`,accountsLabel:`WITH GRATITUDE`,accountsTitle:`마음 전하실 곳`,accountsMessage:`축하해 주시는 따뜻한 마음,
-소중히 간직하겠습니다.`,groomAccountName:`이준호`,groomAccountBank:`국민은행`,groomAccountNumber:`313502-04-159419`,groomFamily1Name:`신유`,groomFamily1Bank:`국민은행`,groomFamily1Number:`246240-06-9376`,groomFamily2Name:``,groomFamily2Bank:``,groomFamily2Number:``,brideAccountName:`전예슬`,brideAccountBank:`카카오뱅크`,brideAccountNumber:`3333049175496`,footerLabel:`에베소서 5:31–32 · Ephesians 5:31–32`,footerTitle:`Better, together.`,footerNote:`OUR WEDDING INVITATION`,scriptureKorean:`31 "이러므로 사람이 부모를 떠나 그의 아내와 연합해 둘이 한 육체가 될 것이다."
-32 이 비밀이 큽니다. 나는 지금 그리스도와 교회에 관해 말하고 있습니다.`,scriptureEnglish:`31 "Therefore a man shall leave his father and mother and hold fast to his wife, and the two shall become one flesh."
+소중히 간직하겠습니다.
+*화환은 정중히 사양하오니 너른 양해 부탁드립니다.`,groomAccountName:`이준호`,groomAccountBank:`국민은행`,groomAccountNumber:`313502-04-159419`,groomFamily1Name:`신유`,groomFamily1Bank:`국민은행`,groomFamily1Number:`246240-06-9376`,groomFamily2Name:``,groomFamily2Bank:``,groomFamily2Number:``,brideAccountName:`전예슬`,brideAccountBank:`카카오뱅크`,brideAccountNumber:`3333-04-9175496`,footerLabel:`에베소서 5:31–32 · Ephesians 5:31–32`,footerTitle:`Better, together.`,footerNote:`OUR WEDDING INVITATION`,scriptureKorean:`31 "이러므로 사람이 부모를 떠나 그의 아내와 연합해 둘이 한 육체가 될 것이다." 32 이 비밀이 큽니다. 나는 지금 그리스도와 교회에 관해 말하고 있습니다.`,scriptureEnglish:`31 "Therefore a man shall leave his father and mother and hold fast to his wife, and the two shall become one flesh."
 32 This mystery is profound, and I am saying that it refers to Christ and the church.`,venuePhone:`02-6418-3000`,brideFamily1Name:`전명수`,brideFamily1Bank:`농협은행`,brideFamily1Number:`115-02-221870`,brideFamily2Name:`정은희`,brideFamily2Bank:`농협은행`,brideFamily2Number:`205103-56-056736`},i={cover:{title:`커버`,fields:[[`introCaption`,`인트로 하단 문구`],[`coverCaption`,`메인 하단 문구`],[`coverGroomName`,`메인 신랑 영문 이름`],[`coverBrideName`,`메인 신부 영문 이름`]]},greeting:{title:`인사말`,fields:[[`tickerLeft`,`띠 문구 왼쪽`],[`tickerRight`,`띠 문구 오른쪽`],[`greetingLabel`,`영문 소제목`],[`greetingTitle`,`제목`],[`greetingAccent`,`강조 제목`],[`greetingMessage`,`인사말`],[`scriptureKorean`,`성경 말씀 · 우리말성경`],[`scriptureEnglish`,`성경 말씀 · ESV`],[`greetingInvite`,`초대 문구`],[`groomParents`,`신랑 부모님 및 관계`],[`groom`,`신랑 이름`],[`brideParents`,`신부 부모님 및 관계`],[`bride`,`신부 이름`]]},date:{title:`예식 일시`,fields:[[`dateLabel`,`영문 소제목`],[`dateTitle`,`제목`],[`dateAccent`,`강조 제목`],[`ceremonyDate`,`예식 날짜`],[`ceremonyTime`,`예식 시간`],[`ceremonyEndTime`,`캘린더 종료 시간`]]},gallery:{title:`갤러리`,fields:[[`galleryLabel`,`영문 소제목`],[`galleryTitle`,`제목`],[`galleryAccent`,`강조 제목`],[`galleryMessage`,`소개 문구`]]},location:{title:`오시는 길`,fields:[[`locationLabel`,`영문 소제목`],[`locationTitle`,`제목`],[`venueName`,`예식장 이름`],[`venueHall`,`층과 홀`],[`venueAddress`,`주소`],[`venuePhone`,`예식장 연락처`],[`transitStop`,`지하철 출구 안내`],[`transport`,`교통 및 주차 안내`]]},rsvp:{title:`참석 안내`,fields:[[`rsvpLabel`,`영문 소제목`],[`rsvpTitle`,`제목`],[`rsvpAccent`,`강조 제목`],[`rsvpMessage`,`안내 문구`]]},accounts:{title:`마음 전하실 곳`,fields:[[`accountsLabel`,`영문 소제목`],[`accountsTitle`,`제목`],[`accountsMessage`,`안내 문구`],[`groomAccountName`,`신랑측 1 · 예금주`],[`groomAccountBank`,`신랑측 1 · 은행`],[`groomAccountNumber`,`신랑측 1 · 계좌번호`],[`groomFamily1Name`,`신랑측 2 · 예금주`],[`groomFamily1Bank`,`신랑측 2 · 은행`],[`groomFamily1Number`,`신랑측 2 · 계좌번호`],[`groomFamily2Name`,`신랑측 3 · 예금주`],[`groomFamily2Bank`,`신랑측 3 · 은행`],[`groomFamily2Number`,`신랑측 3 · 계좌번호`],[`brideAccountName`,`신부측 · 예금주`],[`brideAccountBank`,`신부측 · 은행`],[`brideAccountNumber`,`신부측 · 계좌번호`],[`brideFamily1Name`,`신부측 부모님 1 · 예금주`],[`brideFamily1Bank`,`신부측 부모님 1 · 은행`],[`brideFamily1Number`,`신부측 부모님 1 · 계좌번호`],[`brideFamily2Name`,`신부측 부모님 2 · 예금주`],[`brideFamily2Bank`,`신부측 부모님 2 · 은행`],[`brideFamily2Number`,`신부측 부모님 2 · 계좌번호`]]},footer:{title:`마무리`,fields:[[`footerLabel`,`윗 문구`],[`footerTitle`,`중앙 문구`],[`footerNote`,`아랫 문구`]]}};function a(e){if(!/^\d{4}-\d{2}-\d{2}$/.test(e))return null;let t=new Date(`${e}T00:00:00Z`);return Number.isFinite(t.getTime())&&t.toISOString().slice(0,10)===e?t:null}var o=e=>/^([01]\d|2[0-3]):[0-5]\d$/.test(e);function s(e,t=new Date){let n=a(e);if(!n||!Number.isFinite(t.getTime()))return null;let r=864e5,i=Math.floor((t.getTime()+9*36e5)/r),o=Math.round(n.getTime()/r)-i;return{days:o,label:o===0?`D-Day`:`D${o>0?`-`:`+`}${Math.abs(o)}`}}function c(e,t){let n=a(e);if(!n||!o(t))return``;let[r,i]=t.split(`:`).map(Number);return`${n.getUTCFullYear()}년 ${n.getUTCMonth()+1}월 ${n.getUTCDate()}일 ${`일월화수목금토`[n.getUTCDay()]}요일\n${r<12?`오전`:`오후`} ${r%12||12}시${i?` ${i}분`:``}`}var l=`wedding-junho-yeseul-v1`,u={version:1,intro:{text:`We're getting
 married`,x:51,y:24.209302325581397,width:94,color:`#F4D84F`,rotation:-8},main:{text:`Wedding
 Invitation`,x:50,y:16.88372093023256,width:76.32558139534883,color:`#203F76`,rotation:0},palette:{background:`#F4F4F0`,blue:`#274D85`,pink:`#B94470`},copy:{...r}},d=(e,t,n)=>Math.min(n,Math.max(t,e)),f=e=>e.replace(/[‘’]/g,`'`).replace(/[“”]/g,`"`).replace(/[–—]/g,`-`),p=e=>/^[\x20-\x7e\n]*$/.test(f(e));function m(e){if(!e||typeof e!=`object`)throw Error(`초안 설정 파일이 아닙니다.`);let t=e,n=e=>typeof e==`string`&&/^#[\da-f]{6}$/i.test(e);if(t.version!==1||!t.palette||!Object.values(t.palette).every(n)||![`background`,`blue`,`pink`].every(e=>n(t.palette[e])))throw Error(`색상 또는 파일 형식을 확인해주세요.`);for(let e of[`intro`,`main`]){let r=t[e];if(r?.rotation!==void 0&&(typeof r.rotation!=`number`||!Number.isFinite(r.rotation)||Math.abs(r.rotation)>180))throw Error(`회전 각도는 -180°에서 180° 사이여야 합니다.`);if(!r||typeof r.text!=`string`||r.text.length>100||r.text.split(`
