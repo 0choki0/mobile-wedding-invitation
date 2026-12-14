@@ -47,7 +47,7 @@ export const copyDefaults = {
   "groomAccountName": "이준호",
   "groomAccountBank": "국민은행",
   "groomAccountNumber": "313502-04-159419",
-  "groomFamily1Name": "신유",
+  "groomFamily1Name": "母 신유",
   "groomFamily1Bank": "국민은행",
   "groomFamily1Number": "246240-06-9376",
   "groomFamily2Name": "",
@@ -62,10 +62,10 @@ export const copyDefaults = {
   "scriptureKorean": "31 \"이러므로 사람이 부모를 떠나 그의 아내와 연합해 둘이 한 육체가 될 것이다.\" 32 이 비밀이 큽니다. 나는 지금 그리스도와 교회에 관해 말하고 있습니다.",
   "scriptureEnglish": "31 \"Therefore a man shall leave his father and mother and hold fast to his wife, and the two shall become one flesh.\"\n32 This mystery is profound, and I am saying that it refers to Christ and the church.",
   "venuePhone": "02-6418-3000",
-  "brideFamily1Name": "전명수",
+  "brideFamily1Name": "父 전명수",
   "brideFamily1Bank": "농협은행",
   "brideFamily1Number": "115-02-221870",
-  "brideFamily2Name": "정은희",
+  "brideFamily2Name": "母 정은희",
   "brideFamily2Bank": "농협은행",
   "brideFamily2Number": "205103-56-056736"
 }
