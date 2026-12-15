@@ -9,7 +9,7 @@ export const copyDefaults = {
   "greetingTitle": "우리",
   "greetingAccent": "결혼합니다.",
   "greetingMessage": "",
-  "greetingInvite": "저희 두 사람이 함께 내딛는 첫걸음을 따뜻한 마음으로 축복해 주시면 감사하겠습니다.\n** 본 예식은 결혼예배로 진행될 예정입니다.",
+  "greetingInvite": "저희 두 사람이 함께 내딛는 첫걸음을 따뜻한 마음으로 축복해 주시면 감사하겠습니다.",
   "groom": "이준호",
   "bride": "전예슬",
   "groomParents": "故이상원 · 신유의 아들",
