@@ -1,4 +1,5 @@
-/* The editorial treatment begins after the cover: no cover lettering or motion rules. */
+/* Editorial treatment begins after the cover. Cover lettering, placement and motion stay untouched. */
+.draft-studio.is-preview { background: #F7F3EB; }
 .draft-studio .draft-poster-body {
   --editorial-sand: #E5DAC9;
   --editorial-gold: #C5B398;
@@ -14,6 +15,7 @@
   font: 500 11px/1.6 var(--editorial-serif);
   letter-spacing: .18em;
 }
+.draft-studio .draft-poster-body .draft-ticker b { color: var(--draft-pink); }
 .draft-studio .draft-poster-body .draft-poster-section { border-bottom: 1px solid var(--editorial-gold); }
 .draft-studio .draft-poster-body .draft-section-index {
   color: var(--draft-pink);
@@ -116,6 +118,17 @@
   border-color: var(--editorial-gold);
   background: var(--editorial-sand);
 }
+.draft-studio .draft-poster-body .draft-map-error { color: var(--draft-blue); background: var(--editorial-sand); }
+.draft-studio .draft-poster-body .draft-photo-empty {
+  border-color: var(--editorial-gold);
+  background: var(--editorial-sand);
+  box-shadow: none;
+}
+.draft-studio .draft-poster-body .draft-photo-pin:nth-child(even) .draft-photo-empty { background: var(--editorial-sand); }
+.draft-studio .draft-poster-body .draft-photo-pin .draft-photo-print {
+  background: var(--draft-paper);
+  box-shadow: 1px 4px 9px #3d302826, 0 1px 2px #3d30281c;
+}
 .draft-studio .draft-poster-body .draft-share { background: var(--draft-paper); color: var(--draft-blue); }
 .draft-studio .draft-poster-body .draft-share-actions button:last-child {
   border-color: var(--editorial-gold);
@@ -139,7 +152,7 @@
 .draft-studio .draft-calendar-guide-url input { border-color: #C5B398; }
 .draft-studio .draft-poster-body :focus-visible,
 .draft-studio .draft-calendar-guide :focus-visible { outline: 2px solid #8C7355; outline-offset: 3px; }
-/* Restore original photo pixels in the cover, gallery, lightbox and venue route. */
+/* Keep the original warm photo pixels on cover, gallery, lightbox and route image. */
 .draft-studio .draft-photo,
 .draft-studio .draft-photo-pin img,
 .draft-studio .draft-lightbox img,
