@@ -86,4 +86,13 @@
 .draft-poster-footer { padding-block:76px; background:var(--film-ink); color:#f4eddf; }
 .draft-poster-footer strong { font-size:clamp(36px,10vw,48px); }
 .draft-poster-footer>span:last-of-type { color:#c9ae86; }
+/* Small liturgical marks repeat through the programme without touching the photo lettering. */
+.draft-section-index .draft-cross { flex:none; width:10px; height:15px; stroke-width:3.5; color:var(--film-gold); }
+.draft-gallery .draft-section-index .draft-cross { color:#c9ae86; }
+.draft-date-cross { display:grid; place-items:center; margin:0 auto 16px; color:var(--film-gold); }
+.draft-date-cross .draft-cross { width:13px; height:18px; stroke-width:3; }
+.draft-poster-footer .draft-footer-verse { margin-bottom:12px; }
+.draft-poster-footer .draft-footer-cross { display:grid; place-items:center; color:#c9ae86; }
+.draft-footer-cross .draft-cross { width:17px; height:24px; stroke-width:2.5; }
+.draft-poster-footer .draft-footer-cross + strong { margin-top:16px; }
 @media (max-width:380px) { .draft-cover-layer::after { inset:12px; }.draft-cover-layer .draft-scroll-note { bottom:38px; }.draft-ticker { gap:8px; font-size:8px; } }

@@ -530,15 +530,15 @@ export default function DraftStudio({ variant }: { variant?: InvitationVariant }
           <div className="draft-poster-body" id="draft-body" inert={coverScrollLocked}>
             <div className="draft-ticker"><span>{copy.tickerLeft}</span><b><DraftIchthys /></b><span>{copy.tickerRight}</span><b><DraftCross /></b></div>
             <section className="draft-poster-section draft-greeting">
-              <div className="draft-section-index">01 <span>{copy.greetingLabel}</span></div><h2>{copy.greetingTitle}<em>{copy.greetingAccent}</em></h2>{(copy.scriptureKorean || copy.scriptureEnglish) && <div className="draft-scripture">{copy.scriptureKorean && <blockquote lang="ko"><p>{copy.scriptureKorean}</p><cite>에베소서 5:31–32 · 개역개정</cite></blockquote>}{copy.scriptureEnglish && <blockquote lang="en"><p>{copy.scriptureEnglish}</p><cite>Ephesians 5:31–32 · ESV</cite></blockquote>}</div>}{copy.greetingMessage && <p>{copy.greetingMessage}</p>}<p>{copy.greetingInvite}</p><div className="draft-couple"><span><small>{copy.groomParents}</small><strong>{copy.groom}</strong></span><i aria-hidden="true">&</i><span><small>{copy.brideParents}</small><strong>{copy.bride}</strong></span></div>{editCopy('greeting')}
+              <div className="draft-section-index">01 <DraftCross /><span>{copy.greetingLabel}</span></div><h2>{copy.greetingTitle}<em>{copy.greetingAccent}</em></h2>{(copy.scriptureKorean || copy.scriptureEnglish) && <div className="draft-scripture">{copy.scriptureKorean && <blockquote lang="ko"><p>{copy.scriptureKorean}</p><cite>에베소서 5:31–32 · 개역개정</cite></blockquote>}{copy.scriptureEnglish && <blockquote lang="en"><p>{copy.scriptureEnglish}</p><cite>Ephesians 5:31–32 · ESV</cite></blockquote>}</div>}{copy.greetingMessage && <p>{copy.greetingMessage}</p>}<p>{copy.greetingInvite}</p><div className="draft-couple"><span><small>{copy.groomParents}</small><strong>{copy.groom}</strong></span><i aria-hidden="true">&</i><span><small>{copy.brideParents}</small><strong>{copy.bride}</strong></span></div>{editCopy('greeting')}
             </section>
             <section className="draft-poster-section draft-date">
-              <div className="draft-section-index">02 <span>{copy.dateLabel}</span></div>
+              <div className="draft-section-index">02 <DraftCross /><span>{copy.dateLabel}</span></div>
               <div className="draft-date-heading"><h2>{copy.dateTitle}<em>{copy.dateAccent}</em></h2><DraftCountdown dateValue={copy.ceremonyDate} /></div>
-              <div ref={dateCard} className="draft-date-card"><DraftCalendar dateValue={copy.ceremonyDate} /><div className="draft-ceremony-details"><p className="draft-date-text"><time dateTime={copy.ceremonyDate && copy.ceremonyTime ? `${copy.ceremonyDate}T${copy.ceremonyTime}:00+09:00` : undefined}><span>{ceremonyDay}</span>{'\n'}<span className="draft-ceremony-hour">{ceremonyHour}</span></time></p><div className="draft-ceremony-venue"><span>{copy.venueName}</span>{' '}<span className="draft-ceremony-hall">{copy.venueHall}</span></div></div></div><DraftCalendarAdd copy={copy} variant={variant} />{editCopy('date')}
+              <div ref={dateCard} className="draft-date-card"><span className="draft-date-cross"><DraftCross /></span><DraftCalendar dateValue={copy.ceremonyDate} /><div className="draft-ceremony-details"><p className="draft-date-text"><time dateTime={copy.ceremonyDate && copy.ceremonyTime ? `${copy.ceremonyDate}T${copy.ceremonyTime}:00+09:00` : undefined}><span>{ceremonyDay}</span>{'\n'}<span className="draft-ceremony-hour">{ceremonyHour}</span></time></p><div className="draft-ceremony-venue"><span>{copy.venueName}</span>{' '}<span className="draft-ceremony-hall">{copy.venueHall}</span></div></div></div><DraftCalendarAdd copy={copy} variant={variant} />{editCopy('date')}
             </section>
             <section className="draft-poster-section draft-gallery">
-              <div className="draft-section-index">03 <span>{copy.galleryLabel}</span></div><h2>{copy.galleryTitle}<em>{copy.galleryAccent}</em></h2>{copy.galleryMessage && <p>{copy.galleryMessage}</p>}
+              <div className="draft-section-index">03 <DraftCross /><span>{copy.galleryLabel}</span></div><h2>{copy.galleryTitle}<em>{copy.galleryAccent}</em></h2>{copy.galleryMessage && <p>{copy.galleryMessage}</p>}
               <div className="draft-gallery-grid" role="group" aria-label="사진을 붙인 메모리 보드">
                   {galleryBoard.map((number, index) => {
                     return <div key={number} className={`draft-photo-pin pin-slot-${String(index + 1).padStart(2,'0')} frame-portrait`}>
@@ -551,14 +551,14 @@ export default function DraftStudio({ variant }: { variant?: InvitationVariant }
               {editCopy('gallery')}
             </section>
             <section className="draft-poster-section draft-location">
-              <div className="draft-section-index">04 <span>{copy.locationLabel}</span></div><h2>{copy.locationTitle}</h2><div className="draft-location-card"><div className="draft-location-title"><strong>{copy.venueName}</strong><span className="draft-location-hall">{copy.venueHall}</span><span className="draft-location-arrow" aria-hidden="true">↗</span></div><address>{copy.venueAddress}{copy.transitStop && <span className="draft-transit-stop">({copy.transitStop})</span>}</address></div><DraftMap address={copy.venueAddress} venue={copy.venueName} transit={copy.transitStop} />
+              <div className="draft-section-index">04 <DraftCross /><span>{copy.locationLabel}</span></div><h2>{copy.locationTitle}</h2><div className="draft-location-card"><div className="draft-location-title"><strong>{copy.venueName}</strong><span className="draft-location-hall">{copy.venueHall}</span><span className="draft-location-arrow" aria-hidden="true">↗</span></div><address>{copy.venueAddress}{copy.transitStop && <span className="draft-transit-stop">({copy.transitStop})</span>}</address></div><DraftMap address={copy.venueAddress} venue={copy.venueName} transit={copy.transitStop} />
               <DraftMapLinks venue={copy.venueName} address={copy.venueAddress} />{copy.venuePhone && <a className="draft-venue-phone" href={'tel:' + copy.venuePhone.replace(/[^+\d]/g, '')}>예식장 문의 · {copy.venuePhone}</a>}{copy.transport && <p className="draft-transport">{copy.transport}</p>}{editCopy('location')}
             </section>
             <section className="draft-poster-section draft-accounts-section">
-              <div className="draft-section-index">05 <span>{copy.accountsLabel}</span></div><h2>{copy.accountsTitle}</h2><p>{copy.accountsMessage}</p><DraftAccounts copy={copy} familyFirst={variant === 'a' || variant === 'b'} />{editCopy('accounts')}
+              <div className="draft-section-index">05 <DraftCross /><span>{copy.accountsLabel}</span></div><h2>{copy.accountsTitle}</h2><p>{copy.accountsMessage}</p><DraftAccounts copy={copy} familyFirst={variant === 'a' || variant === 'b'} />{editCopy('accounts')}
             </section>
             <DraftShare variant={variant} />
-            <footer className="draft-poster-footer"><span className="draft-footer-verse">{copy.footerLabel}</span><strong>{copy.footerTitle}</strong><span>{copy.footerNote}</span>{editCopy('footer')}
+            <footer className="draft-poster-footer"><span className="draft-footer-verse">{copy.footerLabel}</span><span className="draft-footer-cross"><DraftCross /></span><strong>{copy.footerTitle}</strong><span>{copy.footerNote}</span>{editCopy('footer')}
             </footer>
           </div>
         </article>
