@@ -73,7 +73,7 @@ export type DraftCopy = typeof copyDefaults
 export type CopyKey = keyof DraftCopy
 export const copyGroups: Record<string, { title: string; fields: [CopyKey, string][] }> = {
   cover: { title:'커버', fields:[['introCaption','인트로 하단 문구'],['coverCaption','메인 하단 문구'],['coverGroomName','메인 신랑 영문 이름'],['coverBrideName','메인 신부 영문 이름']] },
-  greeting: { title:'인사말', fields:[['tickerLeft','띠 문구 왼쪽'],['tickerRight','띠 문구 오른쪽'],['greetingLabel','영문 소제목'],['greetingTitle','제목'],['greetingAccent','강조 제목'],['greetingMessage','인사말'],['scriptureKorean','성경 말씀 · 우리말성경'],['scriptureEnglish','성경 말씀 · ESV'],['greetingInvite','초대 문구'],['groomParents','신랑 부모님 및 관계'],['groom','신랑 이름'],['brideParents','신부 부모님 및 관계'],['bride','신부 이름']] },
+  greeting: { title:'인사말', fields:[['tickerLeft','띠 문구 왼쪽'],['tickerRight','띠 문구 오른쪽'],['greetingLabel','영문 소제목'],['greetingTitle','제목'],['greetingAccent','강조 제목'],['greetingMessage','인사말'],['scriptureKorean','성경 말씀 · 개역개정'],['scriptureEnglish','성경 말씀 · ESV'],['greetingInvite','초대 문구'],['groomParents','신랑 부모님 및 관계'],['groom','신랑 이름'],['brideParents','신부 부모님 및 관계'],['bride','신부 이름']] },
   date: { title:'예식 일시', fields:[['dateLabel','영문 소제목'],['dateTitle','제목'],['dateAccent','강조 제목'],['ceremonyDate','예식 날짜'],['ceremonyTime','예식 시간'],['ceremonyEndTime','캘린더 종료 시간']] },
   gallery: { title:'갤러리', fields:[['galleryLabel','영문 소제목'],['galleryTitle','제목'],['galleryAccent','강조 제목'],['galleryMessage','소개 문구']] },
   location: { title:'오시는 길', fields:[['locationLabel','영문 소제목'],['locationTitle','제목'],['venueName','예식장 이름'],['venueHall','층과 홀'],['venueAddress','주소'],['venuePhone','예식장 연락처'],['transitStop','지하철 출구 안내'],['transport','교통 및 주차 안내']] },
