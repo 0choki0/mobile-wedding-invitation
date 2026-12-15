@@ -490,7 +490,7 @@ export default function DraftStudio({ variant }: { variant?: InvitationVariant }
             {preview ? <>
               <div className="draft-cover-layer" key={`cover-${replay}`}>
                 {renderPhoto('main', true)}
-                <div className="draft-scene-content"><span className="draft-film-cover-kicker" aria-hidden="true">A FILM ABOUT US <i /> PRESENTED WITH LOVE</span><div className="draft-letter-position" style={position('main')} key={`main-${replay}-${phase === 'main'}`}>{phase === 'main' && renderLetters('main', true)}</div>{phase === 'main' && renderCoverNames(true)}<span className="draft-film-cover-credit" aria-hidden="true">STARRING {copy.coverGroomName} &amp; {copy.coverBrideName}</span><span className="draft-scroll-note">{copy.coverCaption} <span>↓</span></span></div>
+                <div className="draft-scene-content"><div className="draft-letter-position" style={position('main')} key={`main-${replay}-${phase === 'main'}`}>{phase === 'main' && renderLetters('main', true)}</div>{phase === 'main' && renderCoverNames(true)}<span className="draft-scroll-note">{copy.coverCaption} <span>↓</span></span></div>
               </div>
               {phase === 'main' && returnedIntro && <div className="draft-intro-layer draft-returned-intro" aria-label="첫 화면">
                 {renderPhoto('intro')}
@@ -528,7 +528,6 @@ export default function DraftStudio({ variant }: { variant?: InvitationVariant }
           </section>
 
           <div className="draft-poster-body" id="draft-body" inert={coverScrollLocked}>
-            <div className="draft-film-title" aria-label="두 사람의 이야기"><span className="draft-film-overline">AN INVITATION TO OUR WEDDING</span><span className="draft-film-reel" aria-hidden="true">✦</span><strong>{copy.groom} <i>&</i> {copy.bride}</strong><span className="draft-film-subline">A LOVE STORY · {copy.ceremonyDate?.replaceAll('-', '.')}</span></div>
             <div className="draft-ticker"><span>{copy.tickerLeft}</span><b><DraftIchthys /></b><span>{copy.tickerRight}</span><b><DraftCross /></b></div>
             <section className="draft-poster-section draft-greeting">
               <div className="draft-section-index">01 <span>{copy.greetingLabel}</span></div><h2>{copy.greetingTitle}<em>{copy.greetingAccent}</em></h2><div className="draft-flower" aria-hidden="true"><DraftIchthys /></div>{(copy.scriptureKorean || copy.scriptureEnglish) && <div className="draft-scripture">{copy.scriptureKorean && <blockquote lang="ko"><p>{copy.scriptureKorean}</p><cite>에베소서 5:31–32 · 우리말성경</cite></blockquote>}{copy.scriptureEnglish && <blockquote lang="en"><p>{copy.scriptureEnglish}</p><cite>Ephesians 5:31–32 · ESV</cite></blockquote>}</div>}{copy.greetingMessage && <p>{copy.greetingMessage}</p>}<p>{copy.greetingInvite}</p><div className="draft-couple"><span><small>{copy.groomParents}</small><strong>{copy.groom}</strong></span><i aria-hidden="true">&</i><span><small>{copy.brideParents}</small><strong>{copy.bride}</strong></span></div>{editCopy('greeting')}
