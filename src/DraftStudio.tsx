@@ -39,11 +39,10 @@ const gallerySlideLeft = (rail: HTMLDivElement, index: number) => {
 }
 const isPreviewUrl = () => new URLSearchParams(window.location.search).get('mode') === 'preview'
 const isPublishedPreview = () => isPreviewUrl() && new URLSearchParams(window.location.search).get('source') === 'published'
-// Preserve the original glyph and its metrics; VS15 requests text, not emoji.
-const DraftAsterisk = () => <>{'\u2733\uFE0E'}</>
-// Outline of the original text asterisk, including its subtly tapered arms.
-// No font or Unicode glyph is used by the ticker, so mobile cannot substitute emoji.
-const DraftTickerAsterisk = () => <svg className="draft-ticker-star" viewBox="0 15.308 74.902 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M72.217 67.480L40.723 66.602L63.623 88.184L60.400 91.406L38.818 68.506L39.697 100.000L35.205 100.000L36.084 68.506L14.502 91.406L11.279 88.184L34.180 66.602L2.686 67.480L2.686 62.988L34.180 64.014L11.279 42.383L14.502 39.209L36.084 62.109L35.205 30.615L39.697 30.615L38.818 62.109L60.400 39.209L63.623 42.383L40.723 64.014L72.217 63.135Z" /></svg>
+// A restrained, hand-drawn ichthys and cross replace the three star ornaments.
+// SVG strokes stay consistent across fonts and devices.
+const DraftIchthys = () => <svg className="draft-ichthys" viewBox="0 0 136 100" aria-hidden="true" focusable="false"><path d="M34 50C58 19 99 19 124 50C99 81 58 81 34 50ZM34 50 10 26M34 50 10 74" /><circle cx="99" cy="46" r="2.2" /></svg>
+const DraftCross = () => <svg className="draft-cross" viewBox="0 0 60 80" aria-hidden="true" focusable="false"><path d="M30 9V71M11 31H49" /></svg>
 // Discourage ordinary image saving without disabling selection in the editor.
 const protectPhoto = (event: SyntheticEvent) => {
   if (event.target instanceof Element && event.target.closest('input, textarea, [contenteditable="true"]')) return
@@ -529,9 +528,9 @@ export default function DraftStudio({ variant }: { variant?: InvitationVariant }
           </section>
 
           <div className="draft-poster-body" id="draft-body" inert={coverScrollLocked}>
-            <div className="draft-ticker"><span>{copy.tickerLeft}</span><b><DraftTickerAsterisk /></b><span>{copy.tickerRight}</span><b><DraftTickerAsterisk /></b></div>
+            <div className="draft-ticker"><span>{copy.tickerLeft}</span><b><DraftIchthys /></b><span>{copy.tickerRight}</span><b><DraftCross /></b></div>
             <section className="draft-poster-section draft-greeting">
-              <div className="draft-section-index">01 <span>{copy.greetingLabel}</span></div><h2>{copy.greetingTitle}<em>{copy.greetingAccent}</em></h2><div className="draft-flower" aria-hidden="true"><DraftAsterisk /></div>{(copy.scriptureKorean || copy.scriptureEnglish) && <div className="draft-scripture">{copy.scriptureKorean && <blockquote lang="ko"><p>{copy.scriptureKorean}</p><cite>에베소서 5:31–32 · 우리말성경</cite></blockquote>}{copy.scriptureEnglish && <blockquote lang="en"><p>{copy.scriptureEnglish}</p><cite>Ephesians 5:31–32 · ESV</cite></blockquote>}</div>}{copy.greetingMessage && <p>{copy.greetingMessage}</p>}<p>{copy.greetingInvite}</p><div className="draft-couple"><span><small>{copy.groomParents}</small><strong>{copy.groom}</strong></span><i aria-hidden="true">&</i><span><small>{copy.brideParents}</small><strong>{copy.bride}</strong></span></div>{editCopy('greeting')}
+              <div className="draft-section-index">01 <span>{copy.greetingLabel}</span></div><h2>{copy.greetingTitle}<em>{copy.greetingAccent}</em></h2><div className="draft-flower" aria-hidden="true"><DraftIchthys /></div>{(copy.scriptureKorean || copy.scriptureEnglish) && <div className="draft-scripture">{copy.scriptureKorean && <blockquote lang="ko"><p>{copy.scriptureKorean}</p><cite>에베소서 5:31–32 · 우리말성경</cite></blockquote>}{copy.scriptureEnglish && <blockquote lang="en"><p>{copy.scriptureEnglish}</p><cite>Ephesians 5:31–32 · ESV</cite></blockquote>}</div>}{copy.greetingMessage && <p>{copy.greetingMessage}</p>}<p>{copy.greetingInvite}</p><div className="draft-couple"><span><small>{copy.groomParents}</small><strong>{copy.groom}</strong></span><i aria-hidden="true">&</i><span><small>{copy.brideParents}</small><strong>{copy.bride}</strong></span></div>{editCopy('greeting')}
             </section>
             <section className="draft-poster-section draft-date">
               <div className="draft-section-index">02 <span>{copy.dateLabel}</span></div>
