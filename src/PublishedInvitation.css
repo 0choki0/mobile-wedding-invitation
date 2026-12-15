@@ -78,7 +78,7 @@
 .draft-calendar .is-wedding-day>span { background:var(--film-ink); color:#fff9ea; }
 .draft-gallery { background:var(--film-ink); color:#f4eddf; border-color:#bda47e; }
 .draft-gallery .draft-section-index { color:#c9ae86; }
-.draft-studio .draft-gallery .draft-section-index>span { color:#c9ae86; font-size:clamp(13px,3.5vw,16px); font-weight:800; letter-spacing:.1em; text-shadow:0 1px 3px #000; }
+.draft-studio .draft-gallery .draft-section-index>span { color:#c9ae86; }
 .draft-gallery .draft-section-index::after { background:#f4eddf55; }
 .draft-gallery h2 em { color:#c9ae86; }
 .draft-gallery .draft-photo-pin .draft-photo-print { background:#e8e0d2; box-shadow:0 12px 24px #0008; }
