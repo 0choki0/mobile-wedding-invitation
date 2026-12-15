@@ -12,8 +12,9 @@ export type DraftConfig = {
 }
 export const storageKey = 'wedding-junho-yeseul-v1'
 export const defaults: DraftConfig = {
+  version: 1,
   // Approved cover artwork: keep its lettering, coordinates and animation unchanged.
-  intro: { text: "We're getting\nmarried", x: 51, y: 24.209302325581397, width: 94, color: '#F2F0EA', rotation: -8 },
+  intro: { text: "We're getting\nmarried", x: 51, y: 24.209302325581397, width: 94, color: '#F4D84F', rotation: -8 },
   main: { text: 'Wedding\nInvitation', x: 50, y: 16.88372093023256, width: 76.32558139534883, color: '#F2F0EA', rotation: 0 },
   palette: { background: '#F7F3EB', blue: '#3D3028', pink: '#8C7355' },
   copy: { ...copyDefaults },
