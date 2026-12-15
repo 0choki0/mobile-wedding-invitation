@@ -393,3 +393,81 @@ html.draft-preview-page body { background:transparent; }
 .draft-studio .is-collapsed .draft-event-float-toggle { margin-left:-12px; margin-right:0; padding:12px 0 12px 12px; }
 
 .draft-studio .draft-event-float-toggle:hover:not(:disabled) { background:transparent; color:inherit; }
+
+/* Cinema edition: the original photos and lettering remain untouched. */
+.draft-studio:not(.is-preview) { background:#e9e5dc; }
+.draft-invitation { box-shadow:0 25px 85px #080d0d55; }
+.draft-film-cover-kicker,.draft-film-cover-credit { position:absolute; z-index:1; left:8%; right:8%; text-align:center; font:600 9px/1.5 Georgia,serif; letter-spacing:.24em; color:#fff9e8; text-shadow:0 2px 12px #000b; }
+.draft-film-cover-kicker { top:max(34px,6%); display:flex; justify-content:center; align-items:center; gap:10px; }
+.draft-film-cover-kicker i { width:25px; height:1px; background:currentColor; opacity:.7; }
+.draft-film-cover-credit { bottom:91px; font-size:8px; letter-spacing:.18em; }
+.draft-cover-layer::after { content:''; position:absolute; inset:0; pointer-events:none; background:linear-gradient(180deg,#090b0b55,transparent 16%,transparent 72%,#090b0b70); }
+.draft-cover-layer .draft-scene-content { z-index:1; }
+.draft-film-title { position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:250px; padding:48px 28px 56px; text-align:center; color:#f3e9d6; background:#161918; border-bottom:1px solid #bca47a55; }
+.draft-film-title::before,.draft-film-title::after { content:''; position:absolute; left:18px; right:18px; height:10px; opacity:.65; background:radial-gradient(ellipse 5px 3px at center,#c1a675 85%,transparent 95%) 0 0 / 24px 10px repeat-x; }
+.draft-film-title::before { top:13px; }.draft-film-title::after { bottom:13px; }
+.draft-film-overline,.draft-film-subline { font:600 9px/1.6 Georgia,serif; letter-spacing:.25em; color:#c9ae7c; }
+.draft-film-reel { font-size:15px; line-height:1; color:#c9ae7c; margin:17px 0 12px; }
+.draft-film-title strong { font:normal clamp(29px,8vw,40px)/1.25 Georgia,'Apple SD Gothic Neo',serif; letter-spacing:-.055em; word-break:keep-all; }
+.draft-film-title strong i { font:italic 25px Georgia,serif; color:#c9ae7c; margin:0 4px; }
+.draft-film-subline { margin-top:22px; }
+.draft-poster-body { background:#161918; color:#eee7d9; }
+.draft-ticker { min-height:54px; background:#c2a675; border:0; border-bottom:1px solid #2228; color:#191c1b; font:600 9px/1.4 Georgia,serif; letter-spacing:.11em; }
+.draft-ticker b { color:#343329; }
+.draft-poster-section { background:#171a19; color:#eee7d9; border-bottom:1px solid #bfa77755; padding:68px 30px 72px; }
+.draft-poster-section:nth-of-type(even) { background:#1e211f; }
+.draft-section-index { color:#c9ad79; font:normal 17px/1 Georgia,serif; gap:14px; letter-spacing:.05em; }
+.draft-section-index::after { content:''; height:1px; flex:1; background:#bda77c55; }
+.draft-section-index>span { order:1; color:#d7c39f; font:600 10px/1.5 Georgia,'Apple SD Gothic Neo',serif; letter-spacing:.17em; }
+.draft-poster-section h2 { margin:38px 0 30px; font-weight:600; letter-spacing:-.06em; line-height:1.32; }
+.draft-poster-section h2 em { color:#c9ad79; }
+.draft-poster-section p { color:#e9e1d2; }
+.draft-poster-section .draft-date-card p,.draft-poster-section .draft-copy-fields p { color:#242623; }
+.draft-poster-section .draft-calendar-error { color:#e0c38b; }
+.draft-scripture { border-left:1px solid #c9ad79; padding-left:18px; }
+.draft-scripture blockquote+blockquote { border-color:#bda77c44; }
+.draft-scripture cite,.draft-couple small { color:#bdb5a8; }
+.draft-flower { color:#c9ad79; opacity:.24; }
+.draft-couple { border-top-color:#bda77c55; }.draft-couple i { color:#c9ad79; }
+.draft-date-card { background:#eee8dc; color:#242623; border:1px solid #c4ad81; box-shadow:8px 8px 0 #c1a67535; }
+.draft-date-card .draft-ceremony-hour,.draft-ceremony-hall { color:#80613a; }
+.draft-ceremony-details,.draft-calendar th { border-color:#3d302842; }
+.draft-calendar :is(th,td):first-child { color:#866b47; }
+.draft-calendar .is-wedding-day>span { background:#745b39; color:#fff9ea; }
+.draft-calendar .is-wedding-day i { color:#745b39; }
+.draft-countdown { background:#c2a67518; border-color:#c2a6757a; color:#e0c38b; border-radius:0; }
+.draft-studio .draft-calendar-add { color:#eee7d9; border-color:#c2a67588; border-radius:0; }
+.draft-studio .draft-calendar-add:hover { background:#c2a67525; }
+.draft-gallery { padding-inline:22px; }
+.draft-gallery-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; max-width:none; aspect-ratio:auto; margin-top:30px; padding:20px 0; border-top:1px solid #bca47a66; border-bottom:1px solid #bca47a66; }
+.draft-gallery-grid .draft-photo-pin { position:relative; inset:auto; width:auto; z-index:auto; --pin-turn:0deg; }
+.draft-studio .draft-gallery-grid .draft-photo-print { padding:8px 18px; background:#090b0b; border:1px solid #33342c; box-shadow:none; }
+.draft-studio .draft-gallery-grid .draft-photo-print:hover { background:#26241f; }
+.draft-photo-print::before,.draft-photo-print::after { content:''; position:absolute; top:0; bottom:0; width:7px; background:radial-gradient(ellipse 3px 5px at center,#c7b798 85%,transparent 95%) center 0 / 7px 19px repeat-y; opacity:.65; }
+.draft-photo-print::before { left:5px; }.draft-photo-print::after { right:5px; }
+.draft-gallery-grid .draft-photo-pin img { filter:grayscale(.55) sepia(.1); }
+.draft-location-card { border-color:#bca47a66; }
+.draft-location-title .draft-location-hall,.draft-location-arrow { color:#d1b783; }
+.draft-location-map { border-color:#bca47a66; }
+.draft-studio .draft-map-links>:is(a,button),.draft-venue-phone { color:#f0e7d8; border-color:#bca47a77; }
+.draft-studio .draft-map-links>:is(a,button):hover { background:#bca47a22; }
+.draft-studio .draft-account-trigger { color:#f0e7d8; background:#c2a6751c; }
+.draft-studio .bride .draft-account-trigger { color:#e4c794; background:#c2a6751c; }
+.draft-studio .draft-account-copy,.draft-studio .bride .draft-account-copy { color:#eee7d9; }
+.draft-account-group { border-color:#bca47a66; border-radius:0; }
+.draft-account-group li+li { border-color:#bca47a44; }
+.draft-share { background:#1e211f; color:#eee7d9; border-bottom:1px solid #bca47a55; }
+.draft-share-actions button { border-color:#bca47a88; border-radius:0; }
+.draft-share-actions button:last-child { color:#d6ba87; border-color:#bca47a88; }
+.draft-poster-footer { position:relative; background:#101312; color:#eee7d9; padding:72px 24px 78px; }
+.draft-poster-footer::before { content:'✦  THE END  ✦'; display:block; margin-bottom:40px; color:#c9ad79; font:600 10px Georgia,serif; letter-spacing:.22em; }
+.draft-poster-footer strong { color:#d8bf92; }
+.draft-poster-footer>span:last-of-type { color:#b9a783; }
+/* Keep the existing palette controls meaningful within the cinema treatment. */
+.draft-poster-body { --cinema-gold:color-mix(in srgb,var(--draft-pink) 55%,#f2d7a2); --cinema-dark:color-mix(in srgb,#111717 90%,var(--draft-blue)); background:var(--cinema-dark); }
+.draft-film-title,.draft-poster-section { background:var(--cinema-dark); }
+.draft-poster-section:nth-of-type(even),.draft-share { background:color-mix(in srgb,var(--cinema-dark) 90%,#bca47a); }
+.draft-film-overline,.draft-film-subline,.draft-film-reel,.draft-section-index,.draft-poster-section h2 em { color:var(--cinema-gold); }
+.draft-date-card { background:var(--draft-paper); }
+.draft-ticker { background:var(--cinema-gold); }
+@media (max-width:380px) { .draft-gallery-grid { gap:5px; }.draft-studio .draft-gallery-grid .draft-photo-print { padding-inline:14px; }.draft-film-title { min-height:220px; } }
