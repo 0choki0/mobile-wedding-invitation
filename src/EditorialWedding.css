@@ -137,13 +137,9 @@
 .draft-studio .draft-poster-footer { background: var(--draft-blue); color: var(--draft-paper); }
 .draft-studio .draft-poster-footer strong { font-family: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif; font-weight: 400; }
 .draft-studio .draft-poster-footer .draft-footer-verse { font-family: Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; }
-/* Feedback and dialogs sit outside the poster but inherit the same palette. */
-.draft-studio .draft-calendar-guide,
-.draft-studio .draft-toast,
-.draft-studio .draft-map-copy-status,
-.draft-studio .draft-account-status {
+/* Dialogs use warm paper. Copy feedback keeps its shared bottom-center toast style. */
+.draft-studio .draft-calendar-guide {
   border-color: #C5B398;
-  border-radius: 3px;
   background: var(--draft-paper);
   color: var(--draft-blue);
   box-shadow: 0 3px 12px #3d302812;
@@ -157,6 +153,44 @@
 .draft-studio .draft-photo-pin img,
 .draft-studio .draft-lightbox img,
 .draft-studio .draft-location-route-map img { filter: none !important; }
+/* Carry the same quiet palette into the editing frame and the cover controls.
+   Do not style the intro lettering, its position, or its animation. */
+.draft-studio:not(.is-preview) { background: #F7F3EB; color: #3D3028; }
+.draft-studio .draft-header { border-color: #C5B398; }
+.draft-studio .draft-header i,
+.draft-studio .draft-eyebrow,
+.draft-studio .draft-introduction > p,
+.draft-studio .draft-canvas-caption,
+.draft-studio .draft-bottom-note { color: #8C7355; }
+.draft-studio .draft-inspector,
+.draft-studio .draft-copy-fields { background: #F7F3EB; border-color: #C5B398; }
+.draft-studio .draft-tabs { background: #E5DAC9; }
+.draft-studio .draft-tabs button[aria-pressed='true'] { background: #F7F3EB; box-shadow: 0 1px 5px #3d30281a; }
+.draft-studio .draft-inspector button,
+.draft-studio .draft-header button:not(.draft-primary),
+.draft-studio .draft-preview-controls button,
+.draft-studio .draft-edit-text-button,
+.draft-studio .draft-copy-editor summary { border-color: #C5B398; color: #3D3028; background: #F7F3EB; }
+.draft-studio button.draft-primary,
+.draft-studio .draft-mobile-tools,
+.draft-studio .draft-calendar-guide-copy { background: #3D3028; border-color: #3D3028; color: #F7F3EB; }
+.draft-studio button.draft-primary:hover:not(:disabled),
+.draft-studio .draft-mobile-tools:hover:not(:disabled) { background: #594839; }
+.draft-studio .draft-field :is(textarea,input),
+.draft-studio .draft-coordinate-fields input,
+.draft-studio .draft-rotation-tools input,
+.draft-studio .draft-copy-fields :is(textarea,input) { border-color: #C5B398; background: #F7F3EB; color: #3D3028; accent-color: #8C7355; }
+.draft-studio .draft-palette-heading,
+.draft-studio .draft-save-tools { border-color: #C5B398; }
+.draft-studio :is(.draft-help,.draft-palette-heading p,.draft-field small,.draft-color-field > span,.draft-save-tools p,.draft-palette-heading > span) { color: #8C7355; }
+.draft-studio .draft-notice { color: #3D3028; background: #E5DAC9; }
+.draft-studio :focus-visible { outline-color: #8C7355; }
+.draft-studio.is-preview .draft-scroll-note,
+.draft-studio:not(.is-preview) .draft-scroll-note { color: #F7F3EB; text-shadow: 0 1px 8px #3d302899; }
+.draft-studio .draft-event-float,
+.draft-studio .draft-bgm-glass { background: #3d302826; box-shadow: inset 0 1px 0 #fff9ea1a, 0 3px 12px #3d30281a; }
+.draft-studio .draft-bgm-toggle:hover .draft-bgm-glass { background: #3d302840; }
+.draft-studio .draft-poster-body .draft-calendar-guide-url input { border-color: #C5B398; }
 @media (max-width: 380px) {
   .draft-studio .draft-poster-body .draft-section-index { font-size: 28px; }
   .draft-studio .draft-poster-body .draft-ticker { font-size: 9px; letter-spacing: .1em; }
