@@ -528,11 +528,6 @@ export default function DraftStudio({ variant }: { variant?: InvitationVariant }
           </section>
 
           <div className="draft-poster-body" id="draft-body" inert={coverScrollLocked}>
-            <div className="draft-ticket-wrap"><div className="draft-ticket" aria-label="결혼식 초대 티켓">
-              <div className="draft-ticket-top"><span>WEDDING INVITATION</span><span>№ 01</span></div>
-              <div className="draft-ticket-main"><span className="draft-ticket-kicker">A DAY TO REMEMBER</span><strong>{copy.groom} <i aria-hidden="true">&</i> {copy.bride}</strong><span className="draft-ticket-invite">{copy.greetingInvite}</span></div>
-              <div className="draft-ticket-stub"><div className="draft-ticket-facts"><span><small>WHEN</small><time dateTime={copy.ceremonyDate && copy.ceremonyTime ? `${copy.ceremonyDate}T${copy.ceremonyTime}:00+09:00` : undefined}>{ceremonyDay}<br />{ceremonyHour}</time></span><span><small>WHERE</small><b>{copy.venueName}<br />{copy.venueHall}</b></span></div><span className="draft-ticket-barcode" aria-hidden="true" /></div>
-            </div></div>
             <div className="draft-ticker"><span>{copy.tickerLeft}</span><b><DraftIchthys /></b><span>{copy.tickerRight}</span><b><DraftCross /></b></div>
             <section className="draft-poster-section draft-greeting">
               <div className="draft-section-index">01 <DraftCross /><span>{copy.greetingLabel}</span></div><h2>{copy.greetingTitle}<em>{copy.greetingAccent}</em></h2>{(copy.scriptureKorean || copy.scriptureEnglish) && <div className="draft-scripture">{copy.scriptureKorean && <blockquote lang="ko"><p>{copy.scriptureKorean}</p><cite>에베소서 5:31–32 · 개역개정</cite></blockquote>}{copy.scriptureEnglish && <blockquote lang="en"><p>{copy.scriptureEnglish}</p><cite>Ephesians 5:31–32 · ESV</cite></blockquote>}</div>}{copy.greetingMessage && <p>{copy.greetingMessage}</p>}<p>{copy.greetingInvite}</p><div className="draft-couple"><span><small>{copy.groomParents}</small><strong>{copy.groom}</strong></span><i aria-hidden="true">&</i><span><small>{copy.brideParents}</small><strong>{copy.bride}</strong></span></div>{editCopy('greeting')}

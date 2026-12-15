@@ -97,28 +97,3 @@
 .draft-footer-cross .draft-cross { width:17px; height:24px; stroke-width:2.5; }
 .draft-poster-footer .draft-footer-cross + strong { margin-top:16px; }
 @media (max-width:380px) { .draft-cover-layer::after { inset:12px; }.draft-cover-layer .draft-scroll-note { bottom:38px; }.draft-ticker { gap:8px; font-size:8px; } }
-
-/* The invitation unfolds as a keepsake admission ticket below the original cover. */
-.draft-ticket-wrap { padding:34px 22px 38px; background:color-mix(in srgb,var(--film-ink) 9%,var(--draft-paper)); }
-.draft-ticket { position:relative; background:var(--draft-paper); color:var(--draft-blue); border:1px solid color-mix(in srgb,var(--draft-blue) 48%,transparent); box-shadow:4px 5px 0 color-mix(in srgb,var(--draft-blue) 17%,transparent); }
-.draft-ticket-top { display:flex; justify-content:space-between; gap:10px; padding:13px 18px; background:var(--film-ink); color:#f4eddf; font:10px/1.4 Georgia,serif; letter-spacing:.16em; }
-.draft-ticket-main { display:flex; flex-direction:column; align-items:center; padding:36px 20px 32px; text-align:center; }
-.draft-ticket-kicker { color:var(--draft-pink); font:11px/1.4 Georgia,serif; letter-spacing:.2em; }
-.draft-ticket-main strong { display:block; margin:17px 0 14px; font:600 clamp(25px,7vw,33px)/1.3 Georgia,'Apple SD Gothic Neo',serif; letter-spacing:-.055em; overflow-wrap:anywhere; }
-.draft-ticket-main i { color:var(--draft-pink); font-weight:400; }
-.draft-ticket-invite { font-size:12px; line-height:1.8; white-space:pre-line; word-break:keep-all; }
-.draft-ticket-stub { position:relative; padding:22px 18px 16px; border-top:1px dashed color-mix(in srgb,var(--draft-blue) 50%,transparent); }
-.draft-ticket-stub::before,.draft-ticket-stub::after { content:''; position:absolute; top:-10px; width:18px; height:18px; border:1px solid color-mix(in srgb,var(--draft-blue) 48%,transparent); border-radius:50%; background:color-mix(in srgb,var(--film-ink) 9%,var(--draft-paper)); }
-.draft-ticket-stub::before { left:-10px; }.draft-ticket-stub::after { right:-10px; }
-.draft-ticket-facts { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
-.draft-ticket-facts>span { min-width:0; }.draft-ticket-facts>span+span { border-left:1px solid color-mix(in srgb,var(--draft-blue) 20%,transparent); padding-left:16px; }
-.draft-ticket-facts small { display:block; margin-bottom:9px; font:10px/1.4 Georgia,serif; letter-spacing:.18em; color:var(--draft-pink); }
-.draft-ticket-facts :is(time,b) { display:block; font-size:12px; line-height:1.65; font-weight:600; overflow-wrap:anywhere; word-break:keep-all; }
-.draft-ticket-barcode { display:block; width:105px; height:27px; margin:23px 0 0 auto; background:repeating-linear-gradient(90deg,var(--draft-blue) 0 2px,transparent 2px 4px,var(--draft-blue) 4px 5px,transparent 5px 8px,var(--draft-blue) 8px 12px,transparent 12px 15px); opacity:.8; }
-/* Calendar card echoes the ticket perforation without hiding its date or controls. */
-.draft-date-card { position:relative; border-style:dashed; }
-.draft-date-card::before,.draft-date-card::after { content:''; position:absolute; top:50%; width:14px; height:28px; background:var(--draft-paper); border:1px solid color-mix(in srgb,var(--draft-blue) 35%,transparent); }
-.draft-date-card::before { left:-1px; transform:translate(-50%,-50%); border-radius:0 20px 20px 0; border-left:0; }
-.draft-date-card::after { right:-1px; transform:translate(50%,-50%); border-radius:20px 0 0 20px; border-right:0; }
-.is-large-type .draft-ticket-invite,.is-large-type .draft-ticket-facts :is(time,b) { font-size:15px; }
-@media (max-width:350px) { .draft-ticket-wrap { padding-inline:16px; }.draft-ticket-top { padding-inline:12px; font-size:9px; }.draft-ticket-facts { gap:10px; }.draft-ticket-facts>span+span { padding-left:10px; } }
