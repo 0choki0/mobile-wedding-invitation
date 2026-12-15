@@ -86,6 +86,46 @@
 .draft-poster-footer { padding-block:76px; background:var(--film-ink); color:#f4eddf; }
 .draft-poster-footer strong { font-size:clamp(36px,10vw,48px); }
 .draft-poster-footer>span:last-of-type { color:#c9ae86; }
+/* A quieter order of service, without changing the opening image or lettering. */
+.draft-poster-body { --film-ink:#302e2a; --film-gold:#806b50; }
+.draft-ticker { border-bottom:1px solid #bca98d; }
+.draft-ticker .draft-ichthys { width:25px; height:19px; stroke-width:2.4; }
+.draft-ticker .draft-cross { width:13px; height:19px; stroke-width:2.5; }
+.draft-poster-section { border-bottom-color:color-mix(in srgb,var(--draft-blue) 18%,transparent); }
+.draft-section-index { font-size:12px; }
+.draft-section-index::after { background:color-mix(in srgb,var(--film-gold) 35%,transparent); }
+.draft-poster-section h2 em { color:var(--film-gold); font-style:normal; }
+.draft-greeting { padding-block:82px; }
+.draft-greeting h2 { margin-bottom:40px; }
+.draft-greeting .draft-scripture { margin:0 0 38px; padding:32px 14px; border-block:1px solid color-mix(in srgb,var(--film-gold) 38%,transparent); text-align:center; }
+.draft-greeting .draft-scripture blockquote { text-align:center; }
+.draft-greeting .draft-scripture blockquote+blockquote { margin-top:24px; padding-top:24px; border-top:1px solid color-mix(in srgb,var(--film-gold) 20%,transparent); }
+.draft-greeting .draft-scripture p { font-size:14px; line-height:2.15; }
+.draft-greeting .draft-scripture blockquote[lang=en] p { font:italic 14px/1.85 Georgia,serif; }
+.draft-greeting .draft-scripture cite { margin-top:16px; font-size:10px; letter-spacing:.06em; opacity:.75; }
+.draft-greeting>p { margin-inline:auto; max-width:32ch; word-break:keep-all; }
+.draft-couple { border-top-color:color-mix(in srgb,var(--film-gold) 35%,transparent); }
+.draft-date-card { background:transparent; border-color:color-mix(in srgb,var(--film-gold) 44%,transparent); }
+.draft-countdown { border-radius:2px; background:transparent; }
+.draft-gallery { background:color-mix(in srgb,var(--film-gold) 7%,var(--draft-paper)); color:var(--draft-blue); border-color:color-mix(in srgb,var(--film-gold) 35%,transparent); }
+.draft-gallery .draft-section-index,.draft-gallery .draft-section-index .draft-cross { color:var(--film-gold); }
+.draft-studio .draft-gallery .draft-section-index>span { color:var(--draft-blue); text-shadow:none; }
+.draft-gallery .draft-section-index::after { background:color-mix(in srgb,var(--film-gold) 35%,transparent); }
+.draft-gallery h2 em { color:var(--film-gold); }
+.draft-gallery .draft-photo-pin .draft-photo-print { background:#faf8f2; box-shadow:0 3px 12px #302e2a26; }
+.draft-photo-pin.is-pinned .draft-photo-print { animation:draft-photo-settle 1s var(--pin-delay) ease-out both; }
+@keyframes draft-photo-settle { from { opacity:0; transform:translateY(12px) rotate(var(--pin-turn)); } to { opacity:1; transform:translateY(0) rotate(var(--pin-turn)); } }
+.draft-motion-item.is-in-view,.draft-motion-item.is-in-view.draft-section-index,
+h2.draft-motion-item.is-in-view,.draft-motion-item.is-in-view.draft-date-heading,
+.draft-motion-item.is-in-view.draft-couple,.draft-motion-item.is-in-view.draft-date-card,
+.draft-motion-item.is-in-view.draft-location-card,.draft-motion-item.is-in-view.draft-location-map,
+.draft-motion-item.is-in-view.draft-accounts { animation:draft-quiet-reveal .8s ease-out both; }
+@keyframes draft-quiet-reveal { from { opacity:0; translate:0 12px; } to { opacity:1; translate:0 0; } }
+.draft-motion-item.is-in-view .draft-countdown { animation:none; }
+.draft-poster-footer { border-top:1px solid #bca98d; }
+@media (prefers-reduced-motion:reduce) {
+  .draft-photo-pin.is-pinned .draft-photo-print,.draft-motion-item.is-in-view { animation:none; }
+}
 /* Small liturgical marks repeat through the programme without touching the photo lettering. */
 .draft-section-index .draft-cross { flex:none; width:10px; height:15px; stroke-width:3.5; color:var(--film-gold); }
 .draft-gallery .draft-section-index .draft-cross { color:#c9ae86; }
