@@ -56,3 +56,34 @@
   color: #292725;
   text-shadow: 0 1px 8px rgba(243, 241, 236, 0.72);
 }
+
+/* Film programme: the opening photo and its protected lettering stay untouched. */
+.draft-cover-layer::before { content:''; position:absolute; z-index:1; inset:0; pointer-events:none; background:linear-gradient(180deg,rgba(12,15,17,.32),transparent 25%,transparent 55%,rgba(12,15,17,.62)); }
+.draft-cover-layer::after { content:''; position:absolute; z-index:3; inset:18px; border:1px solid rgba(255,249,234,.52); pointer-events:none; box-shadow:inset 0 0 0 1px rgba(20,19,18,.12); }
+.draft-cover-layer .draft-scene-content { z-index:2; }
+.draft-cover-layer .draft-scroll-note { bottom:46px; color:#fff9ea; text-shadow:0 2px 12px #0d1019; }
+.draft-poster-body { --film-ink:#242623; --film-gold:#9b7951; }
+.draft-ticker { justify-content:center; gap:16px; padding:19px 12px; border:0; background:var(--film-ink); color:#f4eddf; font-family:Georgia,serif; font-size:10px; font-weight:400; letter-spacing:.17em; }
+.draft-ticker b { color:#c5a57b; }
+.draft-poster-section { border-bottom:1px solid color-mix(in srgb,var(--draft-blue) 28%,transparent); padding-block:72px; }
+.draft-section-index { gap:14px; font:400 13px/1.4 Georgia,serif; letter-spacing:.18em; color:var(--film-gold); }
+.draft-section-index::after { content:''; flex:1; height:1px; background:color-mix(in srgb,var(--draft-blue) 24%,transparent); }
+.draft-section-index>span { font:500 10px/1.4 -apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif; letter-spacing:.2em; }
+.draft-poster-section h2 { font-family:Georgia,'Apple SD Gothic Neo',serif; font-weight:500; line-height:1.3; letter-spacing:-.055em; }
+.draft-poster-section h2 em { font-style:italic; font-weight:400; }
+.draft-greeting { text-align:center; }
+.draft-greeting .draft-section-index,.draft-greeting .draft-scripture { text-align:left; }
+.draft-greeting .draft-flower { top:100px; opacity:.35; }
+.draft-date-card { border:1px solid color-mix(in srgb,var(--draft-blue) 35%,transparent); box-shadow:none; background:color-mix(in srgb,#fff 75%,var(--draft-paper)); }
+.draft-calendar .is-wedding-day>span { background:var(--film-ink); color:#fff9ea; }
+.draft-gallery { background:var(--film-ink); color:#f4eddf; border-color:#bda47e; }
+.draft-gallery .draft-section-index { color:#c9ae86; }
+.draft-gallery .draft-section-index>span { color:#f4eddf; }
+.draft-gallery .draft-section-index::after { background:#f4eddf55; }
+.draft-gallery h2 em { color:#c9ae86; }
+.draft-gallery .draft-photo-pin .draft-photo-print { background:#e8e0d2; box-shadow:0 12px 24px #0008; }
+.draft-location-card { border-color:color-mix(in srgb,var(--draft-blue) 45%,transparent); }
+.draft-poster-footer { padding-block:76px; background:var(--film-ink); color:#f4eddf; }
+.draft-poster-footer strong { font-size:clamp(36px,10vw,48px); }
+.draft-poster-footer>span:last-of-type { color:#c9ae86; }
+@media (max-width:380px) { .draft-cover-layer::after { inset:12px; }.draft-cover-layer .draft-scroll-note { bottom:38px; }.draft-ticker { gap:8px; font-size:8px; } }
