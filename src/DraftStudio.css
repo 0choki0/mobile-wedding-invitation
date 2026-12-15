@@ -144,6 +144,8 @@
 .draft-account-group { border:1px solid color-mix(in srgb,var(--draft-blue) 25%,transparent); border-radius:6px; margin-top:12px; }
 .draft-studio .draft-account-trigger { width:100%; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:14px 12px; min-height:48px; border:0; font-size:14px; font-weight:700; color:var(--draft-blue); background:color-mix(in srgb,var(--draft-blue) 5%,var(--draft-paper)); }
 .draft-studio .bride .draft-account-trigger { color:var(--draft-pink); background:color-mix(in srgb,var(--draft-pink) 5%,var(--draft-paper)); }
+.draft-studio .draft-account-trigger:hover:not(:disabled) { background:color-mix(in srgb,var(--draft-blue) 16%,var(--draft-paper)); }
+.draft-studio .bride .draft-account-trigger:hover:not(:disabled) { background:color-mix(in srgb,var(--draft-pink) 16%,var(--draft-paper)); }
 .draft-account-toggle { font-size:18px; font-weight:400; transition:transform .45s cubic-bezier(.22,1,.36,1); }
 .draft-account-group.is-open .draft-account-toggle { transform:rotate(45deg); }
 .draft-account-panel { display:grid; grid-template-rows:0fr; opacity:0; transition:grid-template-rows .48s cubic-bezier(.22,1,.36,1),opacity .3s ease; }
