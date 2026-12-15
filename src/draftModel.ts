@@ -15,7 +15,7 @@ export const defaults: DraftConfig = {
   // Approved snapshot exported from Zen on 2026-09-25; percentages stay exact.
   intro: { text: "We're getting\nmarried", x: 51, y: 24.209302325581397, width: 94, color: '#F2F0EA', rotation: -8 },
   main: { text: 'Wedding\nInvitation', x: 50, y: 16.88372093023256, width: 76.32558139534883, color: '#F2F0EA', rotation: 0 },
-  palette: { background: '#F3F1EC', blue: '#292927', pink: '#77756F' },
+  palette: { background: '#F3F1EC', blue: '#292725', pink: '#817D76' },
   copy: { ...copyDefaults },
 }
 export const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value))
