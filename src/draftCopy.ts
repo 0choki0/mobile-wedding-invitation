@@ -8,7 +8,7 @@ export const copyDefaults = {
   "greetingLabel": "THE INVITATION",
   "greetingTitle": "우리",
   "greetingAccent": "결혼합니다.",
-  "greetingMessage": "",
+  "greetingMessage": "\n작업실 저장 검증",
   "greetingInvite": "따뜻한 마음으로 오셔서 저희의 새로운 시작을 축복해 주시면 감사하겠습니다.",
   "groom": "이준호",
   "bride": "전예슬",
