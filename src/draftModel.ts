@@ -12,11 +12,10 @@ export type DraftConfig = {
 }
 export const storageKey = 'wedding-junho-yeseul-v1'
 export const defaults: DraftConfig = {
-  version: 1,
   // Approved snapshot exported from Zen on 2026-09-25; percentages stay exact.
-  intro: { text: "We're getting\nmarried", x: 51, y: 24.209302325581397, width: 94, color: '#F4D84F', rotation: -8 },
-  main: { text: 'Wedding\nInvitation', x: 50, y: 16.88372093023256, width: 76.32558139534883, color: '#203F76', rotation: 0 },
-  palette: { background: '#F4F4F0', blue: '#274D85', pink: '#B94470' },
+  intro: { text: "We're getting\nmarried", x: 51, y: 24.209302325581397, width: 94, color: '#F2F0EA', rotation: -8 },
+  main: { text: 'Wedding\nInvitation', x: 50, y: 16.88372093023256, width: 76.32558139534883, color: '#F2F0EA', rotation: 0 },
+  palette: { background: '#F3F1EC', blue: '#292927', pink: '#77756F' },
   copy: { ...copyDefaults },
 }
 export const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value))

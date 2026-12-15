@@ -31,3 +31,15 @@
 .draft-studio .draft-accounts .draft-account-status { font-size:12px; margin:0; }
 .draft-accounts .draft-account-hint { font-size:11px; margin:14px 0 0; }
 .is-large-type .draft-map-copy-status,.is-large-type .draft-account-status { font-size:15px; }
+
+/* A restrained monochrome finish across portrait, gallery and venue images. */
+.draft-studio .draft-photo,
+.draft-studio .draft-photo-pin img,
+.draft-studio .draft-lightbox img,
+.draft-studio .draft-location-route-map img {
+  filter: grayscale(1) contrast(1.04);
+}
+.draft-studio .draft-scroll-note {
+  color: #f3f1ec;
+  text-shadow: 0 1px 8px rgba(20, 20, 19, 0.62);
+}
