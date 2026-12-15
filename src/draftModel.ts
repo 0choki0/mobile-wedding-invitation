@@ -22,6 +22,14 @@ export const clamp = (value: number, min: number, max: number) => Math.min(max, 
 export const normalizeText = (text: string) => text.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, '-')
 export const isSupportedText = (text: string) => /^[\x20-\x7e\n]*$/.test(normalizeText(text))
 
+// Bring the former blue/rose defaults into the restrained charcoal palette,
+// while leaving any genuinely custom colors untouched.
+const legacyMonochrome: Record<string, string> = {
+  '#274D85': '#292725', '#B94470': '#817D76',
+  '#173E78': '#292725', '#E24F3D': '#817D76',
+}
+const monochromeColor = (value: string) => legacyMonochrome[value.toUpperCase()] ?? value
+
 export function parseConfig(raw: unknown): DraftConfig {
   if (!raw || typeof raw !== 'object') throw new Error('초안 설정 파일이 아닙니다.')
   const item = raw as DraftConfig
@@ -73,9 +81,9 @@ export function parseConfig(raw: unknown): DraftConfig {
   if ((copy.ceremonyDate && !parseCeremonyDate(copy.ceremonyDate)) || (copy.ceremonyTime && !validCeremonyTime(copy.ceremonyTime)) || (copy.ceremonyEndTime && !validCeremonyTime(copy.ceremonyEndTime))) throw new Error('예식 날짜와 시간을 확인해주세요.')
   return {
     version: 1,
-    intro: { ...item.intro, text: normalizeText(item.intro.text), rotation: item.intro.rotation ?? 0 },
-    main: { ...item.main, text: normalizeText(item.main.text), rotation: item.main.rotation ?? 0 },
-    palette: { background: item.palette.background, blue: item.palette.blue, pink: item.palette.pink },
+    intro: { ...item.intro, color: monochromeColor(item.intro.color), text: normalizeText(item.intro.text), rotation: item.intro.rotation ?? 0 },
+    main: { ...item.main, color: monochromeColor(item.main.color), text: normalizeText(item.main.text), rotation: item.main.rotation ?? 0 },
+    palette: { background: item.palette.background, blue: monochromeColor(item.palette.blue), pink: monochromeColor(item.palette.pink) },
     copy: { ...copy },
   }
 }
