@@ -529,16 +529,6 @@ export default function DraftStudio({ variant }: { variant?: InvitationVariant }
 
           <div className="draft-poster-body" id="draft-body" inert={coverScrollLocked}>
             <div className="draft-ticker"><span>{copy.tickerLeft}</span><b><DraftIchthys /></b><span>{copy.tickerRight}</span><b><DraftCross /></b></div>
-            <div className="draft-book-title-page" aria-label="청첩장 표제지">
-              <span className="draft-book-edition">A WEDDING INVITATION <span aria-hidden="true">·</span> {copy.ceremonyDate?.slice(0, 4)}</span>
-              <div className="draft-book-emblem" aria-hidden="true"><DraftCross /></div>
-              <p className="draft-book-overline">THE BOOK OF OUR BEGINNING</p>
-              <h2>우리의<br /><em>새로운 이야기</em></h2>
-              <div className="draft-book-rule" aria-hidden="true"><span>✦</span></div>
-              <p className="draft-book-names">{copy.groom} <span aria-hidden="true">&</span> {copy.bride}</p>
-              <p className="draft-book-invitation">{copy.footerLabel}</p>
-              <span className="draft-book-folio">EST. {copy.ceremonyDate?.slice(0, 4)} <span aria-hidden="true">✦</span> SOLI DEO GLORIA</span>
-            </div>
             <section className="draft-poster-section draft-greeting">
               <div className="draft-section-index">01 <DraftCross /><span>{copy.greetingLabel}</span></div><h2>{copy.greetingTitle}<em>{copy.greetingAccent}</em></h2>{(copy.scriptureKorean || copy.scriptureEnglish) && <div className="draft-scripture">{copy.scriptureKorean && <blockquote lang="ko"><p>{copy.scriptureKorean}</p><cite>에베소서 5:31–32 · 개역개정</cite></blockquote>}{copy.scriptureEnglish && <blockquote lang="en"><p>{copy.scriptureEnglish}</p><cite>Ephesians 5:31–32 · ESV</cite></blockquote>}</div>}{copy.greetingMessage && <p>{copy.greetingMessage}</p>}<p>{copy.greetingInvite}</p><div className="draft-couple"><span><small>{copy.groomParents}</small><strong>{copy.groom}</strong></span><i aria-hidden="true">&</i><span><small>{copy.brideParents}</small><strong>{copy.bride}</strong></span></div>{editCopy('greeting')}
             </section>
