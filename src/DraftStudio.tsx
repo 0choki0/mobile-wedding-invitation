@@ -75,6 +75,7 @@ export default function DraftStudio({ variant }: { variant?: InvitationVariant }
   const [scene, setScene] = useState<Scene>('intro')
   const [preview, setPreview] = useState(() => published || isPreviewUrl())
   const [phase, setPhase] = useState<'intro' | 'leaving' | 'main'>('intro')
+  const [returnedIntro, setReturnedIntro] = useState(false)
   const [mainReady, setMainReady] = useState(false)
   const [mainLetteringReady, setMainLetteringReady] = useState(false)
   const finishMainLettering = useCallback(() => setMainLetteringReady(true), [])
@@ -119,7 +120,7 @@ export default function DraftStudio({ variant }: { variant?: InvitationVariant }
     const themes = Array.from(document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]'))
     const previousMedia = themes.map(meta => meta.getAttribute('media'))
     root.classList.add('draft-preview-page')
-    root.style.setProperty('--draft-edge-photo', `url("${photo(phase === 'main' ? 'main' : 'intro', 1400)}")`)
+    root.style.setProperty('--draft-edge-photo', `url("${photo(phase === 'main' && !returnedIntro ? 'main' : 'intro', 1400)}")`)
     themes.forEach(meta => meta.setAttribute('media', 'not all'))
     return () => {
       if (!hadClass) root.classList.remove('draft-preview-page')
@@ -130,7 +131,7 @@ export default function DraftStudio({ variant }: { variant?: InvitationVariant }
         else meta.setAttribute('media', previousMedia[index]!)
       })
     }
-  }, [preview, phase])
+  }, [preview, phase, returnedIntro])
 
   useLayoutEffect(() => {
     // A reload must restore saved percentages, not overwrite them from a loading
@@ -182,7 +183,7 @@ export default function DraftStudio({ variant }: { variant?: InvitationVariant }
   }, [persist, preview])
   useEffect(() => {
     if (published) return
-    const syncMode = () => { setConfig(readSaved()); setPreview(isPreviewUrl()); setPhase('intro'); setMainReady(false); setMainLetteringReady(false); setInline(false) }
+    const syncMode = () => { setConfig(readSaved()); setPreview(isPreviewUrl()); setPhase('intro'); setReturnedIntro(false); setMainReady(false); setMainLetteringReady(false); setInline(false) }
     window.addEventListener('popstate', syncMode)
     return () => window.removeEventListener('popstate', syncMode)
   }, [published])
@@ -207,6 +208,18 @@ export default function DraftStudio({ variant }: { variant?: InvitationVariant }
     const timer = window.setTimeout(() => setPhase('main'), motion.introFadeMs)
     return () => window.clearTimeout(timer)
   }, [phase, motion.introFadeMs])
+  useEffect(() => {
+    if (!preview || phase !== 'main') return
+    let hasScrolledPastCover = false
+    const syncCover = () => {
+      const y = window.scrollY
+      if (y >= (stage.current?.offsetHeight ?? window.innerHeight)) hasScrolledPastCover = true
+      setReturnedIntro(current => current ? y <= 32 : hasScrolledPastCover && y <= 2)
+    }
+    window.addEventListener('scroll', syncCover, { passive:true })
+    syncCover()
+    return () => window.removeEventListener('scroll', syncCover)
+  }, [preview, phase, replay])
   useLayoutEffect(() => {
     if (!coverScrollLocked) return
     const root = document.documentElement, body = document.body
@@ -350,7 +363,7 @@ export default function DraftStudio({ variant }: { variant?: InvitationVariant }
   }
   const startPreview = () => {
     if (!preview) { const url = new URL(window.location.href); url.searchParams.set('mode', 'preview'); window.history.pushState(null, '', url) }
-    setInline(false); setPhase('intro'); setMainReady(false); setMainLetteringReady(false); setReplay(value => value + 1); setPreview(true)
+    setInline(false); setPhase('intro'); setReturnedIntro(false); setMainReady(false); setMainLetteringReady(false); setReplay(value => value + 1); setPreview(true)
     window.scrollTo({ top: 0, behavior: 'instant' })
   }
   const chooseScene = (value: Scene) => {
@@ -480,6 +493,10 @@ export default function DraftStudio({ variant }: { variant?: InvitationVariant }
                 {renderPhoto('main', true)}
                 <div className="draft-scene-content"><div className="draft-letter-position" style={position('main')} key={`main-${replay}-${phase === 'main'}`}>{phase === 'main' && renderLetters('main', true)}</div>{phase === 'main' && renderCoverNames(true)}<span className="draft-scroll-note">{copy.coverCaption} <span>↓</span></span></div>
               </div>
+              {phase === 'main' && returnedIntro && <div className="draft-intro-layer draft-returned-intro" aria-label="첫 화면">
+                {renderPhoto('intro')}
+                <div className="draft-scene-content"><div className="draft-letter-position" style={position('intro')}>{renderLetters('intro', false)}</div><span className="draft-intro-caption">{copy.introCaption}</span></div>
+              </div>}
               {phase !== 'main' && <><div className={`draft-intro-layer ${phase === 'leaving' ? 'is-leaving' : ''}`} key={`intro-${replay}`}>
                 {renderPhoto('intro')}
                 <div className="draft-scene-content"><div className="draft-letter-position" style={position('intro')}>{renderLetters('intro', true)}</div><span className="draft-intro-caption">{copy.introCaption}</span></div>
