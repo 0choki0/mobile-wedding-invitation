@@ -15,29 +15,33 @@ export const remote = 'https://github.com/' + repository + '.git'
 export const site = 'https://0choki0.github.io/mobile-wedding-invitation/'
 const editable = /^(src\/|public\/|docs\/|(?:invitation-a|invitation-b|design-lab|draft)\/index\.html$|index\.html$)/
 const allowedText = /\.(tsx?|jsx?|json|css|html|md|txt|svg|mjs)$/
-export function safeFile(name, textOnly = true) {
+export function safeFile(name, textOnly = true, workspace = project) {
   if (typeof name !== 'string' || name.includes('\\') || name.includes('\0') || name.split('/').some(p => p === '..' || p === '.' || p.startsWith('.')) || !editable.test(name) || (textOnly && !allowedText.test(name))) throw new Error('이 작업실의 편집 가능한 파일 경로가 아닙니다.')
-  const result = path.resolve(project, name)
-  if (!result.startsWith(project + path.sep)) throw new Error('작업 폴더 밖에 접근할 수 없습니다.')
+  const result = path.resolve(workspace, name)
+  if (!result.startsWith(workspace + path.sep)) throw new Error('작업 폴더 밖에 접근할 수 없습니다.')
   return result
 }
-export async function ensureNoSymlink(file) {
+export async function ensureNoSymlink(file, workspace = project) {
   let current = file
-  while (current !== project) {
+  while (current !== workspace) {
     try { if ((await fs.lstat(current)).isSymbolicLink()) throw new Error('심볼릭 링크는 사용할 수 없습니다.') } catch (e) { if (e.code !== 'ENOENT') throw e }
     current = path.dirname(current)
-    if (!current.startsWith(project)) throw new Error('잘못된 경로입니다.')
+    if (!current.startsWith(workspace + path.sep) && current !== workspace) throw new Error('잘못된 경로입니다.')
   }
 }
-export async function command(exe, args, cwd = project, log = () => {}) {
+export async function command(exe, args, cwd = project, log = () => {}, options = {}) {
   return await new Promise((resolve, reject) => {
+    if (options.signal?.aborted) { reject(options.signal.reason); return }
     const child = spawn(exe, args, { cwd, windowsHide: true, shell: false, env: { ...process.env, GIT_TERMINAL_PROMPT: '0', GCM_INTERACTIVE: 'Never' }, stdio: ['ignore', 'pipe', 'pipe'] })
     let output = ''
     const timer = setTimeout(() => { child.kill(); reject(new Error('작업 제한 시간을 초과했습니다.')) }, 240000)
+    const abort = () => { child.kill(); clearTimeout(timer); reject(options.signal.reason) }
+    options.signal?.addEventListener('abort', abort, { once: true })
+    const cleanup = () => { clearTimeout(timer); options.signal?.removeEventListener('abort', abort) }
     const receive = chunk => { const s = chunk.toString(); output = (output + s).slice(-30000); log(s) }
     child.stdout.on('data', receive); child.stderr.on('data', receive)
-    child.on('error', error => { clearTimeout(timer); reject(error) })
-    child.on('close', code => { clearTimeout(timer); if(code===0)resolve(output.trim());else reject(new Error(output.slice(-6000)||'명령 실행 실패')) })
+    child.on('error', error => { cleanup(); reject(error) })
+    child.on('close', code => { cleanup(); if(code===0)resolve(output.trim());else reject(new Error(output.slice(-6000)||'명령 실행 실패')) })
   })
 }
 export const git = (args, log) => command('git', args, project, log)
@@ -50,7 +54,7 @@ export async function initialize() {
     await git(['config', 'user.name', 'Wedding Workroom'])
   }
 }
-export async function filesList() {
+export async function filesList(workspace = project) {
   const result = []
   async function walk(dir, prefix = '') {
     for (const item of await fs.readdir(dir, { withFileTypes: true })) {
@@ -60,19 +64,19 @@ export async function filesList() {
       else if (item.isFile() && editable.test(name)) { const stat = await fs.stat(path.join(dir,item.name)); result.push({ path:name, size:stat.size, text:allowedText.test(name) }) }
     }
   }
-  await walk(project)
+  await walk(workspace)
   return result.sort((a,b)=>a.path.localeCompare(b.path))
 }
-export async function readText(name) {
-  const file = safeFile(name)
-  await ensureNoSymlink(file)
+export async function readText(name, workspace = project) {
+  const file = safeFile(name, true, workspace)
+  await ensureNoSymlink(file, workspace)
   if ((await fs.stat(file)).size > 500000) throw new Error('이 파일은 편집기에 표시하기에 너무 큽니다.')
   return fs.readFile(file, 'utf8')
 }
-export async function writeText(name, text) {
+export async function writeText(name, text, workspace = project) {
   if (typeof text !== 'string' || Buffer.byteLength(text) > 500000) throw new Error('파일은 500KB 이하여야 합니다.')
-  const file = safeFile(name)
-  await ensureNoSymlink(file)
+  const file = safeFile(name, true, workspace)
+  await ensureNoSymlink(file, workspace)
   await fs.mkdir(path.dirname(file), { recursive: true })
   await fs.writeFile(file, text)
 }
@@ -86,8 +90,8 @@ function copyNode(source) {
   if (!object) throw new Error('기본 청첩장 정보(copyDefaults)를 찾을 수 없습니다.')
   return object
 }
-export async function readCopy() {
-  const text = await readText('src/draftCopy.ts')
+export async function readCopy(workspace = project) {
+  const text = await readText('src/draftCopy.ts', workspace)
   const source = ts.createSourceFile('draftCopy.ts', text, ts.ScriptTarget.Latest, true)
   const result = {}
   for (const prop of copyNode(source).properties) {
@@ -116,10 +120,14 @@ export async function checkpoint(message) {
   return git(['rev-parse','HEAD'])
 }
 export async function history() {
-  const output = await git(['log','-20','--format=%H%x09%s%x09%cI'])
+  const output = await git(['log','-100','--format=%H%x09%s%x09%cI'])
   let items=output.split('\n').filter(Boolean).map(line=> {const [id,message,date]=line.split('\t');return {id,message,date}})
+  try {
+    const hidden = new Set(JSON.parse(await fs.readFile(path.join(runtime,'hidden-versions.json'),'utf8')).map(item=>item.id))
+    items=items.filter(item=>!hidden.has(item.id))
+  } catch(error) { if(error.code!=='ENOENT')throw error }
   try{const initial=JSON.parse(await fs.readFile(path.join(runtime,'initial-version.json'),'utf8'));const index=items.findIndex(item=>item.id===initial.id);if(index>=0){items=items.slice(0,index+1);items[index].message='초기 청첩장'}}catch(error){if(error.code!=='ENOENT')throw error}
-  return items
+  return items.slice(0,20)
 }
 export async function restore(id) {
   if (!/^[a-f0-9]{40}$/.test(id) || !(await history()).some(item=>item.id===id)) throw new Error('복원 가능한 버전이 아닙니다.')
@@ -163,17 +171,18 @@ function calendars(copy) {
   const fold=line=>{let n=0,out='';for(const c of line){const bytes=Buffer.byteLength(c);if(n+bytes>75){out+='\r\n ';n=1}out+=c;n+=bytes}return out}
   return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Wedding Workroom//KO','BEGIN:VEVENT','UID:our-wedding@mobile-wedding-invitation','DTSTAMP:'+stamp(new Date()),'DTSTART:'+stamp(start),'DTEND:'+stamp(end),'SUMMARY:'+escape(copy.groom+' ♥ '+copy.bride+' 결혼식'),'LOCATION:'+escape([copy.venueName,copy.venueHall,copy.venueAddress].join(' · ')),'END:VEVENT','END:VCALENDAR',''].map(fold).join('\r\n')
 }
-export async function buildProject(outDir, base, log=()=>{}) {
+export async function buildProject(outDir, base, log=()=>{}, workspace=project, options={}) {
   log('청첩장 파일을 검증하고 미리보기를 생성합니다.\n')
   if(!outDir.startsWith(runtime+path.sep))throw new Error('Invalid build output directory')
   const stagedOut=outDir+'.building'
-  await command(process.execPath,[path.join(root,'node_modules/typescript/bin/tsc'),'-p',path.join(project,'tsconfig.app.json'),'--noEmit'],project,log)
-  const copy = await readCopy()
+  await command(process.execPath,[path.join(root,'node_modules/typescript/bin/tsc'),'-p',path.join(workspace,'tsconfig.app.json'),'--noEmit'],workspace,log,options)
+  options.signal?.throwIfAborted()
+  const copy = await readCopy(workspace)
   const calendar = calendars(copy)
   const nodeModules = path.join(root,'node_modules') + path.sep
-  const within = candidate => candidate===project || candidate.startsWith(project+path.sep) || candidate.startsWith(nodeModules)
+  const within = candidate => candidate===workspace || candidate.startsWith(workspace+path.sep) || candidate.startsWith(nodeModules)
   await build({
-    configFile:false,envFile:false,root:project,base,publicDir:path.join(project,'public'),logLevel:'error',
+    configFile:false,envFile:false,root:workspace,base,publicDir:path.join(workspace,'public'),logLevel:'error',
     define:{'import.meta.env.VITE_PUBLIC_SITE_URL':JSON.stringify(site),'import.meta.env.VITE_KAKAO_JS_KEY':JSON.stringify(process.env.VITE_KAKAO_JS_KEY||'')},
     plugins:[react({babel:{babelrc:false,configFile:false}}),{
       name:'workroom-trusted-build',
@@ -187,8 +196,9 @@ export async function buildProject(outDir, base, log=()=>{}) {
       generateBundle(){if(calendar)for(const name of ['wedding','wedding-main','wedding-a','wedding-b'])this.emitFile({type:'asset',fileName:'calendar/'+name+'.ics',source:calendar})}
     }],
     css:{postcss:{plugins:[]}},
-    build:{outDir:stagedOut,emptyOutDir:true,rollupOptions:{input:Object.fromEntries(['index.html','invitation-a/index.html','invitation-b/index.html','draft/index.html','design-lab/index.html'].map((name,index)=>['page'+index,path.join(project,name)]))}}
+    build:{outDir:stagedOut,emptyOutDir:true,rollupOptions:{input:Object.fromEntries(['index.html','invitation-a/index.html','invitation-b/index.html','draft/index.html','design-lab/index.html'].map((name,index)=>['page'+index,path.join(workspace,name)]))}}
   })
+  options.signal?.throwIfAborted()
   await fs.rm(outDir,{recursive:true,force:true})
   await fs.cp(stagedOut,outDir,{recursive:true})
   await fs.rm(stagedOut,{recursive:true,force:true})

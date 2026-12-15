@@ -13,15 +13,24 @@ export type DraftConfig = {
 export const storageKey = 'wedding-junho-yeseul-v1'
 export const defaults: DraftConfig = {
   version: 1,
-  // Approved snapshot exported from Zen on 2026-09-25; percentages stay exact.
+  // Approved cover artwork: keep its lettering, coordinates and animation unchanged.
   intro: { text: "We're getting\nmarried", x: 51, y: 24.209302325581397, width: 94, color: '#F4D84F', rotation: -8 },
-  main: { text: 'Wedding\nInvitation', x: 50, y: 16.88372093023256, width: 76.32558139534883, color: '#203F76', rotation: 0 },
-  palette: { background: '#F4F4F0', blue: '#274D85', pink: '#B94470' },
+  main: { text: 'Wedding\nInvitation', x: 50, y: 16.88372093023256, width: 76.32558139534883, color: '#F2F0EA', rotation: 0 },
+  palette: { background: '#F7F3EB', blue: '#3D3028', pink: '#8C7355' },
   copy: { ...copyDefaults },
 }
 export const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value))
 export const normalizeText = (text: string) => text.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, '-')
 export const isSupportedText = (text: string) => /^[\x20-\x7e\n]*$/.test(normalizeText(text))
+
+// Migrate only historical defaults, preserving genuinely custom palette colors.
+const legacyPalette: Record<string, string> = {
+  '#F3F1EC': '#F7F3EB',
+  '#292725': '#3D3028', '#817D76': '#8C7355',
+  '#274D85': '#3D3028', '#B94470': '#8C7355',
+  '#173E78': '#3D3028', '#E24F3D': '#8C7355',
+}
+const editorialColor = (value: string) => legacyPalette[value.toUpperCase()] ?? value
 
 export function parseConfig(raw: unknown): DraftConfig {
   if (!raw || typeof raw !== 'object') throw new Error('초안 설정 파일이 아닙니다.')
@@ -74,9 +83,9 @@ export function parseConfig(raw: unknown): DraftConfig {
   if ((copy.ceremonyDate && !parseCeremonyDate(copy.ceremonyDate)) || (copy.ceremonyTime && !validCeremonyTime(copy.ceremonyTime)) || (copy.ceremonyEndTime && !validCeremonyTime(copy.ceremonyEndTime))) throw new Error('예식 날짜와 시간을 확인해주세요.')
   return {
     version: 1,
-    intro: { ...item.intro, text: normalizeText(item.intro.text), rotation: item.intro.rotation ?? 0 },
-    main: { ...item.main, text: normalizeText(item.main.text), rotation: item.main.rotation ?? 0 },
-    palette: { background: item.palette.background, blue: item.palette.blue, pink: item.palette.pink },
+    intro: { ...item.intro, color: item.intro.color, text: normalizeText(item.intro.text), rotation: item.intro.rotation ?? 0 },
+    main: { ...item.main, color: item.main.color, text: normalizeText(item.main.text), rotation: item.main.rotation ?? 0 },
+    palette: { background: editorialColor(item.palette.background), blue: editorialColor(item.palette.blue), pink: editorialColor(item.palette.pink) },
     copy: { ...copy },
   }
 }

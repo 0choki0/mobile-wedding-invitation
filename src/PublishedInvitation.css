@@ -44,3 +44,15 @@
   .is-large-type .draft-map-links>:is(a,button) { font-size:16px; gap:4px; }
   .is-large-type .draft-date-card .draft-date-text { font-size:18px; }
 }
+
+/* Keep the invitation imagery and typography in a restrained monochrome palette. */
+.draft-stage .draft-photo,
+.draft-photo-pin img,
+.draft-lightbox img {
+  filter: grayscale(1) contrast(1.02);
+}
+
+.draft-scroll-note {
+  color: #292725;
+  text-shadow: 0 1px 8px rgba(243, 241, 236, 0.72);
+}

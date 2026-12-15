@@ -6,7 +6,7 @@ const password=(await fs.readFile(new URL('../.workroom/access.txt',import.meta.
 const login=await fetch(base+'/api/login',{method:'POST',headers:{'x-workroom-request':'1','Content-Type':'application/json'},body:JSON.stringify({password})})
 const headers={cookie:login.headers.get('set-cookie').split(';')[0],'x-workroom-request':'1','Content-Type':'application/json'}
 async function state(){return(await fetch(base+'/api/state',{headers})).json()}
-async function wait(id){for(let i=0;i<120;i++){const s=await state(),j=s.jobs.find(x=>x.id===id);if(j?.status!=='running')return j;if(i%10===0)console.log('Waiting for',j.type);await delay(2000)}throw Error('Timed out')}
+async function wait(id){for(let i=0;i<360;i++){const s=await state(),j=s.jobs.find(x=>x.id===id);if(j&&!['queued','running'].includes(j.status))return j;if(i%10===0)console.log('Waiting for',j?.type||'queued job');await delay(2000)}throw Error('Timed out')}
 const before=await state()
 if(before.activeJob)throw Error('Another task is running')
 const baseline=before.history[0].id
@@ -16,7 +16,16 @@ try{
  const job=await wait(submitted.id)
  assert.equal(job.status,'success',job.error)
  assert(job.result.files.includes('src/draftCopy.ts'))
- assert.equal((await state()).copy.footerNote,'OUR WEDDING INVITATION · TEST')
+ const applied=await state()
+ assert.equal(applied.copy.footerNote,'OUR WEDDING INVITATION · TEST')
+ assert(applied.preview.includes('/revisions/'))
+ const preview=await fetch(base+applied.preview)
+ assert.equal(preview.status,200)
+ const html=await preview.text()
+ const script=html.match(/<script[^>]+src="([^"]+)"/)
+ assert(script)
+ assert.equal((await fetch(base+script[1])).status,200)
+ assert(!JSON.stringify(applied).includes('ai-builds'))
  console.log('Actual AI tool call, file edit and preview build passed.')
 }finally{
  const response=await fetch(base+'/api/restore',{method:'POST',headers,body:JSON.stringify({id:baseline})})

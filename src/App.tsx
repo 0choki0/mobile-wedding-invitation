@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react'
 import InvitationLoading from './InvitationLoading'
 import './App.css'
+import './EditorialWedding.css'
 
 const DraftStudio = lazy(() => import('./DraftStudio'))
 const DesignLab = lazy(() => import('./DesignLab'))
