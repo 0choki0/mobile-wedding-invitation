@@ -360,7 +360,6 @@ html.draft-preview-page body { background:transparent; }
 .draft-scripture blockquote { margin:0; text-align:left; }
 .draft-scripture blockquote+blockquote { margin-top:26px; padding-top:24px; border-top:1px solid color-mix(in srgb,var(--draft-blue) 15%,transparent); }
 .draft-scripture p { margin:0; font-size:15px; line-height:1.95; white-space:pre-line; word-break:keep-all; overflow-wrap:anywhere; }
-.draft-scripture blockquote[lang=ko] p { font-family:'Noto Serif KR','Noto Serif CJK KR','AppleMyungjo','Nanum Myeongjo',Batang,serif; font-weight:400; }
 .draft-scripture blockquote[lang=en] p { font-size:14px; line-height:1.8; word-break:normal; }
 .draft-scripture cite { display:block; margin-top:12px; font-size:11px; line-height:1.6; font-style:normal; opacity:.72; }
 .draft-location-destination a { display:flex; min-height:200px; flex-direction:column; align-items:center; justify-content:center; gap:12px; padding:24px 18px; text-align:center; color:var(--draft-blue); text-decoration:none; background:color-mix(in srgb,var(--draft-blue) 5%,var(--draft-paper)); }
