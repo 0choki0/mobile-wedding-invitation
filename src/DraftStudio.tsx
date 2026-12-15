@@ -421,7 +421,7 @@ export default function DraftStudio({ variant }: { variant?: InvitationVariant }
   const position = (value: Scene): CSSProperties => ({ left: `${config[value].x}%`, top: `${config[value].y}%`, width: `${config[value].width}%`, transform: `translate(-50%, -50%) rotate(${config[value].rotation}deg)` })
   const renderCoverNames = (animate: boolean) => outlines && <div className="draft-cover-names" key={`names-${replay}`}>
     {([['groom', copy.coverGroomName], ['bride', copy.coverBrideName]] as const).map(([side, text]) => text.trim() && <div className={`draft-cover-name is-${side}`} key={side}>
-      <DraftLettering text={text} color={side === 'groom' ? config.palette.pink : config.palette.blue} outlines={outlines} animate={animate} fast={largeType} />
+      <DraftLettering text={text} color={config.main.color} outlines={outlines} animate={animate} fast={largeType} />
     </div>)}
   </div>
 
