@@ -59,7 +59,7 @@ export const copyDefaults = {
   "footerLabel": "결혼 예배에 초청드립니다.",
   "footerTitle": "God bless you",
   "footerNote": "OUR WEDDING INVITATION",
-  "scriptureKorean": "31 \"이러므로 사람이 부모를 떠나 그의 아내와 연합해 둘이 한 육체가 될 것이다.\" \n32 이 비밀이 큽니다. 나는 지금 그리스도와 교회에 관해 말하고 있습니다.",
+  "scriptureKorean": "31 그러므로 사람이 부모를 떠나 그의 아내와 합하여 그 둘이 한 육체가 될지니\n32 이 비밀이 크도다 내가 그리스도와 교회에 대하여 말하노라",
   "scriptureEnglish": "31 \"Therefore a man shall leave his father and mother and hold fast to his wife, and the two shall become one flesh.\"\n32 This mystery is profound, and I am saying that it refers to Christ and the church.",
   "venuePhone": "02-6418-3000",
   "brideFamily1Name": "父 전명수",
