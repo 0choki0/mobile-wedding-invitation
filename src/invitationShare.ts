@@ -6,7 +6,7 @@ const site = import.meta.env?.VITE_PUBLIC_SITE_URL || (typeof window !== 'undefi
 export function invitationShare(variant: InvitationVariant = 'main') {
   const url = `${site}${variant === 'main' ? '' : `invitation-${variant}/`}`
   const copy = invitationCopy(variant)
-  const title = `${copy.groom} ♥ ${copy.bride} 결혼합니다`
+  const title = `${copy.groom} & ${copy.bride} 결혼합니다`
   const text = `${copy.dateText.replace(/\n/g, ' ')} · ${copy.venueName} ${copy.venueHall}`
   const [year, month, day] = copy.ceremonyDate.split('-')
   const kakaoDateTime = /^\d{4}$/.test(year ?? '') && /^\d{2}$/.test(month ?? '') && /^\d{2}$/.test(day ?? '') && /^([01]\d|2[0-3]):[0-5]\d$/.test(copy.ceremonyTime)

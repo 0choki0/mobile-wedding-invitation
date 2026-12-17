@@ -107,7 +107,7 @@ export default function DraftStudio({ variant }: { variant?: InvitationVariant }
   const coverScrollLocked = preview && (phase !== 'main' || (motion.waitForMainLetters && !mainLetteringReady && !fontError))
   const introReady = mainReady && (!motion.waitForIntroLetters || !!outlines || fontError)
   const [ceremonyDay, ceremonyHour] = (ceremonyLabel(copy.ceremonyDate, copy.ceremonyTime) || copy.dateText).split('\n')
-  useEffect(() => { document.title = published ? `${copy.groom} ♥ ${copy.bride} 결혼합니다` : preview ? 'Our invitation — 미리보기' : 'Our invitation — 초안 스튜디오' }, [published, copy.groom, copy.bride, preview])
+  useEffect(() => { document.title = published ? `${copy.groom} & ${copy.bride} 결혼합니다` : preview ? 'Our invitation — 미리보기' : 'Our invitation — 초안 스튜디오' }, [published, copy.groom, copy.bride, preview])
 
   useLayoutEffect(() => {
     if (!preview) return
@@ -530,7 +530,7 @@ export default function DraftStudio({ variant }: { variant?: InvitationVariant }
           <div className="draft-poster-body" id="draft-body" inert={coverScrollLocked}>
             <div className="draft-ticker"><span>{copy.tickerLeft}</span><b><DraftIchthys /></b><span>{copy.tickerRight}</span><b><DraftCross /></b></div>
             <section className="draft-poster-section draft-greeting">
-              <div className="draft-section-index">01 <DraftCross /><span>{copy.greetingLabel}</span></div><h2>{copy.greetingTitle}<em>{copy.greetingAccent}</em></h2>{(copy.scriptureKorean || copy.scriptureEnglish) && <div className="draft-scripture">{copy.scriptureKorean && <blockquote lang="ko"><p>{copy.scriptureKorean}</p><cite>에베소서 5:31–32 · 개역개정</cite></blockquote>}{copy.scriptureEnglish && <blockquote lang="en"><p>{copy.scriptureEnglish}</p><cite>Ephesians 5:31–32 · ESV</cite></blockquote>}</div>}{copy.greetingMessage && <p>{copy.greetingMessage}</p>}<p>{copy.greetingInvite}</p><div className="draft-couple"><span><small>{copy.groomParents}</small><strong>{copy.groom}</strong></span><i aria-hidden="true">♥</i><span><small>{copy.brideParents}</small><strong>{copy.bride}</strong></span></div>{editCopy('greeting')}
+              <div className="draft-section-index">01 <DraftCross /><span>{copy.greetingLabel}</span></div><h2>{copy.greetingTitle}<em>{copy.greetingAccent}</em></h2>{(copy.scriptureKorean || copy.scriptureEnglish) && <div className="draft-scripture">{copy.scriptureKorean && <blockquote lang="ko"><p>{copy.scriptureKorean}</p><cite>에베소서 5:31–32 · 개역개정</cite></blockquote>}{copy.scriptureEnglish && <blockquote lang="en"><p>{copy.scriptureEnglish}</p><cite>Ephesians 5:31–32 · ESV</cite></blockquote>}</div>}{copy.greetingMessage && <p>{copy.greetingMessage}</p>}<p>{copy.greetingInvite}</p><div className="draft-couple"><span><small>{copy.groomParents}</small><strong>{copy.groom}</strong></span><i aria-hidden="true">&amp;</i><span><small>{copy.brideParents}</small><strong>{copy.bride}</strong></span></div>{editCopy('greeting')}
             </section>
             <section className="draft-poster-section draft-date">
               <div className="draft-section-index">02 <DraftCross /><span>{copy.dateLabel}</span></div>
