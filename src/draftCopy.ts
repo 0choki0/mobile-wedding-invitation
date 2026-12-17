@@ -43,7 +43,7 @@ export const copyDefaults = {
   "rsvpMessage": "참석 여부 안내는\n정보가 정해지면 연결할 예정입니다.",
   "accountsLabel": "WITH GRATITUDE",
   "accountsTitle": "마음 전하실 곳",
-  "accountsMessage": "축하해 주시는 따뜻한 마음,\n소중히 간직하며 살겠습니다.\n*화환은 정중히 사양하오니 너른 양해 부탁드립니다.",
+  "accountsMessage": "축하해 주시는 따뜻한 마음,\n소중히 간직하며 살겠습니다.\n\n*화환은 정중히 사양하오니 너른 양해 부탁드립니다.",
   "groomAccountName": "이준호",
   "groomAccountBank": "카카오뱅크",
   "groomAccountNumber": "3333-02-0039554",
