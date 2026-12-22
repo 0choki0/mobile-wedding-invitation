@@ -141,8 +141,57 @@
   background: color-mix(in srgb, currentColor 7%, transparent);
 }
 
-.guest-blessings p {
+.guest-blessing-card strong {
+  font-size: .9375rem;
+}
+
+.draft-poster-section .guest-blessing-card p {
   margin-top: .35rem;
+  font-size: 1rem;
   line-height: 1.6;
   white-space: pre-wrap;
+}
+
+.guest-blessing-excerpt {
+  max-block-size: 6.4em;
+  overflow: hidden;
+}
+
+.guest-blessing-expand,
+.guest-blessing-pages button {
+  min-height: 44px;
+  padding: .35rem .6rem;
+  border: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+  border-radius: .6rem;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  font-size: .875rem;
+  cursor: pointer;
+}
+
+.guest-blessing-expand {
+  padding-inline: 0;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.guest-blessing-pages {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .8rem;
+  margin-top: 1rem;
+  font-size: .875rem;
+}
+
+.guest-blessing-pages button:disabled {
+  opacity: .45;
+  cursor: default;
+}
+
+.guest-blessings button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
 }

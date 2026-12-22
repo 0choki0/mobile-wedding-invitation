@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import type { FormEvent, ReactNode } from 'react'
 import { useDraftToast } from './useDraftToast'
 import './GuestResponses.css'
@@ -7,6 +7,7 @@ export const responsesUrl = (import.meta.env.VITE_GUEST_RESPONSES_URL as string 
 
 type Kind = 'attendance' | 'blessing'
 type Blessing = { id: string; name: string; message: string }
+type BlessingsPage = { blessings: Blessing[]; page: number; pageCount: number }
 
 async function requestResponses(url: string, body?: string, signal?: AbortSignal) {
   const response = await fetch(url, {
@@ -93,21 +94,56 @@ function ResponseForm({ kind, endpoint, onSubmitted }: { kind: Kind; endpoint?: 
   </form>
 }
 
+function BlessingCard({ name, message }: Blessing) {
+  const id = useId()
+  const body = useRef<HTMLParagraphElement>(null)
+  const [expanded, setExpanded] = useState(false)
+  const [overflowing, setOverflowing] = useState(false)
+
+  useEffect(() => {
+    const paragraph = body.current
+    if (!paragraph || expanded) return
+    const measure = () => setOverflowing(paragraph.scrollHeight > paragraph.clientHeight + 1)
+    const observer = new ResizeObserver(measure)
+    measure()
+    observer.observe(paragraph)
+    return () => observer.disconnect()
+  }, [expanded, message])
+
+  return <li className="guest-blessing-card">
+    <strong>{name}</strong>
+    <p id={id} ref={body} className={expanded ? undefined : 'guest-blessing-excerpt'}>{message}</p>
+    {(overflowing || expanded) && <button className="guest-blessing-expand" type="button"
+      aria-controls={id} aria-expanded={expanded} onClick={() => setExpanded(value => !value)}>
+      {expanded ? '접기' : '더 보기'}
+    </button>}
+  </li>
+}
+
 export default function GuestResponses({ acceptSubmissions, cross }: { acceptSubmissions: boolean; cross: ReactNode }) {
   const endpoint = acceptSubmissions ? responsesUrl : undefined
-  const [blessings, setBlessings] = useState<Blessing[]>([])
+  const [messages, setMessages] = useState<BlessingsPage>()
   const [listStatus, setListStatus] = useState<'loading' | 'ready' | 'error'>('loading')
-  const [listRevision, setListRevision] = useState(0)
+  const [request, setRequest] = useState({ page: 1 })
+
+  const loadPage = (page: number) => {
+    setListStatus('loading')
+    setRequest({ page })
+  }
 
   useEffect(() => {
     if (!endpoint) return
     const controller = new AbortController()
     let mounted = true
     const timeout = window.setTimeout(() => controller.abort(), 15000)
-    requestResponses(endpoint, undefined, controller.signal).then(result => {
-      if (!Array.isArray(result.blessings)) throw new Error('Missing blessings')
+    const url = new URL(endpoint)
+    url.searchParams.set('page', String(request.page))
+    requestResponses(url.href, undefined, controller.signal).then(result => {
+      if (!Array.isArray(result.blessings) || !Number.isSafeInteger(result.page) || !Number.isSafeInteger(result.pageCount)) {
+        throw new Error('Missing blessing page')
+      }
       if (!mounted) return
-      setBlessings(result.blessings)
+      setMessages(result)
       setListStatus('ready')
     }).catch(() => {
       if (mounted) setListStatus('error')
@@ -117,7 +153,7 @@ export default function GuestResponses({ acceptSubmissions, cross }: { acceptSub
       controller.abort()
       window.clearTimeout(timeout)
     }
-  }, [endpoint, listRevision])
+  }, [endpoint, request])
 
   return <>
     <section className="draft-poster-section guest-response" aria-labelledby="guest-attendance-title">
@@ -130,14 +166,22 @@ export default function GuestResponses({ acceptSubmissions, cross }: { acceptSub
       <div className="draft-section-index">07 {cross}<span lang="en">BLESSINGS</span></div>
       <h2 id="guest-blessing-title">축복의 메시지</h2>
       <p>두 사람의 새로운 시작을 축복하는 따뜻한 메시지를 남겨 주세요.</p>
-      <ResponseForm kind="blessing" endpoint={endpoint} onSubmitted={() => setListRevision(revision => revision + 1)} />
-      <div className="guest-blessings" aria-labelledby="guest-blessings-title">
+      <ResponseForm kind="blessing" endpoint={endpoint} onSubmitted={() => loadPage(1)} />
+      <div className="guest-blessings" aria-labelledby="guest-blessings-title" aria-busy={!!endpoint && listStatus === 'loading'}>
         <h3 id="guest-blessings-title">축하 메시지</h3>
-        {blessings.length > 0 ? <ul>{blessings.map(blessing => <li key={blessing.id}>
-          <strong>{blessing.name}</strong><p>{blessing.message}</p>
-        </li>)}</ul> : <p>{!endpoint ? '공개된 메시지가 여기에 표시됩니다.'
-          : listStatus === 'loading' ? '축하 메시지를 불러오는 중이에요.'
-            : listStatus === 'error' ? '축하 메시지를 불러오지 못했어요.' : '아직 공개된 메시지가 없어요.'}</p>}
+        {!endpoint && <p>공개된 메시지가 여기에 표시됩니다.</p>}
+        {endpoint && !messages && listStatus === 'loading' && <p>축하 메시지를 불러오는 중이에요.</p>}
+        {messages && (messages.blessings.length
+          ? <ul>{messages.blessings.map(blessing => <BlessingCard key={blessing.id} {...blessing} />)}</ul>
+          : <p>아직 공개된 메시지가 없어요.</p>)}
+        {messages && messages.pageCount > 1 && <nav className="guest-blessing-pages" aria-label="축하 메시지 페이지">
+          <button type="button" disabled={listStatus === 'loading' || messages.page === 1} onClick={() => loadPage(messages.page - 1)}>이전</button>
+          <span role="status">{messages.page} / {messages.pageCount} 페이지</span>
+          <button type="button" disabled={listStatus === 'loading' || messages.page === messages.pageCount} onClick={() => loadPage(messages.page + 1)}>다음</button>
+        </nav>}
+        {listStatus === 'error' && <p role="alert">축하 메시지를 불러오지 못했어요.{' '}
+          <button className="guest-blessing-expand" type="button" onClick={() => loadPage(request.page)}>다시 시도</button>
+        </p>}
       </div>
     </section>
   </>
