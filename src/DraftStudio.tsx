@@ -13,6 +13,7 @@ import DraftCalendar from './DraftCalendar'
 import DraftMapLinks from './DraftMapLinks'
 import { ceremonyLabel } from './draftDate'
 import DraftAccounts from './DraftAccounts'
+import GuestResponses, { responsesUrl } from './GuestResponses'
 import DraftBgm from './DraftBgm'
 import { DraftCalendarAdd, DraftCountdown, DraftEventFloat } from './DraftEventDetails'
 import { draftMusicSrc } from './draftMusic'
@@ -39,6 +40,7 @@ const gallerySlideLeft = (rail: HTMLDivElement, index: number) => {
 }
 const isPreviewUrl = () => new URLSearchParams(window.location.search).get('mode') === 'preview'
 const isPublishedPreview = () => isPreviewUrl() && new URLSearchParams(window.location.search).get('source') === 'published'
+const guestResponsesPreview = import.meta.env.VITE_GUEST_RESPONSES_PREVIEW === true
 // A restrained, hand-drawn ichthys and cross replace the three star ornaments.
 // SVG strokes stay consistent across fonts and devices.
 const DraftIchthys = () => <svg className="draft-ichthys" viewBox="0 0 136 100" aria-hidden="true" focusable="false"><path d="M34 50C58 19 99 19 124 50C99 81 58 81 34 50ZM34 50 10 26M34 50 10 74" /><circle cx="99" cy="46" r="2.2" /></svg>
@@ -557,6 +559,7 @@ export default function DraftStudio({ variant }: { variant?: InvitationVariant }
             <section className="draft-poster-section draft-accounts-section">
               <div className="draft-section-index">05 <DraftCross /><span>{copy.accountsLabel}</span></div><h2>{copy.accountsTitle}</h2><p>{copy.accountsMessage}</p><DraftAccounts copy={copy} familyFirst={variant === 'a' || variant === 'b'} />{editCopy('accounts')}
             </section>
+            {(!published || responsesUrl || guestResponsesPreview) && <GuestResponses acceptSubmissions={published && !guestResponsesPreview} cross={<DraftCross />} />}
             <DraftShare variant={variant} />
             <footer className="draft-poster-footer"><span className="draft-footer-verse">{copy.footerLabel}</span><span className="draft-footer-cross"><DraftCross /></span><strong>{copy.footerTitle}</strong><span>{copy.footerNote}</span>{editCopy('footer')}
             </footer>
