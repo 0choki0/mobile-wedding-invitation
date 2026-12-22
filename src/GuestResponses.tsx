@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from 'react'
+import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import type { FormEvent, ReactNode } from 'react'
 import { useDraftToast } from './useDraftToast'
 import './GuestResponses.css'
@@ -136,8 +136,16 @@ export default function GuestResponses({ acceptSubmissions, cross }: { acceptSub
   const [listStatus, setListStatus] = useState<'loading' | 'ready' | 'error'>('loading')
   const [request, setRequest] = useState(0)
   const [page, setPage] = useState(1)
-  const localIds = new Set(localBlessings.map(blessing => blessing.id))
-  const blessings = [...localBlessings, ...messages.filter(blessing => !localIds.has(blessing.id))]
+  const blessings = useMemo(() => {
+    // Sheet rows can share a submission ID. Use each row's position in the fetched list for its key.
+    const saved = messages.map((blessing, index) => ({ blessing, key: `saved:${index}:${blessing.id}` }))
+    const local = localBlessings
+      .filter(draft => !messages.some(saved => (
+        saved.id === draft.id && saved.name === draft.name && saved.message === draft.message
+      )))
+      .map(blessing => ({ blessing, key: `local:${blessing.id}` }))
+    return [...local, ...saved]
+  }, [localBlessings, messages])
   const pageCount = Math.max(1, Math.ceil(blessings.length / BLESSINGS_PER_PAGE))
   const currentPage = Math.min(page, pageCount)
   const start = (currentPage - 1) * BLESSINGS_PER_PAGE
@@ -190,7 +198,7 @@ export default function GuestResponses({ acceptSubmissions, cross }: { acceptSub
         <h3 id="guest-blessings-title">축하 메시지</h3>
         {!endpoint && <p>공개된 메시지가 여기에 표시됩니다.</p>}
         {endpoint && listStatus === 'loading' && <p>축하 메시지를 불러오는 중이에요.</p>}
-        {visibleBlessings.length > 0 && <ul>{visibleBlessings.map(blessing => <BlessingCard key={blessing.id} {...blessing} />)}</ul>}
+        {visibleBlessings.length > 0 && <ul>{visibleBlessings.map(({ blessing, key }) => <BlessingCard key={key} {...blessing} />)}</ul>}
         {listStatus === 'ready' && !blessings.length && <p>아직 공개된 메시지가 없어요.</p>}
         {pageCount > 1 && <nav className="guest-blessing-pages" aria-label="축하 메시지 페이지">
           <button type="button" disabled={currentPage === 1} onClick={() => setPage(currentPage - 1)}>이전</button>
