@@ -63,13 +63,13 @@ type ArrowProps = Pick<ComponentProps<'button'>, 'className' | 'aria-label'>
 export function CarouselPrevious(props: ArrowProps) {
   const { api, canScrollPrev } = useCarousel()
   return <button {...props} type="button" data-slot="carousel-previous" disabled={!canScrollPrev} onClick={() => api?.scrollPrev()}>
-    <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5m7-7-7 7 7 7" /></svg>
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m15 5-7 7 7 7" /></svg>
   </button>
 }
 
 export function CarouselNext(props: ArrowProps) {
   const { api, canScrollNext } = useCarousel()
   return <button {...props} type="button" data-slot="carousel-next" disabled={!canScrollNext} onClick={() => api?.scrollNext()}>
-    <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14m-7-7 7 7-7 7" /></svg>
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m9 5 7 7-7 7" /></svg>
   </button>
 }

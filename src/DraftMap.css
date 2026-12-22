@@ -2,12 +2,17 @@
 .draft-location .draft-location-route-map { overflow:hidden; border-radius:0; background:#fff; }
 .draft-location-route-map .draft-route-image { width:100%; height:auto; aspect-ratio:auto; border-radius:0; }
 .draft-location-route-map .draft-route-image img { display:block; width:100%; height:auto; object-fit:contain; }
-.draft-location .draft-location-route-map:has(.draft-venue-frame) { border:0; background:transparent; }
-.draft-venue-frame { position:relative; aspect-ratio:3 / 2; overflow:hidden; border-radius:14px; background:#f5f4f0; }
-.draft-venue-frame [data-slot="carousel-content"] { height:100%; overflow:hidden; }
+.draft-studio .draft-location .draft-location-route-map:has(.draft-venue-frame) { border:0; background:transparent; }
+.draft-venue-frame { display:grid; grid-template-columns:minmax(0,1fr); align-items:center; }
+.draft-venue-frame:has(.draft-venue-arrow) { grid-template-columns:clamp(28px,8vw,40px) minmax(0,1fr) clamp(28px,8vw,40px); }
+.draft-venue-frame [data-slot="carousel-content"] { grid-row:1; aspect-ratio:3 / 2; overflow:hidden; border-radius:14px; }
+.draft-venue-frame:has(.draft-venue-arrow) [data-slot="carousel-content"] { grid-column:2; }
+.draft-studio .draft-location .draft-location-route-map :is(.draft-venue-photo,.draft-venue-arrow,.draft-venue-dots button) {
+  padding:0; border:0; background:transparent; box-shadow:none;
+}
 .draft-venue-track { display:flex; height:100%; touch-action:pan-y pinch-zoom; }
 .draft-venue-slide { position:relative; flex:0 0 100%; min-width:0; overflow:hidden; }
-.draft-venue-photo { display:block; width:100%; height:100%; padding:0; border:0; background:transparent; cursor:pointer; }
+.draft-venue-photo { display:block; width:100%; height:100%; cursor:pointer; }
 .draft-venue-photo img, .draft-venue-map-still, .draft-venue-slide .draft-route-image, .draft-venue-slide .draft-route-image img {
   display:block; width:100%; height:100%; object-fit:contain; user-select:none;
 }
@@ -20,18 +25,18 @@
   transform:translateY(100%); transition:transform 220ms ease; pointer-events:none;
 }
 .draft-venue-caption[data-open="true"] { transform:translateY(0); }
-.draft-venue-arrow {
-  position:absolute; top:50%; display:grid; place-items:center; width:44px; height:44px;
-  padding:0; border:1px solid #fff9; border-radius:50%; background:#fffffff2; color:#22211f;
-  box-shadow:0 1px 6px #0003; transform:translateY(-50%); cursor:pointer;
+.draft-studio .draft-venue-frame .draft-venue-arrow {
+  grid-row:1; display:grid; place-items:center; width:100%; height:44px;
+  border-radius:0; color:var(--draft-blue);
 }
-.draft-venue-arrow[data-slot="carousel-previous"] { left:9px; }
-.draft-venue-arrow[data-slot="carousel-next"] { right:9px; }
-.draft-venue-arrow:disabled { opacity:.45; cursor:default; }
-.draft-venue-dots { display:flex; flex-wrap:wrap; justify-content:center; padding-top:7px; color:var(--draft-blue); }
-.draft-venue-dots button { display:grid; place-items:center; width:24px; height:28px; padding:0; border:0; background:transparent; color:inherit; cursor:pointer; }
-.draft-venue-dots button::before { content:''; width:6px; height:6px; border-radius:50%; background:currentColor; opacity:.34; }
-.draft-venue-dots button[aria-current]::before { width:8px; height:8px; opacity:1; }
+.draft-venue-arrow[data-slot="carousel-previous"] { grid-column:1; }
+.draft-venue-arrow[data-slot="carousel-next"] { grid-column:3; }
+.draft-venue-arrow svg { opacity:.62; }
+.draft-venue-arrow:is(:hover,:focus-visible) svg { opacity:.9; }
+.draft-venue-dots { display:flex; flex-wrap:wrap; justify-content:center; padding-top:6px; color:var(--draft-blue); }
+.draft-studio .draft-venue-dots button { display:grid; place-items:center; width:24px; height:28px; color:inherit; }
+.draft-venue-dots button::before { content:''; width:6px; height:6px; border-radius:50%; background:currentColor; opacity:.25; }
+.draft-venue-dots button[aria-current]::before { opacity:.82; }
 .draft-venue-frame :focus-visible, .draft-venue-dots :focus-visible { outline:2px solid currentColor; outline-offset:-3px; }
 @media (prefers-reduced-motion:reduce) { .draft-venue-caption { transition:none; } }
 .draft-location .draft-map-links { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
