@@ -14,6 +14,7 @@
     "test:workroom": "node --test tests/workroom.test.mjs"
   },
   "dependencies": {
+    "embla-carousel-react": "8.6.0",
     "react": "^19.2.7",
     "react-dom": "^19.2.7"
   },
