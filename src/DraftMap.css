@@ -21,7 +21,7 @@
 .draft-venue-caption {
   position:absolute; inset:auto 0 0; padding:24px 16px 13px;
   background:linear-gradient(transparent,#151413e8); color:#fff;
-  font-size:13px; font-weight:500; line-height:1.5; text-align:center;
+  font-size:13px; font-weight:500; line-height:1.5; text-align:center; overflow-wrap:anywhere;
   transform:translateY(100%); transition:transform 220ms ease; pointer-events:none;
 }
 .draft-venue-caption[data-open="true"] { transform:translateY(0); }
