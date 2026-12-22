@@ -19,7 +19,8 @@
     {
       "slot": 4,
       "path": "images/draft/venue/4-ecb60ee1822312d5.webp",
-      "alt": "신부대기실"
+      "alt": "신부대기실",
+      "caption": "신부 대기실"
     },
     {
       "slot": 5,
@@ -36,5 +37,6 @@
       "path": "images/draft/venue/7-82fa43eac512527a.webp",
       "alt": "뷔페"
     }
-  ]
+  ],
+  "mapCaption": "예식장 약도"
 }
