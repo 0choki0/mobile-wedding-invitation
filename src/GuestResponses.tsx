@@ -7,7 +7,7 @@ export const responsesUrl = (import.meta.env.VITE_GUEST_RESPONSES_URL as string 
 
 type Kind = 'attendance' | 'blessing'
 type Blessing = { id: string; name: string; message: string }
-type BlessingsPage = { blessings: Blessing[]; page: number; pageCount: number }
+const BLESSINGS_PER_PAGE = 5
 
 async function requestResponses(url: string, body?: string, signal?: AbortSignal) {
   const response = await fetch(url, {
@@ -16,6 +16,7 @@ async function requestResponses(url: string, body?: string, signal?: AbortSignal
     // A string body uses text/plain and avoids a cross-origin preflight on Apps Script.
     credentials: 'omit',
     cache: 'no-store',
+    keepalive: !!body,
     signal,
   })
   if (!response.ok) throw new Error('Guest responses request failed')
@@ -24,7 +25,11 @@ async function requestResponses(url: string, body?: string, signal?: AbortSignal
   return result
 }
 
-function ResponseForm({ kind, endpoint, onSubmitted }: { kind: Kind; endpoint?: string; onSubmitted?: () => void }) {
+function ResponseForm({ kind, endpoint, onBlessingChange }: {
+  kind: Kind
+  endpoint?: string
+  onBlessingChange?: (blessing: Blessing, visible: boolean) => void
+}) {
   const attendance = kind === 'attendance'
   const [name, setName] = useState('')
   const [side, setSide] = useState('')
@@ -40,26 +45,30 @@ function ResponseForm({ kind, endpoint, onSubmitted }: { kind: Kind; endpoint?: 
     event.preventDefault()
     if (!endpoint || !ready || active.current) return
 
-    const data = { kind, name: name.trim(), ...(attendance ? { side } : { message: message.trim() }) }
+    const blessing = { name: name.trim(), message: message.trim() }
+    const data = { kind, name: blessing.name, ...(attendance ? { side } : { message: blessing.message }) }
     const payload = JSON.stringify(data)
     const id = attempt.current?.payload === payload ? attempt.current.id : crypto.randomUUID()
     attempt.current = { payload, id }
     active.current = true
     setPending(true)
-    setFeedback(undefined)
+    const thanks = attendance ? '참석을 알려주셔서 감사합니다!' : '따뜻한 메시지 감사합니다!'
+    setFeedback({ text: thanks })
+    notify(thanks)
+    setName('')
+    setSide('')
+    setMessage('')
+    onBlessingChange?.({ ...blessing, id }, true)
     const controller = new AbortController()
     const timeout = window.setTimeout(() => controller.abort(), 15000)
     try {
       await requestResponses(endpoint, JSON.stringify({ ...data, id }), controller.signal)
-      const text = attendance ? '참석 회신을 받았어요. 감사합니다!' : '축복의 메시지를 받았어요. 감사합니다!'
-      setFeedback({ text })
-      notify(text)
-      setName('')
-      setSide('')
-      setMessage('')
       attempt.current = null
-      onSubmitted?.()
     } catch {
+      onBlessingChange?.({ ...blessing, id }, false)
+      setName(name)
+      setSide(side)
+      setMessage(message)
       setFeedback({ error: true, text: '저장을 확인하지 못했어요. 잠시 후 다시 보내 주세요.' })
     } finally {
       window.clearTimeout(timeout)
@@ -68,7 +77,7 @@ function ResponseForm({ kind, endpoint, onSubmitted }: { kind: Kind; endpoint?: 
     }
   }
 
-  return <form className="guest-response-form" onSubmit={submit} aria-busy={pending}>
+  return <form className="guest-response-form" onSubmit={submit}>
     {attendance && <fieldset disabled={pending}>
       <legend>어느 쪽 하객이신가요?</legend>
       <div className="guest-response-sides">
@@ -85,12 +94,12 @@ function ResponseForm({ kind, endpoint, onSubmitted }: { kind: Kind; endpoint?: 
       <textarea id="guest-blessing-message" value={message} onChange={event => setMessage(event.target.value)} placeholder="축하와 응원의 메시지를 남겨 주세요." disabled={pending} required rows={4} maxLength={500} />
     </>}
     <button className="guest-response-submit" type="submit" disabled={!endpoint || !ready || pending}>
-      {pending ? '보내는 중…' : attendance ? '참석하겠습니다' : '축하 메시지 남기기'}
+      {attendance ? '참석하겠습니다' : '축하 메시지 남기기'}
     </button>
     <p className="guest-response-note">{attendance ? '참석하시는 분만 회신해 주세요.' : '보내주신 이름과 메시지는 청첩장에 공개됩니다.'}</p>
     {feedback && (feedback.error
       ? <p className="guest-response-error" role="alert">{feedback.text}</p>
-      : <p className="guest-response-success">{feedback.text}</p>)}
+      : <p className="guest-response-success" role="status">{feedback.text}</p>)}
   </form>
 }
 
@@ -122,13 +131,23 @@ function BlessingCard({ name, message }: Blessing) {
 
 export default function GuestResponses({ acceptSubmissions, cross }: { acceptSubmissions: boolean; cross: ReactNode }) {
   const endpoint = acceptSubmissions ? responsesUrl : undefined
-  const [messages, setMessages] = useState<BlessingsPage>()
+  const [messages, setMessages] = useState<Blessing[]>([])
+  const [localBlessings, setLocalBlessings] = useState<Blessing[]>([])
   const [listStatus, setListStatus] = useState<'loading' | 'ready' | 'error'>('loading')
-  const [request, setRequest] = useState({ page: 1 })
+  const [request, setRequest] = useState(0)
+  const [page, setPage] = useState(1)
+  const localIds = new Set(localBlessings.map(blessing => blessing.id))
+  const blessings = [...localBlessings, ...messages.filter(blessing => !localIds.has(blessing.id))]
+  const pageCount = Math.max(1, Math.ceil(blessings.length / BLESSINGS_PER_PAGE))
+  const currentPage = Math.min(page, pageCount)
+  const start = (currentPage - 1) * BLESSINGS_PER_PAGE
+  const visibleBlessings = blessings.slice(start, start + BLESSINGS_PER_PAGE)
 
-  const loadPage = (page: number) => {
-    setListStatus('loading')
-    setRequest({ page })
+  const updateBlessing = (blessing: Blessing, visible: boolean) => {
+    setLocalBlessings(current => visible
+      ? [blessing, ...current]
+      : current.filter(item => item.id !== blessing.id))
+    if (visible) setPage(1)
   }
 
   useEffect(() => {
@@ -137,13 +156,13 @@ export default function GuestResponses({ acceptSubmissions, cross }: { acceptSub
     let mounted = true
     const timeout = window.setTimeout(() => controller.abort(), 15000)
     const url = new URL(endpoint)
-    url.searchParams.set('page', String(request.page))
+    url.searchParams.set('page', 'all')
     requestResponses(url.href, undefined, controller.signal).then(result => {
-      if (!Array.isArray(result.blessings) || !Number.isSafeInteger(result.page) || !Number.isSafeInteger(result.pageCount)) {
-        throw new Error('Missing blessing page')
+      if (!Array.isArray(result.blessings) || result.all !== true) {
+        throw new Error('Missing full blessing list')
       }
       if (!mounted) return
-      setMessages(result)
+      setMessages(result.blessings)
       setListStatus('ready')
     }).catch(() => {
       if (mounted) setListStatus('error')
@@ -166,21 +185,23 @@ export default function GuestResponses({ acceptSubmissions, cross }: { acceptSub
       <div className="draft-section-index">07 {cross}<span lang="en">BLESSINGS</span></div>
       <h2 id="guest-blessing-title">축복의 메시지</h2>
       <p>두 사람의 새로운 시작을 축복하는 따뜻한 메시지를 남겨 주세요.</p>
-      <ResponseForm kind="blessing" endpoint={endpoint} onSubmitted={() => loadPage(1)} />
-      <div className="guest-blessings" aria-labelledby="guest-blessings-title" aria-busy={!!endpoint && listStatus === 'loading'}>
+      <ResponseForm kind="blessing" endpoint={endpoint} onBlessingChange={updateBlessing} />
+      <div className="guest-blessings" aria-labelledby="guest-blessings-title">
         <h3 id="guest-blessings-title">축하 메시지</h3>
         {!endpoint && <p>공개된 메시지가 여기에 표시됩니다.</p>}
-        {endpoint && !messages && listStatus === 'loading' && <p>축하 메시지를 불러오는 중이에요.</p>}
-        {messages && (messages.blessings.length
-          ? <ul>{messages.blessings.map(blessing => <BlessingCard key={blessing.id} {...blessing} />)}</ul>
-          : <p>아직 공개된 메시지가 없어요.</p>)}
-        {messages && messages.pageCount > 1 && <nav className="guest-blessing-pages" aria-label="축하 메시지 페이지">
-          <button type="button" disabled={listStatus === 'loading' || messages.page === 1} onClick={() => loadPage(messages.page - 1)}>이전</button>
-          <span role="status">{messages.page} / {messages.pageCount} 페이지</span>
-          <button type="button" disabled={listStatus === 'loading' || messages.page === messages.pageCount} onClick={() => loadPage(messages.page + 1)}>다음</button>
+        {endpoint && listStatus === 'loading' && <p>축하 메시지를 불러오는 중이에요.</p>}
+        {visibleBlessings.length > 0 && <ul>{visibleBlessings.map(blessing => <BlessingCard key={blessing.id} {...blessing} />)}</ul>}
+        {listStatus === 'ready' && !blessings.length && <p>아직 공개된 메시지가 없어요.</p>}
+        {pageCount > 1 && <nav className="guest-blessing-pages" aria-label="축하 메시지 페이지">
+          <button type="button" disabled={currentPage === 1} onClick={() => setPage(currentPage - 1)}>이전</button>
+          <span role="status">{currentPage} / {pageCount} 페이지</span>
+          <button type="button" disabled={currentPage === pageCount} onClick={() => setPage(currentPage + 1)}>다음</button>
         </nav>}
         {listStatus === 'error' && <p role="alert">축하 메시지를 불러오지 못했어요.{' '}
-          <button className="guest-blessing-expand" type="button" onClick={() => loadPage(request.page)}>다시 시도</button>
+          <button className="guest-blessing-expand" type="button" onClick={() => {
+            setListStatus('loading')
+            setRequest(value => value + 1)
+          }}>다시 시도</button>
         </p>}
       </div>
     </section>
