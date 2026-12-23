@@ -1,6 +1,9 @@
 import assetManifest from '../docs/illustration-assets.json'
 
-// Show up to 50 real photo pairs; missing files must not create broken slides.
+// Show up to 50 bundled photo pairs in every invitation, including shared pages.
+// To publish new positions, add 26–50 (or other unique two-digit IDs) as both
+// -320.webp and -1200.webp and record their SHA-256 revisions in the manifest.
+// Missing pairs must not create broken slides.
 const galleryAssets = assetManifest.assets as Record<string, string>
 export const galleryPhotos = Object.keys(galleryAssets)
   .map(path => /^public\/images\/draft\/gallery\/(\d{2}(?:-\d+)?)-1200\.webp$/.exec(path)?.[1])

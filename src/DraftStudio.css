@@ -85,8 +85,10 @@
 .draft-gallery-additions .draft-gallery-local-note { font-size:11px; line-height:1.7; word-break:keep-all; }
 .draft-gallery-local-list { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; margin-top:14px; }
 .draft-gallery-local-item { min-width:0; }
-.draft-studio .draft-gallery-local-item button:first-child { display:block; width:100%; padding:0; border:0; background:transparent; }
+.draft-studio .draft-gallery-local-item button:first-child { display:block; position:relative; width:100%; padding:0; border:0; background:transparent; }
 .draft-gallery-local-item img { display:block; width:100%; aspect-ratio:2/3; object-fit:cover; }
+.draft-gallery-local-item button:first-child span { position:absolute; bottom:3px; left:3px; padding:2px 4px; background:#fffefadb; color:#31423b; font-size:10px; }
+.draft-gallery-empty { display:grid; place-items:center; aspect-ratio:2/3; border:1px dashed color-mix(in srgb,var(--draft-blue) 35%,transparent); color:var(--draft-blue); font-size:11px; opacity:.65; }
 .draft-studio .draft-gallery-local-item .draft-gallery-remove { width:100%; padding:6px 0; margin-top:3px; font-size:11px; }
 .draft-gallery-grid { position:relative; isolation:isolate; width:100%; max-width:calc((100svh - 290px)*.9); aspect-ratio:.9; margin:18px auto 0; }
 .draft-photo-pin { position:absolute; }

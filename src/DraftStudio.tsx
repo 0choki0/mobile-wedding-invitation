@@ -97,6 +97,8 @@ export default function DraftStudio({ variant }: { variant?: InvitationVariant }
   const [galleryNotice, setGalleryNotice] = useState('')
   const localUrls = useMemo(() => Object.fromEntries(localPhotos.map(item => [item.id, URL.createObjectURL(item.file)])) as Record<string, string>, [localPhotos])
   useEffect(() => () => { Object.values(localUrls).forEach(URL.revokeObjectURL) }, [localUrls])
+  // Published pages can only display files bundled with the static site.
+  // Browser uploads occupy the next available positions in the editor/preview.
   const allGalleryPhotos = useMemo(() => [...galleryPhotos, ...(!published && !isPublishedPreview() ? localPhotos.map(item => item.id) : [])].slice(0, 50), [localPhotos, published])
   const gallerySource = (id: string, width: 320 | 1200 = 320) => localUrls[id] ?? galleryPhoto(id, width)
   useEffect(() => {
@@ -119,7 +121,7 @@ export default function DraftStudio({ variant }: { variant?: InvitationVariant }
         setLocalPhotos(current => [...current, item])
         added++
       }
-      setGalleryNotice(`${added}장 추가했어요. 사진은 이 브라우저에만 저장되며 공유·배포본에는 표시되지 않아요.${files.length > remaining ? ' 최대 50장까지만 넣을 수 있어요.' : ''}`)
+      setGalleryNotice(`${added}장 추가했어요. 공유·배포본에 표시하려면 아래 안내에 따라 사진 파일을 배포 자산에 반영해야 해요.${files.length > remaining ? ' 최대 50장까지만 넣을 수 있어요.' : ''}`)
     } catch { setGalleryNotice('사진을 저장하지 못했어요. 브라우저 저장 공간을 확인해주세요.') }
     finally { setGalleryBusy(false) }
   }
@@ -591,19 +593,24 @@ export default function DraftStudio({ variant }: { variant?: InvitationVariant }
                     </div>
                   })}
               </div>
-              {!published && !isPublishedPreview() && <div className="draft-gallery-additions">
-                <p>갤러리 {allGalleryPhotos.length} / 50장 · 기존 사진은 그대로 유지돼요.</p>
+              <div className="draft-gallery-additions">
+                {!published && !isPublishedPreview() && <p>갤러리 {allGalleryPhotos.length} / 50장 · 기존 사진은 그대로 유지돼요.</p>}
                 {!preview && <><label className="draft-gallery-upload">사진 추가 (여러 장 선택)
                   <input type="file" accept="image/*" multiple disabled={galleryBusy || allGalleryPhotos.length >= 50} onChange={event => { void addGalleryPhotos(event.target.files); event.target.value = '' }} />
-                </label><p className="draft-gallery-local-note">추가 사진은 이 브라우저의 초안·미리보기에서만 보입니다. 공유/배포하려면 사진 파일을 별도로 전달해 반영해야 해요. 한 장당 15MB 이하.</p></>}
-                {localPhotos.length > 0 && <div className="draft-gallery-local-list" role="group" aria-label="이 브라우저에 추가한 사진">
-                  {localPhotos.map((item, index) => <div key={item.id} className="draft-gallery-local-item">
-                    <button onClick={() => { setGalleryOrder(galleryStartingAt(item.id, allGalleryPhotos)); setLightbox(1) }} aria-label={`추가 사진 ${index + 1} 보기`}><img src={localUrls[item.id]} alt={`추가한 사진 ${index + 1}`} loading="lazy" /></button>
-                    {!preview && <button className="draft-gallery-remove" disabled={galleryBusy} onClick={() => void removeGalleryPhoto(item.id)} aria-label={`추가 사진 ${index + 1} 삭제`}>삭제</button>}
-                  </div>)}
-                </div>}
+                </label><p className="draft-gallery-local-note">사진 위치는 01–50번까지입니다. 브라우저에서 추가한 사진은 초안에만 저장됩니다. 공유·배포본에는 사진 파일을 public/images/draft/gallery/에 320·1200px WebP 한 쌍으로 넣고 docs/illustration-assets.json에 각 파일의 SHA-256을 등록한 뒤 새 빌드를 배포해야 표시됩니다. 기존 사진은 교체하지 마세요.</p></>}
+                <div className="draft-gallery-local-list" role="group" aria-label="갤러리 사진 위치">
+                  {Array.from({ length: preview ? allGalleryPhotos.length : 50 }, (_, index) => {
+                    const id = allGalleryPhotos[index]
+                    const isLocal = id?.startsWith('local-')
+                    return <div key={id ?? `empty-${index}`} className="draft-gallery-local-item">
+                      {id ? <button onClick={() => { setGalleryOrder(galleryStartingAt(id, allGalleryPhotos)); setLightbox(1) }} aria-label={`${index + 1}번 사진 보기`}><img src={gallerySource(id)} alt={`${index + 1}번 웨딩 사진`} loading="lazy" /><span>{String(index + 1).padStart(2, '0')}</span></button>
+                        : <span className="draft-gallery-empty" aria-label={`${index + 1}번 빈 사진 위치`}>{String(index + 1).padStart(2, '0')}</span>}
+                      {isLocal && !preview && <button className="draft-gallery-remove" disabled={galleryBusy} onClick={() => void removeGalleryPhoto(id)} aria-label={`${index + 1}번 사진 삭제`}>삭제</button>}
+                    </div>
+                  })}
+                </div>
                 {galleryNotice && !preview && <p role="status" className="draft-gallery-local-note">{galleryNotice}</p>}
-              </div>}
+              </div>
               {editCopy('gallery')}
             </section>
             <section className="draft-poster-section draft-location">
