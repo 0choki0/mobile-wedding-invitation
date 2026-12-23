@@ -28,7 +28,7 @@ export function DraftCalendarAdd({ copy, variant }: { copy: DraftCopy; variant?:
   }, [calendar, variant, isDefault])
   if (!copy.ceremonyDate || !copy.ceremonyTime) return <p className="draft-calendar-error" role="status">예식 일시가 정해지면 캘린더에 추가할 수 있어요.</p>
   if (!calendar || !googleUrl) return <p className="draft-calendar-error" role="status">캘린더 종료 시간을 시작 시간 이후로 설정해주세요.</p>
-  const revision = encodeURIComponent([copy.ceremonyDate, copy.ceremonyTime, copy.ceremonyEndTime, copy.groom, copy.bride, copy.venueName, copy.venueHall, copy.venueAddress].join('|'))
+  const revision = encodeURIComponent(['ical-crlf-v1', copy.ceremonyDate, copy.ceremonyTime, copy.ceremonyEndTime, copy.groom, copy.bride, copy.venueName, copy.venueHall, copy.venueAddress].join('|'))
   const href = variant ? `${import.meta.env.BASE_URL}calendar/wedding-${variant}.ics?v=${revision}` : isDefault ? `${import.meta.env.BASE_URL}calendar/wedding.ics?v=${revision}` : editedUrl
   const inAppLimited = browser.kakao && !android
   if (!href) return null
