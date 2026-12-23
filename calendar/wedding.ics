@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Wedding Workroom//KO
+BEGIN:VEVENT
+UID:our-wedding@mobile-wedding-invitation
+DTSTAMP:20261223T014757Z
+DTSTART:20270313T035000Z
+DTEND:20270313T050000Z
+SUMMARY:이준호 ♥ 전예슬 결혼식
+LOCATION:웨딩그룹 위더스 영등포 · 8층 엘린홀 · 서울특별
+ 시 영등포구 영중로 55 (영등포동6가 7)
+END:VEVENT
+END:VCALENDAR
