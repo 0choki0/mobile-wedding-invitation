@@ -6,10 +6,10 @@ import { copyDefaults } from './draftCopy'
 import { createGoogleCalendarUrl, createWeddingCalendar } from './draftCalendarFile'
 import type { InvitationVariant } from './invitationVariants'
 import { calendarBrowser } from './calendarBrowser'
-import DraftCalendarGuide from './DraftCalendarGuide'
+import { useCalendarRecovery } from './useCalendarRecovery'
 
 export function DraftCalendarAdd({ copy, variant }: { copy: DraftCopy; variant?: InvitationVariant }) {
-  const [guideOpen, setGuideOpen] = useState(false)
+  const recovery = useCalendarRecovery()
   const browser = calendarBrowser(navigator.userAgent, navigator.platform, navigator.maxTouchPoints)
   const android = /Android/i.test(navigator.userAgent)
   const calendar = useMemo(() => createWeddingCalendar(copy), [copy])
@@ -17,30 +17,33 @@ export function DraftCalendarAdd({ copy, variant }: { copy: DraftCopy; variant?:
   const isDefault = (['groom', 'bride', 'ceremonyDate', 'ceremonyTime', 'ceremonyEndTime', 'venueName', 'venueHall', 'venueAddress'] as const).every(key => copy[key] === copyDefaults[key])
   const [editedUrl, setEditedUrl] = useState<string | null>(null)
   useEffect(() => {
-    if (!calendar || (!android && (variant || isDefault))) return
-    // Android can hand an HTTPS calendar link to Google Calendar before downloading
-    // its contents. Save a local file instead so a file manager can share readable data.
-    const url = URL.createObjectURL(new File([calendar], 'wedding.ics', { type:android ? 'application/octet-stream' : 'text/calendar;charset=utf-8' }))
+    if (!calendar || variant || isDefault) return
+    const url = URL.createObjectURL(new File([calendar], 'wedding.ics', { type:'text/calendar;charset=utf-8' }))
     setEditedUrl(url)
     return () => URL.revokeObjectURL(url)
-  }, [calendar, isDefault, variant, android])
+  }, [calendar, variant, isDefault])
   if (!copy.ceremonyDate || !copy.ceremonyTime) return <p className="draft-calendar-error" role="status">예식 일시가 정해지면 캘린더에 추가할 수 있어요.</p>
   if (!calendar || !googleUrl) return <p className="draft-calendar-error" role="status">캘린더 종료 시간을 시작 시간 이후로 설정해주세요.</p>
   const revision = encodeURIComponent([copy.ceremonyDate, copy.ceremonyTime, copy.ceremonyEndTime, copy.groom, copy.bride, copy.venueName, copy.venueHall, copy.venueAddress].join('|'))
-  const staticHref = variant ? `${import.meta.env.BASE_URL}calendar/wedding-${variant}.ics?v=${revision}` : isDefault ? `${import.meta.env.BASE_URL}calendar/wedding.ics?v=${revision}` : editedUrl
-  // Kakao Android supports download links to real files; its download manager
-  // may not be able to resolve a page-local blob URL.
-  const href = android && !browser.kakao ? editedUrl : staticHref
-  const needsGuide = browser.kakao && !android
+  const href = variant ? `${import.meta.env.BASE_URL}calendar/wedding-${variant}.ics?v=${revision}` : isDefault ? `${import.meta.env.BASE_URL}calendar/wedding.ics?v=${revision}` : editedUrl
+  const inAppLimited = browser.kakao && !android
   if (!href) return null
   const icon = <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" /><path d="M7 3v4m10-4v4M3 10h18m-9 3v5m-2.5-2.5h5" /></svg>
   return <><div className="draft-calendar-actions" role="group" aria-label="캘린더에 추가">
-    <a className="draft-calendar-add" href={googleUrl} target="_blank" rel="noopener noreferrer" aria-label="구글 캘린더에 추가">{icon}구글 캘린더</a>
-    <a className="draft-calendar-add" href={href} type={android ? 'application/octet-stream' : 'text/calendar'} download={android ? 'wedding.ics' : undefined} aria-label="기본 캘린더에 추가" aria-describedby={android ? 'calendar-download-help' : undefined} aria-haspopup={needsGuide ? 'dialog' : undefined} onClick={event => {
-    if (needsGuide) { event.preventDefault(); setGuideOpen(true) }
+    <a className="draft-calendar-add" href={googleUrl} target="_blank" rel="noopener noreferrer" aria-label="구글 캘린더에 추가" onClick={recovery.dismiss}>{icon}구글 캘린더</a>
+    <a className="draft-calendar-add" href={href} type="text/calendar" aria-label="기본 캘린더에 추가" onClick={event => {
+    if (inAppLimited) { event.preventDefault(); recovery.open(); return }
+    recovery.begin()
   }}>
     {icon}기본 캘린더
-  </a></div>{android && <p id="calendar-download-help" className="draft-calendar-download-help">다운로드한 일정 파일을 ‘파일 → 다운로드’에서 열어주세요. 갤럭시는 삼성 캘린더를 선택해주세요.</p>}{guideOpen && <DraftCalendarGuide browserName={browser.browserName} onClose={() => setGuideOpen(false)} />}</>
+  </a></div>{recovery.visible && <section className="draft-calendar-recovery" aria-label="캘린더 추가 도움말">
+    <p className="draft-calendar-recovery-title" role="status">{inAppLimited ? '카카오톡에서 일정 저장' : '캘린더가 열리지 않았나요?'}</p>
+    <p>{inAppLimited ? '카카오톡에서는 기본 캘린더 연결이 제한될 수 있어요. ' : ''}Google 캘린더에서 예식 일정을 확인하고 저장해주세요.</p>
+    <div className="draft-calendar-actions">
+      <a className="draft-calendar-add" href={googleUrl} target="_blank" rel="noopener noreferrer" onClick={recovery.dismiss}>구글 캘린더로 저장</a>
+      <button className="draft-calendar-add" type="button" onClick={recovery.dismiss} aria-label="캘린더 추가 도움말 닫기">닫기</button>
+    </div>
+  </section>}</>
 }
 
 export function DraftCountdown({ dateValue }: { dateValue: string }) {
