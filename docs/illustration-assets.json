@@ -59,9 +59,9 @@
     "public/images/draft/intro-800.webp": "cddf0eecfc4d7abde3895e8037971152c9dfb5ddb083bbdfeb0e2871142b169d",
     "public/images/draft/main-1400.webp": "37698f8415febb7844602d9a25dc6f300377973cc8b63a4c08d343145515ae57",
     "public/images/draft/main-800.webp": "a435c511c5ad7e66b460a22c540bb966a1944dfb0e6d9915b2ff0142bff22a63",
-    "public/images/share/wedding-a.jpg": "a21ba459f92f43d8ba9ed1666087472835c49b80e2e7a30af6e55cb79a2a6d97",
-    "public/images/share/wedding-b.jpg": "a21ba459f92f43d8ba9ed1666087472835c49b80e2e7a30af6e55cb79a2a6d97",
-    "public/images/share/wedding-main.jpg": "a21ba459f92f43d8ba9ed1666087472835c49b80e2e7a30af6e55cb79a2a6d97"
+    "public/images/share/wedding-a.jpg": "ba545261ffe9e78d4ba1fa12fea0fd119446e6dec48945f3d55a25bf3c65ecb2",
+    "public/images/share/wedding-b.jpg": "ba545261ffe9e78d4ba1fa12fea0fd119446e6dec48945f3d55a25bf3c65ecb2",
+    "public/images/share/wedding-main.jpg": "ba545261ffe9e78d4ba1fa12fea0fd119446e6dec48945f3d55a25bf3c65ecb2"
   },
   "shareImage": {
     "kind": "customer-supplied-photo",

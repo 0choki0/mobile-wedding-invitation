@@ -5,7 +5,7 @@ import DraftMap from './DraftMap'
 import DraftShare from './DraftShare'
 import { DraftToastProvider } from './DraftToast'
 import assetManifest from '../docs/illustration-assets.json'
-import { galleryPhotos } from './draftGallery'
+import { galleryPhotos, galleryStartingAt } from './draftGallery'
 import { coverMotion } from './coverMotion'
 import { useReducedMotion } from './useReducedMotion'
 import DraftCopyEditor from './DraftCopyEditor'
@@ -33,15 +33,6 @@ const sceneLabel = { intro: '인트로', main: '메인 커버' }
 // Mix settings, outfits and framing; board slot and full-gallery photo ID are independent.
 const galleryBoard = [1, 17, 6, 7, 18, 9, 20, 21, 23, 24]
 const galleryPhoto = (id: number | string, width: 320 | 1200 = 320) => asset(`gallery/${String(id).padStart(2, '0')}-${width}.webp`) + imageRevision(`gallery/${String(id).padStart(2, '0')}-${width}.webp`)
-// Include only complete published thumbnail/viewer pairs; preserve manifest revisions.
-const galleryAssets = assetManifest.assets as Record<string, string>
-const availableGalleryPhotos = galleryPhotos.filter(id =>
-  ([320, 1200] as const).every(width => galleryAssets[`public/images/draft/gallery/${id.padStart(2, '0')}-${width}.webp`]),
-)
-const galleryStartingAtAvailable = (id: string) => {
-  const start = Math.max(0, availableGalleryPhotos.indexOf(id))
-  return [...availableGalleryPhotos.slice(start), ...availableGalleryPhotos.slice(0, start)]
-}
 // clientWidth rounds fractional CSS pixels: multiplying it drifts on later slides.
 const gallerySlideLeft = (rail: HTMLDivElement, index: number) => {
   const slide = rail.children[index]
@@ -98,7 +89,7 @@ export default function DraftStudio({ variant }: { variant?: InvitationVariant }
   const [typing, setTyping] = useState(false)
   const [toolsOpen, setToolsOpen] = useState(false)
   const [lightbox, setLightbox] = useState<number | null>(null)
-  const [galleryOrder, setGalleryOrder] = useState(availableGalleryPhotos)
+  const [galleryOrder, setGalleryOrder] = useState(galleryPhotos)
   const [replay, setReplay] = useState(0)
   const stage = useRef<HTMLElement>(null)
   const dateCard = useRef<HTMLDivElement>(null)
@@ -268,7 +259,7 @@ export default function DraftStudio({ variant }: { variant?: InvitationVariant }
   const changePhoto = (direction: -1 | 1) => {
     const rail = photoRail.current
     if (!rail || lightbox === null) return
-    const next = clamp(lightbox + direction, 1, galleryOrder.length)
+    const next = clamp(lightbox + direction, 1, galleryPhotos.length)
     if (next === lightbox) return
     const instant = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     rail.scrollTo({ left:gallerySlideLeft(rail, next - 1), behavior:instant ? 'instant' : 'smooth' })
@@ -552,9 +543,8 @@ export default function DraftStudio({ variant }: { variant?: InvitationVariant }
               <div className="draft-section-index">03 <DraftCross /><span>{copy.galleryLabel}</span></div><h2>{copy.galleryTitle}<em>{copy.galleryAccent}</em></h2>{copy.galleryMessage && <p>{copy.galleryMessage}</p>}
               <div className="draft-gallery-grid" role="group" aria-label="사진을 붙인 메모리 보드">
                   {galleryBoard.map((number, index) => {
-                    if (!availableGalleryPhotos.includes(String(number))) return null
                     return <div key={number} className={`draft-photo-pin pin-slot-${String(index + 1).padStart(2,'0')} frame-portrait`}>
-                      <button className="draft-photo-print" onContextMenu={protectPhoto} onCopy={protectPhoto} onDragStart={protectPhoto} onDoubleClick={protectPhoto} onClick={() => { setGalleryOrder(galleryStartingAtAvailable(String(number))); setLightbox(1) }} aria-label={`${number}번 사진 보기`}>
+                      <button className="draft-photo-print" onContextMenu={protectPhoto} onCopy={protectPhoto} onDragStart={protectPhoto} onDoubleClick={protectPhoto} onClick={() => { setGalleryOrder(galleryStartingAt(String(number))); setLightbox(1) }} aria-label={`${number}번 사진 보기`}>
                         <img src={galleryPhoto(number)} width="320" height="480" loading="lazy" decoding="async" draggable={false} alt={`${number}번째 웨딩 사진`} />
                       </button>
                     </div>
@@ -587,7 +577,7 @@ export default function DraftStudio({ variant }: { variant?: InvitationVariant }
           if (dialog.current?.open && rail.children.length > 1) {
             const start = gallerySlideLeft(rail, 0)
             const step = gallerySlideLeft(rail, 1) - start
-            if (step > 0) setLightbox(clamp(Math.round((rail.scrollLeft - start) / step) + 1, 1, galleryOrder.length))
+            if (step > 0) setLightbox(clamp(Math.round((rail.scrollLeft - start) / step) + 1, 1, galleryPhotos.length))
           }
         }}>
           {lightbox !== null && galleryOrder.map((id, index) => <div className="draft-lightbox-slide" key={id} aria-hidden={lightbox !== index + 1}>
@@ -595,7 +585,7 @@ export default function DraftStudio({ variant }: { variant?: InvitationVariant }
           </div>)}
         </div>
         <button className="draft-lightbox-close" aria-label="사진 보기 닫기" autoFocus onClick={() => setLightbox(null)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg></button>
-        {(['previous', 'next'] as const).filter(direction => lightbox !== null && (direction === 'previous' ? lightbox > 1 : lightbox < galleryOrder.length)).map(direction => <button key={direction} className={`draft-lightbox-arrow is-${direction}`} aria-label={direction === 'previous' ? '이전 사진' : '다음 사진'} style={{ backdropFilter:'blur(2px)', WebkitBackdropFilter:'blur(2px)' }} onClick={() => changePhoto(direction === 'previous' ? -1 : 1)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={direction === 'previous' ? 'm14 5-7 7 7 7' : 'm10 5 7 7-7 7'} /></svg></button>)}
+        {(['previous', 'next'] as const).filter(direction => lightbox !== null && (direction === 'previous' ? lightbox > 1 : lightbox < galleryPhotos.length)).map(direction => <button key={direction} className={`draft-lightbox-arrow is-${direction}`} aria-label={direction === 'previous' ? '이전 사진' : '다음 사진'} style={{ backdropFilter:'blur(2px)', WebkitBackdropFilter:'blur(2px)' }} onClick={() => changePhoto(direction === 'previous' ? -1 : 1)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={direction === 'previous' ? 'm14 5-7 7 7 7' : 'm10 5 7 7-7 7'} /></svg></button>)}
       </div>
     </dialog>
     </DraftToastProvider>
