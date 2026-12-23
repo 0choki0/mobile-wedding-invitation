@@ -1,5 +1,13 @@
-export const galleryPhotos = Array.from({ length: 25 }, (_, index) => String(index + 1))
-  .flatMap(id => id === '21' ? [id, '21-1', '21-2'] : [id])
+import assetManifest from '../docs/illustration-assets.json'
+
+// Show up to 50 real photo pairs; missing files must not create broken slides.
+const galleryAssets = assetManifest.assets as Record<string, string>
+export const galleryPhotos = Object.keys(galleryAssets)
+  .map(path => /^public\/images\/draft\/gallery\/(\d{2}(?:-\d+)?)-1200\.webp$/.exec(path)?.[1])
+  .filter((id): id is string => !!id && !!galleryAssets[`public/images/draft/gallery/${id}-320.webp`])
+  .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
+  .slice(0, 50)
+
 
 // Rotate once when opening, not on navigation. The resulting rail has two ends.
 export function galleryStartingAt(photo: string) {
