@@ -97,9 +97,19 @@ export default function DraftStudio({ variant }: { variant?: InvitationVariant }
   const [galleryNotice, setGalleryNotice] = useState('')
   const localUrls = useMemo(() => Object.fromEntries(localPhotos.map(item => [item.id, URL.createObjectURL(item.file)])) as Record<string, string>, [localPhotos])
   useEffect(() => () => { Object.values(localUrls).forEach(URL.revokeObjectURL) }, [localUrls])
-  // Published pages can only display files bundled with the static site.
-  // Browser uploads occupy the next available positions in the editor/preview.
-  const allGalleryPhotos = useMemo(() => [...galleryPhotos, ...(!published && !isPublishedPreview() ? localPhotos.map(item => item.id) : [])].slice(0, 50), [localPhotos, published])
+  // Published pages can only display bundled files; local positions stay in this browser.
+  const gallerySlots = useMemo(() => {
+    const slots: (string | undefined)[] = Array.from({ length: 50 }, (_, index) => galleryPhotos[index])
+    if (!published && !isPublishedPreview()) {
+      for (const item of localPhotos) {
+        const slot = item.slot !== undefined && Number.isInteger(item.slot) && item.slot >= galleryPhotos.length && item.slot < 50 && !slots[item.slot]
+          ? item.slot : slots.findIndex((id, index) => index >= galleryPhotos.length && !id)
+        if (slot >= 0) slots[slot] = item.id
+      }
+    }
+    return slots
+  }, [localPhotos, published])
+  const allGalleryPhotos = gallerySlots.filter((id): id is string => !!id)
   const gallerySource = (id: string, width: 320 | 1200 = 320) => localUrls[id] ?? galleryPhoto(id, width)
   useEffect(() => {
     if (published || isPublishedPreview()) return
@@ -108,20 +118,22 @@ export default function DraftStudio({ variant }: { variant?: InvitationVariant }
       .catch(() => { if (active) setGalleryNotice('이 브라우저에서 사진 저장소를 열 수 없어요.') })
     return () => { active = false }
   }, [published])
-  const addGalleryPhotos = async (files: FileList | null) => {
+  const addGalleryPhotos = async (files: FileList | null, startSlot = galleryPhotos.length) => {
     if (!files?.length || galleryBusy) return
     setGalleryBusy(true)
-    const remaining = Math.max(0, 50 - galleryPhotos.length - localPhotos.length)
+    const available = gallerySlots.map((id, index) => !id && index >= startSlot ? index : -1).filter(index => index >= 0)
     let added = 0
     try {
-      for (const file of Array.from(files).slice(0, remaining)) {
+      for (const file of Array.from(files)) {
         if (!file.type.startsWith('image/') || file.size > 15 * 1024 * 1024) continue
-        const item = { id: `local-${crypto.randomUUID()}`, file }
+        const slot = available.shift()
+        if (slot === undefined) break
+        const item = { id: `local-${crypto.randomUUID()}`, file, slot }
         await saveLocalGallery(item)
         setLocalPhotos(current => [...current, item])
         added++
       }
-      setGalleryNotice(`${added}장 추가했어요. 공유·배포본에 표시하려면 아래 안내에 따라 사진 파일을 배포 자산에 반영해야 해요.${files.length > remaining ? ' 최대 50장까지만 넣을 수 있어요.' : ''}`)
+      setGalleryNotice(`${added}장 추가했어요. 공유·배포본에 표시하려면 아래 안내에 따라 사진 파일을 배포 자산에 반영해야 해요.${files.length > added && !available.length ? ' 최대 50장까지만 넣을 수 있어요.' : ''}`)
     } catch { setGalleryNotice('사진을 저장하지 못했어요. 브라우저 저장 공간을 확인해주세요.') }
     finally { setGalleryBusy(false) }
   }
@@ -598,18 +610,22 @@ export default function DraftStudio({ variant }: { variant?: InvitationVariant }
                 {!preview && <><label className="draft-gallery-upload">사진 추가 (여러 장 선택)
                   <input type="file" accept="image/*" multiple disabled={galleryBusy || allGalleryPhotos.length >= 50} onChange={event => { void addGalleryPhotos(event.target.files); event.target.value = '' }} />
                 </label><p className="draft-gallery-local-note">사진 위치는 01–50번까지입니다. 브라우저에서 추가한 사진은 초안에만 저장됩니다. 공유·배포본에는 사진 파일을 public/images/draft/gallery/에 320·1200px WebP 한 쌍으로 넣고 docs/illustration-assets.json에 각 파일의 SHA-256을 등록한 뒤 새 빌드를 배포해야 표시됩니다. 기존 사진은 교체하지 마세요.</p></>}
-                <p className="draft-gallery-slots-heading">전체 사진 위치 · {allGalleryPhotos.length} / 50</p>
-                <div className="draft-gallery-local-list" role="group" aria-label="갤러리 사진 위치 (전체 50칸)">
-                  {Array.from({ length: 50 }, (_, index) => {
-                    const id = allGalleryPhotos[index]
-                    const isLocal = id?.startsWith('local-')
-                    return <div key={id ?? `empty-${index}`} className="draft-gallery-local-item">
-                      {id ? <button onClick={() => { setGalleryOrder(galleryStartingAt(id, allGalleryPhotos)); setLightbox(1) }} aria-label={`${index + 1}번 사진 보기`}><img src={gallerySource(id)} alt={`${index + 1}번 웨딩 사진`} loading="lazy" /><span>{String(index + 1).padStart(2, '0')}</span></button>
-                        : <span className="draft-gallery-empty" aria-label={`${index + 1}번 빈 사진 위치`}>{String(index + 1).padStart(2, '0')}</span>}
-                      {isLocal && !preview && <button className="draft-gallery-remove" disabled={galleryBusy} onClick={() => void removeGalleryPhoto(id)} aria-label={`${index + 1}번 사진 삭제`}>삭제</button>}
-                    </div>
-                  })}
-                </div>
+                <p className="draft-gallery-slots-heading">전체 사진 위치 · {allGalleryPhotos.length} / 50 <a href="#draft-gallery-slots-26">26–50번 위치 ↓</a></p>
+                {[0, 25].map(start => <div key={start} className="draft-gallery-slot-group" id={start === 25 ? 'draft-gallery-slots-26' : undefined}>
+                  <h3>{String(start + 1).padStart(2, '0')}–{start + 25}번 위치</h3>
+                  <div className="draft-gallery-local-list" role="group" aria-label={`갤러리 사진 위치 ${start + 1}–${start + 25}`}>
+                    {gallerySlots.slice(start, start + 25).map((id, offset) => {
+                      const index = start + offset
+                      const isLocal = id?.startsWith('local-')
+                      return <div key={id ?? `empty-${index}`} className="draft-gallery-local-item">
+                        {id ? <button onClick={() => { setGalleryOrder(galleryStartingAt(id, allGalleryPhotos)); setLightbox(1) }} aria-label={`${index + 1}번 사진 보기`}><img src={gallerySource(id)} alt={`${index + 1}번 웨딩 사진`} loading="lazy" /><span>{String(index + 1).padStart(2, '0')}</span></button>
+                          : !preview ? <label className="draft-gallery-empty draft-gallery-slot-upload">{String(index + 1).padStart(2, '0')}<span>사진 추가</span><input type="file" accept="image/*" disabled={galleryBusy} aria-label={`${index + 1}번 위치에 사진 추가`} onChange={event => { void addGalleryPhotos(event.target.files, index); event.target.value = '' }} /></label>
+                            : <span className="draft-gallery-empty" aria-label={`${index + 1}번 빈 사진 위치`}>{String(index + 1).padStart(2, '0')}</span>}
+                        {isLocal && !preview && <button className="draft-gallery-remove" disabled={galleryBusy} onClick={() => void removeGalleryPhoto(id!)} aria-label={`${index + 1}번 사진 삭제`}>삭제</button>}
+                      </div>
+                    })}
+                  </div>
+                </div>)}
                 {galleryNotice && !preview && <p role="status" className="draft-gallery-local-note">{galleryNotice}</p>}
               </div>
               {editCopy('gallery')}

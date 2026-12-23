@@ -1,5 +1,5 @@
 // Browser-only draft photos. These files are never uploaded or included in published invitations.
-export type LocalGalleryPhoto = { id: string; file: Blob }
+export type LocalGalleryPhoto = { id: string; file: Blob; slot?: number }
 const databaseName = 'wedding-draft-gallery-local'
 const storeName = 'photos'
 
