@@ -10,7 +10,7 @@ export const galleryPhotos = Object.keys(galleryAssets)
 
 
 // Rotate once when opening, not on navigation. The resulting rail has two ends.
-export function galleryStartingAt(photo: string) {
-  const start = Math.max(0, galleryPhotos.indexOf(photo))
-  return [...galleryPhotos.slice(start), ...galleryPhotos.slice(0, start)]
+export function galleryStartingAt(photo: string, photos: string[] = galleryPhotos) {
+  const start = Math.max(0, photos.indexOf(photo))
+  return [...photos.slice(start), ...photos.slice(0, start)]
 }
