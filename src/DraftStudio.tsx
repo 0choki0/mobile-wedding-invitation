@@ -598,8 +598,9 @@ export default function DraftStudio({ variant }: { variant?: InvitationVariant }
                 {!preview && <><label className="draft-gallery-upload">사진 추가 (여러 장 선택)
                   <input type="file" accept="image/*" multiple disabled={galleryBusy || allGalleryPhotos.length >= 50} onChange={event => { void addGalleryPhotos(event.target.files); event.target.value = '' }} />
                 </label><p className="draft-gallery-local-note">사진 위치는 01–50번까지입니다. 브라우저에서 추가한 사진은 초안에만 저장됩니다. 공유·배포본에는 사진 파일을 public/images/draft/gallery/에 320·1200px WebP 한 쌍으로 넣고 docs/illustration-assets.json에 각 파일의 SHA-256을 등록한 뒤 새 빌드를 배포해야 표시됩니다. 기존 사진은 교체하지 마세요.</p></>}
-                <div className="draft-gallery-local-list" role="group" aria-label="갤러리 사진 위치">
-                  {Array.from({ length: preview ? allGalleryPhotos.length : 50 }, (_, index) => {
+                <p className="draft-gallery-slots-heading">전체 사진 위치 · {allGalleryPhotos.length} / 50</p>
+                <div className="draft-gallery-local-list" role="group" aria-label="갤러리 사진 위치 (전체 50칸)">
+                  {Array.from({ length: 50 }, (_, index) => {
                     const id = allGalleryPhotos[index]
                     const isLocal = id?.startsWith('local-')
                     return <div key={id ?? `empty-${index}`} className="draft-gallery-local-item">

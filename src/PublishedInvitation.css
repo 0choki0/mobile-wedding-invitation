@@ -83,6 +83,8 @@
 .draft-gallery .draft-section-index::after { background:#f4eddf55; }
 .draft-gallery h2 em { color:#c9ae86; }
 .draft-gallery .draft-photo-pin .draft-photo-print { background:#e8e0d2; box-shadow:0 12px 24px #0008; }
+.draft-gallery .draft-gallery-slots-heading { color:#f4eddf; }
+.draft-gallery .draft-gallery-empty { color:#c9ae86; border-color:#c9ae8680; opacity:1; }
 .draft-location-card { border-color:color-mix(in srgb,var(--draft-blue) 45%,transparent); }
 .draft-poster-footer { padding-block:76px; background:var(--film-ink); color:#f4eddf; }
 .draft-poster-footer strong { font-size:clamp(36px,10vw,48px); }
