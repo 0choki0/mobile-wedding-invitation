@@ -7,7 +7,6 @@ export const responsesUrl = (import.meta.env.VITE_GUEST_RESPONSES_URL as string 
 
 type Kind = 'attendance' | 'blessing'
 type Blessing = { id: string; name: string; message: string }
-const BLESSINGS_PER_PAGE = 5
 
 async function requestResponses(url: string, body?: string, signal?: AbortSignal) {
   const response = await fetch(url, {
@@ -129,13 +128,15 @@ function BlessingCard({ name, message }: Blessing) {
   </li>
 }
 
-export default function GuestResponses({ acceptSubmissions, cross }: { acceptSubmissions: boolean; cross: ReactNode }) {
+export default function GuestResponses({ acceptSubmissions, cross, scrollHeight = '360' }: { acceptSubmissions: boolean; cross: ReactNode; scrollHeight?: string }) {
   const endpoint = acceptSubmissions ? responsesUrl : undefined
   const [messages, setMessages] = useState<Blessing[]>([])
   const [localBlessings, setLocalBlessings] = useState<Blessing[]>([])
   const [listStatus, setListStatus] = useState<'loading' | 'ready' | 'error'>('loading')
   const [request, setRequest] = useState(0)
-  const [page, setPage] = useState(1)
+  const list = useRef<HTMLUListElement>(null)
+  const height = Number(scrollHeight)
+  const listHeight = Number.isFinite(height) && height >= 160 && height <= 800 ? height : 360
   const blessings = useMemo(() => {
     // Sheet rows can share a submission ID. Use each row's position in the fetched list for its key.
     const saved = messages.map((blessing, index) => ({ blessing, key: `saved:${index}:${blessing.id}` }))
@@ -146,16 +147,12 @@ export default function GuestResponses({ acceptSubmissions, cross }: { acceptSub
       .map(blessing => ({ blessing, key: `local:${blessing.id}` }))
     return [...local, ...saved]
   }, [localBlessings, messages])
-  const pageCount = Math.max(1, Math.ceil(blessings.length / BLESSINGS_PER_PAGE))
-  const currentPage = Math.min(page, pageCount)
-  const start = (currentPage - 1) * BLESSINGS_PER_PAGE
-  const visibleBlessings = blessings.slice(start, start + BLESSINGS_PER_PAGE)
 
   const updateBlessing = (blessing: Blessing, visible: boolean) => {
     setLocalBlessings(current => visible
       ? [blessing, ...current]
       : current.filter(item => item.id !== blessing.id))
-    if (visible) setPage(1)
+    if (visible) list.current?.scrollTo({ top: 0 })
   }
 
   useEffect(() => {
@@ -198,13 +195,11 @@ export default function GuestResponses({ acceptSubmissions, cross }: { acceptSub
         <h3 id="guest-blessings-title">축하 메시지</h3>
         {!endpoint && <p>공개된 메시지가 여기에 표시됩니다.</p>}
         {endpoint && listStatus === 'loading' && <p>축하 메시지를 불러오는 중이에요.</p>}
-        {visibleBlessings.length > 0 && <ul>{visibleBlessings.map(({ blessing, key }) => <BlessingCard key={key} {...blessing} />)}</ul>}
+        {blessings.length > 0 && <ul ref={list} className="guest-blessings-scroll" tabIndex={0}
+          aria-label="축하 메시지 목록" style={{ maxHeight: `${listHeight}px` }}>
+          {blessings.map(({ blessing, key }) => <BlessingCard key={key} {...blessing} />)}
+        </ul>}
         {listStatus === 'ready' && !blessings.length && <p>아직 공개된 메시지가 없어요.</p>}
-        {pageCount > 1 && <nav className="guest-blessing-pages" aria-label="축하 메시지 페이지">
-          <button type="button" disabled={currentPage === 1} onClick={() => setPage(currentPage - 1)}>이전</button>
-          <span role="status">{currentPage} / {pageCount} 페이지</span>
-          <button type="button" disabled={currentPage === pageCount} onClick={() => setPage(currentPage + 1)}>다음</button>
-        </nav>}
         {listStatus === 'error' && <p role="alert">축하 메시지를 불러오지 못했어요.{' '}
           <button className="guest-blessing-expand" type="button" onClick={() => {
             setListStatus('loading')

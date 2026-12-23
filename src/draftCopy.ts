@@ -1,4 +1,5 @@
 export const copyDefaults = {
+  "blessingsScrollHeight": "360",
   "introCaption": "TOGETHER, A NEW BEGINNING",
   "coverCaption": "OUR NEXT CHAPTER",
   "coverGroomName": "JunHo Lee",

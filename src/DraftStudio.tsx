@@ -559,7 +559,7 @@ export default function DraftStudio({ variant }: { variant?: InvitationVariant }
             <section className="draft-poster-section draft-accounts-section">
               <div className="draft-section-index">05 <DraftCross /><span>{copy.accountsLabel}</span></div><h2>{copy.accountsTitle}</h2><p>{copy.accountsMessage}</p><DraftAccounts copy={copy} familyFirst={variant === 'a' || variant === 'b'} />{editCopy('accounts')}
             </section>
-            {(!published || responsesUrl || guestResponsesPreview) && <GuestResponses acceptSubmissions={published && !guestResponsesPreview} cross={<DraftCross />} />}
+            {(!published || responsesUrl || guestResponsesPreview) && <GuestResponses acceptSubmissions={published && !guestResponsesPreview} cross={<DraftCross />} scrollHeight={copy.blessingsScrollHeight} />}
             <DraftShare variant={variant} />
             <footer className="draft-poster-footer"><span className="draft-footer-verse">{copy.footerLabel}</span><span className="draft-footer-cross"><DraftCross /></span><strong>{copy.footerTitle}</strong><span>{copy.footerNote}</span>{editCopy('footer')}
             </footer>

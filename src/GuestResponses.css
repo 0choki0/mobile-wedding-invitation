@@ -135,6 +135,18 @@
   list-style: none;
 }
 
+.guest-blessings-scroll {
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  align-content: start;
+  touch-action: pan-y;
+}
+
+.guest-blessings-scroll:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
 .guest-blessings li {
   padding: .85rem 1rem;
   border-radius: .75rem;
@@ -157,8 +169,7 @@
   overflow: hidden;
 }
 
-.guest-blessing-expand,
-.guest-blessing-pages button {
+.guest-blessing-expand {
   min-height: 44px;
   padding: .35rem .6rem;
   border: 1px solid color-mix(in srgb, currentColor 24%, transparent);
@@ -175,20 +186,6 @@
   border: 0;
   text-decoration: underline;
   text-underline-offset: .2em;
-}
-
-.guest-blessing-pages {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: .8rem;
-  margin-top: 1rem;
-  font-size: .875rem;
-}
-
-.guest-blessing-pages button:disabled {
-  opacity: .45;
-  cursor: default;
 }
 
 .guest-blessings button:focus-visible {
