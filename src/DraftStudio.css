@@ -77,6 +77,8 @@
 .draft-gallery h2 { margin:18px 0 14px; }
 .draft-gallery>p { margin:0; }
 .draft-gallery-additions { margin-top:22px; }
+.draft-gallery .draft-gallery-jump { display:block; margin:18px 0; padding:12px; border:1px solid #c9ae86; border-radius:5px; color:#f4eddf; font-size:12px; line-height:1.5; text-align:center; text-decoration:underline; text-underline-offset:3px; }
+.draft-gallery .draft-gallery-jump:hover { background:#ffffff14; }
 .draft-gallery-additions>p { margin:8px 0; font-size:12px; }
 .draft-gallery-upload { display:inline-block; position:relative; padding:10px 14px; border:1px solid var(--draft-blue); border-radius:5px; font-size:12px; cursor:pointer; }
 .draft-gallery-upload:focus-within { outline:2px solid var(--draft-blue); outline-offset:3px; }
