@@ -3,7 +3,7 @@ import type { RefObject } from 'react'
 import { ceremonyCountdown, parseCeremonyDate, validCeremonyTime } from './draftDate'
 import type { DraftCopy } from './draftCopy'
 import { copyDefaults } from './draftCopy'
-import { createWeddingCalendar } from './draftCalendarFile'
+import { createGoogleCalendarUrl, createWeddingCalendar } from './draftCalendarFile'
 import type { InvitationVariant } from './invitationVariants'
 import { calendarBrowser } from './calendarBrowser'
 import DraftCalendarGuide from './DraftCalendarGuide'
@@ -12,6 +12,7 @@ export function DraftCalendarAdd({ copy, variant }: { copy: DraftCopy; variant?:
   const [guideOpen, setGuideOpen] = useState(false)
   const browser = calendarBrowser(navigator.userAgent, navigator.platform, navigator.maxTouchPoints)
   const calendar = useMemo(() => createWeddingCalendar(copy), [copy])
+  const googleUrl = useMemo(() => createGoogleCalendarUrl(copy), [copy])
   const isDefault = (['groom', 'bride', 'ceremonyDate', 'ceremonyTime', 'ceremonyEndTime', 'venueName', 'venueHall', 'venueAddress'] as const).every(key => copy[key] === copyDefaults[key])
   const [editedUrl, setEditedUrl] = useState<string | null>(null)
   useEffect(() => {
@@ -21,16 +22,18 @@ export function DraftCalendarAdd({ copy, variant }: { copy: DraftCopy; variant?:
     return () => URL.revokeObjectURL(url)
   }, [calendar, isDefault, variant])
   if (!copy.ceremonyDate || !copy.ceremonyTime) return <p className="draft-calendar-error" role="status">예식 일시가 정해지면 캘린더에 추가할 수 있어요.</p>
-  if (!calendar) return <p className="draft-calendar-error" role="status">캘린더 종료 시간을 시작 시간 이후로 설정해주세요.</p>
-  const revision = `${copy.ceremonyDate}-${copy.ceremonyTime}-${copy.ceremonyEndTime}`.replace(/[^\d-]/g, '')
+  if (!calendar || !googleUrl) return <p className="draft-calendar-error" role="status">캘린더 종료 시간을 시작 시간 이후로 설정해주세요.</p>
+  const revision = encodeURIComponent([copy.ceremonyDate, copy.ceremonyTime, copy.ceremonyEndTime, copy.groom, copy.bride, copy.venueName, copy.venueHall, copy.venueAddress].join('|'))
   const href = variant ? `${import.meta.env.BASE_URL}calendar/wedding-${variant}.ics?v=${revision}` : isDefault ? `${import.meta.env.BASE_URL}calendar/wedding.ics?v=${revision}` : editedUrl
   if (!href) return null
-  return <><a className="draft-calendar-add" href={href} type="text/calendar" aria-label="결혼식 일정 캘린더에 추가" aria-haspopup={browser.kakao ? 'dialog' : undefined} onClick={event => {
+  const icon = <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" /><path d="M7 3v4m10-4v4M3 10h18m-9 3v5m-2.5-2.5h5" /></svg>
+  return <><div className="draft-calendar-actions" role="group" aria-label="캘린더에 추가">
+    <a className="draft-calendar-add" href={googleUrl} target="_blank" rel="noopener noreferrer" aria-label="구글 캘린더에 추가">{icon}구글 캘린더</a>
+    <a className="draft-calendar-add" href={href} type="text/calendar" aria-label="기본 캘린더에 추가" aria-haspopup={browser.kakao ? 'dialog' : undefined} onClick={event => {
     if (browser.kakao) { event.preventDefault(); setGuideOpen(true) }
   }}>
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" /><path d="M7 3v4m10-4v4M3 10h18m-9 3v5m-2.5-2.5h5" /></svg>
-    캘린더에 추가
-  </a>{guideOpen && <DraftCalendarGuide browserName={browser.browserName} onClose={() => setGuideOpen(false)} />}</>
+    {icon}기본 캘린더
+  </a></div>{guideOpen && <DraftCalendarGuide browserName={browser.browserName} onClose={() => setGuideOpen(false)} />}</>
 }
 
 export function DraftCountdown({ dateValue }: { dateValue: string }) {

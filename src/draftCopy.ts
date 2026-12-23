@@ -23,7 +23,7 @@ export const copyDefaults = {
   "dateText": "2027년 3월 13일 토요일\n오후 1시",
   "ceremonyDate": "2027-03-13",
   "ceremonyTime": "12:50",
-  "ceremonyEndTime": "",
+  "ceremonyEndTime": "14:00",
   "galleryLabel": "MOMENTS OF US",
   "galleryTitle": "우리의",
   "galleryAccent": "행복한 순간들",

@@ -33,7 +33,7 @@ export default function DraftCalendarGuide({ browserName, onClose }: { browserNa
     <p id="calendar-guide-description">카카오톡에서는 ‘구독 캘린더 추가’가 표시될 수 있어요.</p>
     <ol>
       <li>카카오톡의 메뉴·공유 버튼에서 <strong>‘다른 브라우저로 열기’</strong>를 찾아주세요.</li>
-      <li>{browserName === 'Chrome' ? 'Chrome 등 외부 브라우저' : browserName}에서 <strong>‘캘린더에 추가’</strong>를 다시 눌러주세요.</li>
+      <li>{browserName === 'Chrome' ? 'Chrome 등 외부 브라우저' : browserName}에서 <strong>‘기본 캘린더’</strong>를 다시 눌러주세요.</li>
     </ol>
     <p className="draft-calendar-guide-help">메뉴가 없다면 주소를 복사해 직접 열어주세요. 구독 화면은 취소해주세요.</p>
     <button type="button" className="draft-calendar-guide-copy" onClick={() => void copyUrl()}>청첩장 주소 복사</button>
