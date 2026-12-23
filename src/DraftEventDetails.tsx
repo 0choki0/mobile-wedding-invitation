@@ -10,6 +10,10 @@ import { useCalendarRecovery } from './useCalendarRecovery'
 
 export function DraftCalendarAdd({ copy, variant }: { copy: DraftCopy; variant?: InvitationVariant }) {
   const recovery = useCalendarRecovery()
+  const recoveryPanel = useRef<HTMLElement>(null)
+  useEffect(() => {
+    if (recovery.visible) recoveryPanel.current?.scrollIntoView({ block:'center', behavior:'instant' })
+  }, [recovery.visible])
   const browser = calendarBrowser(navigator.userAgent, navigator.platform, navigator.maxTouchPoints)
   const android = /Android/i.test(navigator.userAgent)
   const calendar = useMemo(() => createWeddingCalendar(copy), [copy])
@@ -36,7 +40,7 @@ export function DraftCalendarAdd({ copy, variant }: { copy: DraftCopy; variant?:
     recovery.begin()
   }}>
     {icon}기본 캘린더
-  </a></div>{recovery.visible && <section className="draft-calendar-recovery" aria-label="캘린더 추가 도움말">
+  </a></div>{recovery.visible && <section ref={recoveryPanel} className="draft-calendar-recovery" aria-label="캘린더 추가 도움말">
     <p className="draft-calendar-recovery-title" role="status">{inAppLimited ? '카카오톡에서 일정 저장' : '캘린더가 열리지 않았나요?'}</p>
     <p>{inAppLimited ? '카카오톡에서는 기본 캘린더 연결이 제한될 수 있어요. ' : ''}Google 캘린더에서 예식 일정을 확인하고 저장해주세요.</p>
     <div className="draft-calendar-actions">
