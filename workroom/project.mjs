@@ -1,3 +1,4 @@
+import { readGallerySlots, uploadGallery } from './gallery.mjs'
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import { spawn } from 'node:child_process'
@@ -126,6 +127,8 @@ export async function restore(id) {
   await git(['restore','--source='+id,'--staged','--worktree','--','src','public','docs','index.html','invitation-a','invitation-b','draft','design-lab'])
   await checkpoint('Restore workroom version ' + id.slice(0,7))
 }
+export const readGallery = () => readGallerySlots(project)
+
 export async function upload(slot, buffer, galleryId) {
   if (!buffer.length || buffer.length > 25*1024*1024) throw new Error('파일은 25MB 이하여야 합니다.')
   const dir = path.join(project,'public/images/draft')
@@ -140,8 +143,8 @@ export async function upload(slot, buffer, galleryId) {
       for (const width of [800,1400]) await image.clone().resize({width}).webp({quality:84}).toFile(path.join(dir,slot+'-'+width+'.webp'))
       if (slot==='main') for (const variant of ['main','a','b']) await image.clone().resize(1200,630,{fit:'cover',position:'attention'}).jpeg({quality:88}).toFile(path.join(project,'public/images/share/wedding-'+variant+'.jpg'))
     } else if (slot==='gallery') {
-      if (!/^(0[1-9]|1[0-9]|2[0-5]|21-[12])$/.test(galleryId)) throw new Error('갤러리 위치를 선택해주세요.')
-      for (const width of [320,1200]) await image.clone().resize({width}).webp({quality:82}).toFile(path.join(dir,'gallery',galleryId+'-'+width+'.webp'))
+      await uploadGallery(project, galleryId, image, ensureNoSymlink)
+      return
     } else if (slot==='map') { await image.clone().resize({width:1600,withoutEnlargement:true}).png().toFile(path.join(dir,'venue-naver-map.png')); await writeText('src/DraftMap.tsx',"export default function DraftMap({ address, venue = '', transit = '' }: { address: string; venue?: string; transit?: string }) {\n  const url = 'https://map.naver.com/p/search/' + encodeURIComponent(venue + ' ' + address)\n  return <div className=\"draft-location-map\" role=\"region\" aria-label=\"예식장 지도 안내\">\n    <a className=\"draft-naver-map\" href={url} target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"예식장 지도 크게 보기\"><span className=\"draft-naver-canvas\"><img src={import.meta.env.BASE_URL + 'images/draft/venue-naver-map.png'} loading=\"lazy\" alt={venue + ' 지도'} /></span></a>\n    <a className=\"draft-naver-credit\" href={url} target=\"_blank\" rel=\"noopener noreferrer\"><span className=\"draft-map-source\"><strong>{venue || '예식장 위치'}</strong></span><span>지도 크게 보기 ↗</span></a>\n    {transit && <p className=\"draft-map-error\">{transit}</p>}\n  </div>\n}\n") }
     else if (slot==='directions') { await image.clone().resize({width:1600,withoutEnlargement:true}).webp({quality:88}).toFile(path.join(dir,'venue-directions.webp')); await writeText('src/DraftDirections.tsx',"import { useEffect, useRef, useState } from 'react'\nimport DraftRouteImage from './DraftRouteImage'\nexport default function DraftDirections() {\n  const [open, setOpen] = useState(false)\n  const dialog = useRef<HTMLDialogElement>(null)\n  useEffect(() => {\n    const element = dialog.current\n    if (!element || !open) return\n    element.showModal()\n    return () => element.close()\n  }, [open])\n  return <><button type=\"button\" aria-haspopup=\"dialog\" onClick={() => setOpen(true)}>약도</button>\n    <dialog ref={dialog} className=\"draft-shuttle-modal is-map\" aria-label=\"예식장 약도\" onCancel={() => setOpen(false)} onClose={() => setOpen(false)} onClick={event => { if (event.target === event.currentTarget) setOpen(false) }}>\n      <button type=\"button\" className=\"draft-directions-close\" aria-label=\"안내 모달 닫기\" onClick={() => setOpen(false)}>×</button>\n      {open && <DraftRouteImage />}\n    </dialog></>\n}\n"); const layout=await readText('src/DraftStudio.tsx'); await writeText('src/DraftStudio.tsx',layout.replace("{copy.venueAddress.includes('000') && <DraftDirections />}",'<DraftDirections />')); const route=await readText('src/DraftRouteImage.tsx'); await writeText('src/DraftRouteImage.tsx',route.replace(/alt="[^"]*"/,'alt="예식장 찾아오는 길 약도"')) }
     else if (slot==='share') for (const variant of ['main','a','b']) await image.clone().resize(1200,630,{fit:'cover'}).jpeg({quality:88}).toFile(path.join(project,'public/images/share/wedding-'+variant+'.jpg'))

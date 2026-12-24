@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { galleryPhotos, galleryStartingAt } from '../src/draftGallery'
+import { galleryAssetPath, galleryPhotos, galleryPhotosWithAssets, galleryStartingAt } from '../src/draftGallery'
 
 test('relative gallery rotates all 27 photos exactly once from any starting photo', () => {
   expect(galleryPhotos).toHaveLength(27)
@@ -15,4 +15,20 @@ test('relative gallery rotates all 27 photos exactly once from any starting phot
     '22','23','24','25','1','2','3','4','5','6','7','8','9',
   ])
   expect(galleryStartingAt('unknown')).toEqual(galleryPhotos)
+})
+
+test('gallery supports 50 complete uploads while omitting empty and partial slots', () => {
+  const assets = Object.fromEntries(galleryPhotos.flatMap(id =>
+    ([320, 1200] as const).map(width => ['public/images/draft/' + galleryAssetPath(id, width), 'hash']),
+  ))
+  assets['public/images/draft/gallery/50-320.webp'] = 'hash'
+  expect(galleryPhotosWithAssets(assets)).toEqual(galleryPhotos)
+  assets['public/images/draft/gallery/50-1200.webp'] = 'hash'
+  expect(galleryPhotosWithAssets(assets).at(-1)).toBe('50')
+  for (let position = 28; position < 50; position++) {
+    for (const width of [320, 1200] as const) {
+      assets['public/images/draft/' + galleryAssetPath(position, width)] = 'hash'
+    }
+  }
+  expect(galleryPhotosWithAssets(assets)).toHaveLength(50)
 })

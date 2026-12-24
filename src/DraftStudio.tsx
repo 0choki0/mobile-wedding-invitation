@@ -5,7 +5,7 @@ import DraftMap from './DraftMap'
 import DraftShare from './DraftShare'
 import { DraftToastProvider } from './DraftToast'
 import assetManifest from '../docs/illustration-assets.json'
-import { galleryPhotos, galleryStartingAt } from './draftGallery'
+import { galleryAssetPath, galleryPhotos, galleryStartingAt } from './draftGallery'
 import { coverMotion } from './coverMotion'
 import { useReducedMotion } from './useReducedMotion'
 import DraftCopyEditor from './DraftCopyEditor'
@@ -32,7 +32,10 @@ const photo = (scene: Scene, width = 800) => asset(`${scene}-${width}.webp`) + i
 const sceneLabel = { intro: '인트로', main: '메인 커버' }
 // Mix settings, outfits and framing; board slot and full-gallery photo ID are independent.
 const galleryBoard = [1, 17, 6, 7, 18, 9, 20, 21, 23, 24]
-const galleryPhoto = (id: number | string, width: 320 | 1200 = 320) => asset(`gallery/${String(id).padStart(2, '0')}-${width}.webp`) + imageRevision(`gallery/${String(id).padStart(2, '0')}-${width}.webp`)
+const galleryPhoto = (id: number | string, width: 320 | 1200 = 320) => {
+  const name = galleryAssetPath(id, width)
+  return asset(name) + imageRevision(name)
+}
 // clientWidth rounds fractional CSS pixels: multiplying it drifts on later slides.
 const gallerySlideLeft = (rail: HTMLDivElement, index: number) => {
   const slide = rail.children[index]
@@ -581,7 +584,9 @@ export default function DraftStudio({ variant }: { variant?: InvitationVariant }
           }
         }}>
           {lightbox !== null && galleryOrder.map((id, index) => <div className="draft-lightbox-slide" key={id} aria-hidden={lightbox !== index + 1}>
-            <img src={galleryPhoto(id, Math.abs(index + 1 - lightbox) <= 1 ? 1200 : 320)} width="1200" height="1800" loading={Math.abs(index + 1 - lightbox) <= 1 ? 'eager' : 'lazy'} decoding="async" draggable={false} alt={`${id}번째 웨딩 사진`} />
+            {Math.abs(index + 1 - lightbox) <= 1 &&
+              <img src={galleryPhoto(id, 1200)} width="1200" height="1800" fetchPriority={lightbox === index + 1 ? 'high' : 'auto'}
+                decoding="async" draggable={false} alt={`${id}번째 웨딩 사진`} />}
           </div>)}
         </div>
         <button className="draft-lightbox-close" aria-label="사진 보기 닫기" autoFocus onClick={() => setLightbox(null)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg></button>
