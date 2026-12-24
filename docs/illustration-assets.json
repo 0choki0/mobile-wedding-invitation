@@ -63,7 +63,9 @@
     "public/images/share/wedding-b.jpg": "aa8c9c798bf09abe6cfc635a35a3ab910db7ffedff1396b469c3d5ac31a3a4fc",
     "public/images/share/wedding-main.jpg": "aa8c9c798bf09abe6cfc635a35a3ab910db7ffedff1396b469c3d5ac31a3a4fc",
     "public/images/draft/gallery/28-320.webp": "08fb12b2dc8caa4da8faba5d17970414fc1a808981222a009eb967632f142dbe",
-    "public/images/draft/gallery/28-1200.webp": "54a539010669601d88d91b830a733285a62d9ac4d7c9d8cfdded6f4496e538e5"
+    "public/images/draft/gallery/28-1200.webp": "54a539010669601d88d91b830a733285a62d9ac4d7c9d8cfdded6f4496e538e5",
+    "public/images/draft/gallery/29-320.webp": "5391a97e7ceff946dba9f237c1308c79aa50c36ec11a0c965fd40442d95f8a9f",
+    "public/images/draft/gallery/29-1200.webp": "630f3f43b8f1760cef9ea478f280aa3b9f71d06bae44e921b52395ad136c1ab0"
   },
   "shareImage": {
     "kind": "customer-supplied-photo",
