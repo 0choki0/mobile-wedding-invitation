@@ -1,8 +1,11 @@
+import { verifyShareImage } from './share-image.mjs'
+import { fileURLToPath } from 'node:url'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { readFile, readdir } from 'node:fs/promises'
 
 const root = new URL('../', import.meta.url)
+await verifyShareImage(fileURLToPath(root))
 const read = path => readFile(new URL(path, root))
 const manifest = JSON.parse(await read('docs/illustration-assets.json'))
 const slots = JSON.parse(await read('src/draftGallerySlots.json'))

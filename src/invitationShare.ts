@@ -21,8 +21,8 @@ export function invitationShare(variant: InvitationVariant = 'main') {
       objectType: 'feed' as const,
       content: {
         title, description: kakaoDescription,
-        imageUrl: site + "images/share-preview/wedding-31f082c03e16.jpg",
-        imageWidth: 1200, imageHeight: 600,
+        imageUrl: site + "images/share-preview/wedding-7cc92ffda56b.jpg",
+        imageWidth: 764, imageHeight: 400,
         link: { mobileWebUrl: url, webUrl: url },
       },
       buttons: [{ title: '청첩장 보기', link: { mobileWebUrl: url, webUrl: url } }],
