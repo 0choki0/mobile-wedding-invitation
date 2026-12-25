@@ -1,0 +1,197 @@
+/* Editorial treatment begins after the cover. Cover lettering, placement and motion stay untouched. */
+.draft-studio.is-preview { background: #F7F3EB; }
+.draft-studio .draft-poster-body {
+  --editorial-sand: #E5DAC9;
+  --editorial-gold: #C5B398;
+  --editorial-serif: 'Cormorant Garamond', 'Iowan Old Style', Baskerville, Georgia, serif;
+  --editorial-korean: 'Noto Serif KR', 'Nanum Myeongjo', AppleMyungjo, Batang, serif;
+  --editorial-sans: Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  background: var(--draft-paper);
+  color: var(--draft-blue);
+  font-family: var(--editorial-sans);
+}
+.draft-studio .draft-poster-body .draft-ticker {
+  border-block: 1px solid var(--editorial-gold);
+  font: 500 11px/1.6 var(--editorial-serif);
+  letter-spacing: .18em;
+}
+.draft-studio .draft-poster-body .draft-ticker b { color: var(--draft-pink); }
+.draft-studio .draft-poster-body .draft-poster-section { border-bottom: 1px solid var(--editorial-gold); }
+.draft-studio .draft-poster-body .draft-section-index {
+  color: var(--draft-pink);
+  font: 400 32px/1 var(--editorial-serif);
+}
+.draft-studio .draft-poster-body .draft-section-index > span {
+  color: var(--draft-blue);
+  font: 500 12px/1.5 var(--editorial-serif);
+  letter-spacing: .16em;
+}
+.draft-studio .draft-poster-body .draft-poster-section h2 {
+  font-family: var(--editorial-korean);
+  font-weight: 500;
+  letter-spacing: -.06em;
+  line-height: 1.45;
+  word-break: keep-all;
+}
+.draft-studio .draft-poster-body .draft-poster-section h2 em { color: var(--draft-pink); }
+.draft-studio .draft-poster-body .draft-poster-section p,
+.draft-studio .draft-poster-body .draft-poster-section address {
+  font-family: var(--editorial-sans);
+  word-break: keep-all;
+}
+.draft-studio .draft-poster-body .draft-scripture blockquote + blockquote,
+.draft-studio .draft-poster-body .draft-couple,
+.draft-studio .draft-poster-body .draft-ceremony-details,
+.draft-studio .draft-poster-body .draft-transport,
+.draft-studio .draft-poster-body .draft-location-card,
+.draft-studio .draft-poster-body .draft-account-group li + li { border-color: var(--editorial-gold); }
+.draft-studio .draft-poster-body .draft-scripture blockquote[lang=en] p {
+  font-family: var(--editorial-serif);
+  font-size: 17px;
+  line-height: 1.7;
+}
+.draft-studio .draft-poster-body .draft-couple strong,
+.draft-studio .draft-poster-body .draft-location-title strong,
+.draft-studio .draft-poster-body .draft-location-hall {
+  font-family: var(--editorial-korean);
+  font-weight: 500;
+}
+.draft-studio .draft-poster-body .draft-couple small { font-family: var(--editorial-sans); }
+.draft-studio .draft-poster-body .draft-couple i { font-family: var(--editorial-serif); }
+.draft-studio .draft-poster-body .draft-date-card {
+  background: var(--editorial-sand);
+  border: 1px solid var(--editorial-gold);
+  box-shadow: none;
+}
+.draft-studio .draft-poster-body .draft-date-card strong,
+.draft-studio .draft-poster-body .draft-calendar caption,
+.draft-studio .draft-poster-body .draft-countdown > strong {
+  font-family: var(--editorial-serif);
+  font-weight: 500;
+}
+.draft-studio .draft-poster-body .draft-date-card .draft-date-text,
+.draft-studio .draft-poster-body .draft-ceremony-venue {
+  font-family: var(--editorial-sans);
+  font-weight: 500;
+}
+.draft-studio .draft-poster-body .draft-calendar th { border-color: var(--editorial-gold); }
+.draft-studio .draft-poster-body .draft-calendar .is-wedding-day > span {
+  background: var(--draft-blue);
+  color: var(--draft-paper);
+  font-weight: 600;
+}
+.draft-studio .draft-poster-body .draft-countdown {
+  border: 1px solid var(--editorial-gold);
+  border-radius: 2px;
+  background: var(--editorial-sand);
+  color: var(--draft-blue);
+}
+.draft-studio .draft-poster-body .draft-calendar-add,
+.draft-studio .draft-poster-body .draft-map-links > :is(a,button),
+.draft-studio .draft-poster-body .draft-share-actions button {
+  border: 1px solid var(--editorial-gold);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--draft-blue);
+  font-family: var(--editorial-sans);
+  font-weight: 500;
+}
+.draft-studio .draft-poster-body .draft-calendar-add:hover,
+.draft-studio .draft-poster-body .draft-map-links > :is(a,button):hover,
+.draft-studio .draft-poster-body .draft-share-actions button:hover { background: var(--editorial-sand); }
+.draft-studio .draft-poster-body .draft-account-group {
+  border: 1px solid var(--editorial-gold);
+  border-radius: 2px;
+}
+.draft-studio .draft-poster-body .draft-account-trigger,
+.draft-studio .draft-poster-body .bride .draft-account-trigger {
+  background: var(--editorial-sand);
+  color: var(--draft-blue);
+  font-family: var(--editorial-sans);
+  font-weight: 600;
+}
+.draft-studio .draft-poster-body .draft-account-copy,
+.draft-studio .draft-poster-body .bride .draft-account-copy { color: var(--draft-blue); }
+.draft-studio .draft-poster-body .draft-account-copy :is(strong,.draft-account-bank,.draft-account-number) { font-weight: 600; }
+.draft-studio .draft-poster-body .draft-location-map,
+.draft-studio .draft-poster-body .draft-location-destination a {
+  border-color: var(--editorial-gold);
+  background: var(--editorial-sand);
+}
+.draft-studio .draft-poster-body .draft-map-error { color: var(--draft-blue); background: var(--editorial-sand); }
+.draft-studio .draft-poster-body .draft-photo-empty {
+  border-color: var(--editorial-gold);
+  background: var(--editorial-sand);
+  box-shadow: none;
+}
+.draft-studio .draft-poster-body .draft-photo-pin:nth-child(even) .draft-photo-empty { background: var(--editorial-sand); }
+.draft-studio .draft-poster-body .draft-photo-pin .draft-photo-print {
+  background: var(--draft-paper);
+  box-shadow: 1px 4px 9px #3d302826, 0 1px 2px #3d30281c;
+}
+.draft-studio .draft-poster-body .draft-share { background: var(--draft-paper); color: var(--draft-blue); }
+.draft-studio .draft-poster-body .draft-share-actions button:last-child {
+  border-color: var(--editorial-gold);
+  color: var(--draft-pink);
+}
+.draft-studio .draft-poster-footer { background: var(--draft-blue); color: var(--draft-paper); }
+.draft-studio .draft-poster-footer strong { font-family: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif; font-weight: 400; }
+.draft-studio .draft-poster-footer .draft-footer-verse { font-family: Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; }
+/* Dialogs use warm paper. Copy feedback keeps its shared bottom-center toast style. */
+.draft-studio .draft-calendar-guide {
+  border-color: #C5B398;
+  background: var(--draft-paper);
+  color: var(--draft-blue);
+  box-shadow: 0 3px 12px #3d302812;
+  font-family: Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+}
+.draft-studio .draft-calendar-guide-url input { border-color: #C5B398; }
+.draft-studio .draft-poster-body :focus-visible,
+.draft-studio .draft-calendar-guide :focus-visible { outline: 2px solid #8C7355; outline-offset: 3px; }
+/* Keep the original warm photo pixels on cover, gallery, lightbox and route image. */
+.draft-studio .draft-photo,
+.draft-studio .draft-photo-pin img,
+.draft-studio .draft-lightbox img,
+.draft-studio .draft-location-route-map img { filter: none !important; }
+/* Carry the same quiet palette into the editing frame and the cover controls.
+   Do not style the intro lettering, its position, or its animation. */
+.draft-studio:not(.is-preview) { background: #F7F3EB; color: #3D3028; }
+.draft-studio .draft-header { border-color: #C5B398; }
+.draft-studio .draft-header i,
+.draft-studio .draft-eyebrow,
+.draft-studio .draft-introduction > p,
+.draft-studio .draft-canvas-caption,
+.draft-studio .draft-bottom-note { color: #8C7355; }
+.draft-studio .draft-inspector,
+.draft-studio .draft-copy-fields { background: #F7F3EB; border-color: #C5B398; }
+.draft-studio .draft-tabs { background: #E5DAC9; }
+.draft-studio .draft-tabs button[aria-pressed='true'] { background: #F7F3EB; box-shadow: 0 1px 5px #3d30281a; }
+.draft-studio .draft-inspector button,
+.draft-studio .draft-header button:not(.draft-primary),
+.draft-studio .draft-preview-controls button,
+.draft-studio .draft-edit-text-button,
+.draft-studio .draft-copy-editor summary { border-color: #C5B398; color: #3D3028; background: #F7F3EB; }
+.draft-studio button.draft-primary,
+.draft-studio .draft-mobile-tools,
+.draft-studio .draft-calendar-guide-copy { background: #3D3028; border-color: #3D3028; color: #F7F3EB; }
+.draft-studio button.draft-primary:hover:not(:disabled),
+.draft-studio .draft-mobile-tools:hover:not(:disabled) { background: #594839; }
+.draft-studio .draft-field :is(textarea,input),
+.draft-studio .draft-coordinate-fields input,
+.draft-studio .draft-rotation-tools input,
+.draft-studio .draft-copy-fields :is(textarea,input) { border-color: #C5B398; background: #F7F3EB; color: #3D3028; accent-color: #8C7355; }
+.draft-studio .draft-palette-heading,
+.draft-studio .draft-save-tools { border-color: #C5B398; }
+.draft-studio :is(.draft-help,.draft-palette-heading p,.draft-field small,.draft-color-field > span,.draft-save-tools p,.draft-palette-heading > span) { color: #8C7355; }
+.draft-studio .draft-notice { color: #3D3028; background: #E5DAC9; }
+.draft-studio :focus-visible { outline-color: #8C7355; }
+.draft-studio.is-preview .draft-scroll-note,
+.draft-studio:not(.is-preview) .draft-scroll-note { color: #F7F3EB; text-shadow: 0 1px 8px #3d302899; }
+.draft-studio .draft-event-float,
+.draft-studio .draft-bgm-glass { background: #3d302826; box-shadow: inset 0 1px 0 #fff9ea1a, 0 3px 12px #3d30281a; }
+.draft-studio .draft-bgm-toggle:hover .draft-bgm-glass { background: #3d302840; }
+.draft-studio .draft-poster-body .draft-calendar-guide-url input { border-color: #C5B398; }
+@media (max-width: 380px) {
+  .draft-studio .draft-poster-body .draft-section-index { font-size: 28px; }
+  .draft-studio .draft-poster-body .draft-ticker { font-size: 9px; letter-spacing: .1em; }
+}

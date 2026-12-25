@@ -42,3 +42,17 @@ export function createWeddingCalendar(copy: DraftCopy, now = new Date()) {
     'END:VEVENT', 'END:VCALENDAR', '',
   ].map(foldLine).join('\r\n')
 }
+
+export function createGoogleCalendarUrl(copy: DraftCopy) {
+  const event = weddingCalendarEvent(copy)
+  if (!event?.end) return null
+  const params = new URLSearchParams({
+    action: 'TEMPLATE',
+    text: event.title,
+    dates: `${stamp(event.start)}/${stamp(event.end)}`,
+    ctz: 'Asia/Seoul',
+    location: event.location,
+    details: event.description,
+  })
+  return `https://calendar.google.com/calendar/render?${params}`
+}

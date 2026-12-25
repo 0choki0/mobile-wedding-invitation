@@ -4,6 +4,36 @@ import sharp from 'sharp'
 
 test.use({ baseURL:'http://127.0.0.1:5175/mobile-wedding-invitation/', hasTouch:true, isMobile:true, viewport:{width:320,height:740} })
 
+test('route map spans the frame and the translucent arrows overlay the image', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion:'reduce' })
+  await page.goto('./')
+  const frame = page.locator('.draft-venue-frame')
+  const img = frame.locator('.draft-route-image img')
+  await expect.poll(() => img.evaluate((node: HTMLImageElement) => node.naturalWidth)).toBeGreaterThan(0)
+  const metrics = await frame.evaluate(node => {
+    const bounds = node.closest('.draft-location-route-map')!.getBoundingClientRect()
+    const map = node.querySelector('.draft-route-image')!.getBoundingClientRect()
+    const arrows = [...node.querySelectorAll('.draft-venue-arrow')].map(arrow => {
+      const box = arrow.getBoundingClientRect()
+      return { inside:box.left > map.left && box.right < map.right && box.top > map.top && box.bottom < map.bottom,
+        alpha:Number(getComputedStyle(arrow).backgroundColor.match(/rgba\(.+, ([\d.]+)\)$/)?.[1]) }
+    })
+    return { width:map.width, frameWidth:bounds.width, ratio:map.width / map.height, arrows }
+  })
+  expect(metrics.width).toBeCloseTo(metrics.frameWidth, 0)
+  expect(metrics.ratio).toBeCloseTo(1.5, 2)
+  expect(metrics.arrows).toHaveLength(2)
+  for (const { inside, alpha } of metrics.arrows) {
+    expect(inside).toBe(true)
+    expect(alpha).toBeGreaterThan(0)
+    expect(alpha).toBeLessThan(1)
+  }
+  await frame.getByRole('button', { name:'다음 이미지' }).click()
+  await expect(frame.locator('.draft-venue-slide:not([inert])')).toHaveAttribute('aria-label', /^2 /)
+  await frame.getByRole('button', { name:'이전 이미지' }).click()
+  await expect(img).toBeVisible()
+})
+
 for (const edition of ['main','a','b']) {
   test(edition + ': two rows of map controls and an undistorted inline route map', async ({page,context}) => {
     await context.grantPermissions(['clipboard-read','clipboard-write'])

@@ -2,7 +2,7 @@ import http from 'node:http'
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import { randomBytes, scryptSync, timingSafeEqual } from 'node:crypto'
-import { initialize, root, runtime, site, filesList, readCopy, saveCopy, readText, writeText, checkpoint, history, restore, upload, buildProject, deploy } from './project.mjs'
+import { initialize, root, runtime, site, filesList, readCopy, readGallery, saveCopy, readText, writeText, checkpoint, history, restore, upload, buildProject, deploy } from './project.mjs'
 import { runAI } from './ai.mjs'
 const port=Number(process.env.WORKROOM_PORT||4310)
 await fs.mkdir(runtime,{recursive:true})
@@ -101,7 +101,7 @@ const server=http.createServer(async(req,res)=>{
     const user=session(req)
     if(!user)return json(res,401,{error:'접속 코드로 로그인해주세요.'})
     if(pathname==='/api/logout'&&req.method==='POST'){for(const[k,v]of sessions)if(v===user)sessions.delete(k);res.setHeader('Set-Cookie','workroom_session=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0');return json(res,200,{ok:true})}
-    if(req.method==='GET'&&pathname==='/api/state')return json(res,200,{role:user.role,site,preview:previewReady?previewPath:null,aiReady:!!settings.apiKey&&!!settings.model,activeJob,jobs:jobs.slice(0,8),history:await history(),copy:await readCopy()})
+    if(req.method==='GET'&&pathname==='/api/state')return json(res,200,{role:user.role,site,preview:previewReady?previewPath:null,aiReady:!!settings.apiKey&&!!settings.model,activeJob,jobs:jobs.slice(0,8),history:await history(),copy:await readCopy(),gallery:await readGallery()})
     if(req.method==='GET'&&pathname==='/api/files')return json(res,200,await filesList())
     if(req.method==='GET'&&pathname==='/api/file')return json(res,200,{content:await readText(url.searchParams.get('path'))})
     if(pathname==='/api/settings'){

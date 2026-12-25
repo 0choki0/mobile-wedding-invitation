@@ -5,7 +5,7 @@ import DraftMap from './DraftMap'
 import DraftShare from './DraftShare'
 import { DraftToastProvider } from './DraftToast'
 import assetManifest from '../docs/illustration-assets.json'
-import { galleryPhotos, galleryStartingAt } from './draftGallery'
+import { galleryAssetPath, galleryPhotos, galleryStartingAt } from './draftGallery'
 import { coverMotion } from './coverMotion'
 import { useReducedMotion } from './useReducedMotion'
 import DraftCopyEditor from './DraftCopyEditor'
@@ -13,6 +13,7 @@ import DraftCalendar from './DraftCalendar'
 import DraftMapLinks from './DraftMapLinks'
 import { ceremonyLabel } from './draftDate'
 import DraftAccounts from './DraftAccounts'
+import GuestResponses, { responsesUrl } from './GuestResponses'
 import DraftBgm from './DraftBgm'
 import { DraftCalendarAdd, DraftCountdown, DraftEventFloat } from './DraftEventDetails'
 import { draftMusicSrc } from './draftMusic'
@@ -31,7 +32,10 @@ const photo = (scene: Scene, width = 800) => asset(`${scene}-${width}.webp`) + i
 const sceneLabel = { intro: '인트로', main: '메인 커버' }
 // Mix settings, outfits and framing; board slot and full-gallery photo ID are independent.
 const galleryBoard = [1, 17, 6, 7, 18, 9, 20, 21, 23, 24]
-const galleryPhoto = (id: number | string, width: 320 | 1200 = 320) => asset(`gallery/${String(id).padStart(2, '0')}-${width}.webp`) + imageRevision(`gallery/${String(id).padStart(2, '0')}-${width}.webp`)
+const galleryPhoto = (id: number | string, width: 320 | 1200 = 320) => {
+  const name = galleryAssetPath(id, width)
+  return asset(name) + imageRevision(name)
+}
 // clientWidth rounds fractional CSS pixels: multiplying it drifts on later slides.
 const gallerySlideLeft = (rail: HTMLDivElement, index: number) => {
   const slide = rail.children[index]
@@ -39,11 +43,11 @@ const gallerySlideLeft = (rail: HTMLDivElement, index: number) => {
 }
 const isPreviewUrl = () => new URLSearchParams(window.location.search).get('mode') === 'preview'
 const isPublishedPreview = () => isPreviewUrl() && new URLSearchParams(window.location.search).get('source') === 'published'
-// Preserve the original glyph and its metrics; VS15 requests text, not emoji.
-const DraftAsterisk = () => <>{'\u2733\uFE0E'}</>
-// Outline of the original text asterisk, including its subtly tapered arms.
-// No font or Unicode glyph is used by the ticker, so mobile cannot substitute emoji.
-const DraftTickerAsterisk = () => <svg className="draft-ticker-star" viewBox="0 15.308 74.902 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M72.217 67.480L40.723 66.602L63.623 88.184L60.400 91.406L38.818 68.506L39.697 100.000L35.205 100.000L36.084 68.506L14.502 91.406L11.279 88.184L34.180 66.602L2.686 67.480L2.686 62.988L34.180 64.014L11.279 42.383L14.502 39.209L36.084 62.109L35.205 30.615L39.697 30.615L38.818 62.109L60.400 39.209L63.623 42.383L40.723 64.014L72.217 63.135Z" /></svg>
+const guestResponsesPreview = import.meta.env.VITE_GUEST_RESPONSES_PREVIEW === true
+// A restrained, hand-drawn ichthys and cross replace the three star ornaments.
+// SVG strokes stay consistent across fonts and devices.
+const DraftIchthys = () => <svg className="draft-ichthys" viewBox="0 0 136 100" aria-hidden="true" focusable="false"><path d="M34 50C58 19 99 19 124 50C99 81 58 81 34 50ZM34 50 10 26M34 50 10 74" /><circle cx="99" cy="46" r="2.2" /></svg>
+const DraftCross = () => <svg className="draft-cross" viewBox="0 0 60 80" aria-hidden="true" focusable="false"><path d="M30 9V71M11 31H49" /></svg>
 // Discourage ordinary image saving without disabling selection in the editor.
 const protectPhoto = (event: SyntheticEvent) => {
   if (event.target instanceof Element && event.target.closest('input, textarea, [contenteditable="true"]')) return
@@ -75,6 +79,7 @@ export default function DraftStudio({ variant }: { variant?: InvitationVariant }
   const [scene, setScene] = useState<Scene>('intro')
   const [preview, setPreview] = useState(() => published || isPreviewUrl())
   const [phase, setPhase] = useState<'intro' | 'leaving' | 'main'>('intro')
+  const [returnedIntro, setReturnedIntro] = useState(false)
   const [mainReady, setMainReady] = useState(false)
   const [mainLetteringReady, setMainLetteringReady] = useState(false)
   const finishMainLettering = useCallback(() => setMainLetteringReady(true), [])
@@ -107,7 +112,7 @@ export default function DraftStudio({ variant }: { variant?: InvitationVariant }
   const coverScrollLocked = preview && (phase !== 'main' || (motion.waitForMainLetters && !mainLetteringReady && !fontError))
   const introReady = mainReady && (!motion.waitForIntroLetters || !!outlines || fontError)
   const [ceremonyDay, ceremonyHour] = (ceremonyLabel(copy.ceremonyDate, copy.ceremonyTime) || copy.dateText).split('\n')
-  useEffect(() => { document.title = published ? `${copy.groom} ♥ ${copy.bride} 결혼합니다` : preview ? 'Our invitation — 미리보기' : 'Our invitation — 초안 스튜디오' }, [published, copy.groom, copy.bride, preview])
+  useEffect(() => { document.title = published ? `${copy.groom} & ${copy.bride} 결혼합니다` : preview ? 'Our invitation — 미리보기' : 'Our invitation — 초안 스튜디오' }, [published, copy.groom, copy.bride, preview])
 
   useLayoutEffect(() => {
     if (!preview) return
@@ -119,7 +124,7 @@ export default function DraftStudio({ variant }: { variant?: InvitationVariant }
     const themes = Array.from(document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]'))
     const previousMedia = themes.map(meta => meta.getAttribute('media'))
     root.classList.add('draft-preview-page')
-    root.style.setProperty('--draft-edge-photo', `url("${photo(phase === 'main' ? 'main' : 'intro', 1400)}")`)
+    root.style.setProperty('--draft-edge-photo', `url("${photo(phase === 'main' && !returnedIntro ? 'main' : 'intro', 1400)}")`)
     themes.forEach(meta => meta.setAttribute('media', 'not all'))
     return () => {
       if (!hadClass) root.classList.remove('draft-preview-page')
@@ -130,7 +135,7 @@ export default function DraftStudio({ variant }: { variant?: InvitationVariant }
         else meta.setAttribute('media', previousMedia[index]!)
       })
     }
-  }, [preview, phase])
+  }, [preview, phase, returnedIntro])
 
   useLayoutEffect(() => {
     // A reload must restore saved percentages, not overwrite them from a loading
@@ -182,7 +187,7 @@ export default function DraftStudio({ variant }: { variant?: InvitationVariant }
   }, [persist, preview])
   useEffect(() => {
     if (published) return
-    const syncMode = () => { setConfig(readSaved()); setPreview(isPreviewUrl()); setPhase('intro'); setMainReady(false); setMainLetteringReady(false); setInline(false) }
+    const syncMode = () => { setConfig(readSaved()); setPreview(isPreviewUrl()); setPhase('intro'); setReturnedIntro(false); setMainReady(false); setMainLetteringReady(false); setInline(false) }
     window.addEventListener('popstate', syncMode)
     return () => window.removeEventListener('popstate', syncMode)
   }, [published])
@@ -207,6 +212,18 @@ export default function DraftStudio({ variant }: { variant?: InvitationVariant }
     const timer = window.setTimeout(() => setPhase('main'), motion.introFadeMs)
     return () => window.clearTimeout(timer)
   }, [phase, motion.introFadeMs])
+  useEffect(() => {
+    if (!preview || phase !== 'main') return
+    let hasScrolledPastCover = false
+    const syncCover = () => {
+      const y = window.scrollY
+      if (y >= (stage.current?.offsetHeight ?? window.innerHeight)) hasScrolledPastCover = true
+      setReturnedIntro(current => current ? y <= 32 : hasScrolledPastCover && y <= 2)
+    }
+    window.addEventListener('scroll', syncCover, { passive:true })
+    syncCover()
+    return () => window.removeEventListener('scroll', syncCover)
+  }, [preview, phase, replay])
   useLayoutEffect(() => {
     if (!coverScrollLocked) return
     const root = document.documentElement, body = document.body
@@ -350,7 +367,7 @@ export default function DraftStudio({ variant }: { variant?: InvitationVariant }
   }
   const startPreview = () => {
     if (!preview) { const url = new URL(window.location.href); url.searchParams.set('mode', 'preview'); window.history.pushState(null, '', url) }
-    setInline(false); setPhase('intro'); setMainReady(false); setMainLetteringReady(false); setReplay(value => value + 1); setPreview(true)
+    setInline(false); setPhase('intro'); setReturnedIntro(false); setMainReady(false); setMainLetteringReady(false); setReplay(value => value + 1); setPreview(true)
     window.scrollTo({ top: 0, behavior: 'instant' })
   }
   const chooseScene = (value: Scene) => {
@@ -421,7 +438,7 @@ export default function DraftStudio({ variant }: { variant?: InvitationVariant }
   const position = (value: Scene): CSSProperties => ({ left: `${config[value].x}%`, top: `${config[value].y}%`, width: `${config[value].width}%`, transform: `translate(-50%, -50%) rotate(${config[value].rotation}deg)` })
   const renderCoverNames = (animate: boolean) => outlines && <div className="draft-cover-names" key={`names-${replay}`}>
     {([['groom', copy.coverGroomName], ['bride', copy.coverBrideName]] as const).map(([side, text]) => text.trim() && <div className={`draft-cover-name is-${side}`} key={side}>
-      <DraftLettering text={text} color={side === 'groom' ? config.palette.pink : config.palette.blue} outlines={outlines} animate={animate} fast={largeType} />
+      <DraftLettering text={text} color={config.main.color} outlines={outlines} animate={animate} fast={largeType} />
     </div>)}
   </div>
 
@@ -454,9 +471,9 @@ export default function DraftStudio({ variant }: { variant?: InvitationVariant }
         <label className="draft-color-field">레터링 색상 <span>{block.color}<input aria-label="레터링 색상" type="color" value={block.color} onChange={event => updateBlock({ color: event.target.value })} /></span></label>
         <div className="draft-small-actions"><button onClick={() => updateBlock({ x: 50 })}>가운데 정렬</button><button onClick={() => updateBlock(defaults[scene])}>이 장면 초기화</button></div>
         {editCopy('cover')}
-        <div className="draft-palette-heading"><span>02 / PAPER & INK</span><h2>사진에서 이어지는 색</h2><p>수트의 블루, 드레스의 로즈핑크.<br />배경은 노란 기가 적은 쿨 아이보리를 추천해요.</p></div>
-        {(['background', 'blue', 'pink'] as const).map((key, index) => <label key={key} className="draft-color-field">{['본문 배경', '블루 글자', '핑크 포인트'][index]}<span>{config.palette[key]}<input aria-label={['본문 배경', '블루 글자', '핑크 포인트'][index]} type="color" value={config.palette[key]} onChange={event => update({ ...config, palette: { ...config.palette, [key]: event.target.value } })} /></span></label>)}
-        <div className="draft-swatches">{[['쿨 아이보리', '#F4F4F0'], ['미스트 블루', '#EAF0F5'], ['블러시 화이트', '#FAF0F2']].map(([label, color]) => <button key={color} aria-label={`${label} 배경`} title={label} onClick={() => update({ ...config, palette: { ...config.palette, background: color } })}><i style={{ background: color }} />{label}</button>)}</div>
+        <div className="draft-palette-heading"><span>02 / PAPER & INK</span><h2>사진에서 이어지는 색</h2><p>따뜻한 아이보리와 에스프레소 브라운,<br />샴페인 브라운으로 본문을 꾸며보세요.</p></div>
+        {(['background', 'blue', 'pink'] as const).map((key, index) => <label key={key} className="draft-color-field">{['본문 배경', '에스프레소 글자', '샴페인 포인트'][index]}<span>{config.palette[key]}<input aria-label={['본문 배경', '에스프레소 글자', '샴페인 포인트'][index]} type="color" value={config.palette[key]} onChange={event => update({ ...config, palette: { ...config.palette, [key]: event.target.value } })} /></span></label>)}
+        <div className="draft-swatches">{[['웜 아이보리', '#F7F3EB'], ['샌드 베이지', '#E5DAC9'], ['라이트 샴페인', '#EEE5D7']].map(([label, color]) => <button key={color} aria-label={`${label} 배경`} title={label} onClick={() => update({ ...config, palette: { ...config.palette, background: color } })}><i style={{ background: color }} />{label}</button>)}</div>
         <button className="draft-body-link" onClick={() => { setToolsOpen(false); document.getElementById('draft-body')?.scrollIntoView({ behavior: 'smooth' }) }}>본문에서 색상 확인 ↓</button>
         <div className="draft-save-tools"><p role="status">● {saveState}</p><p>자동 저장은 이 기기에만 적용돼요.<br />설정 파일을 옮기면 다른 기기에서도 이어갈 수 있어요.</p><p><a href="?mode=preview&source=published" target="_blank" rel="noopener noreferrer">공유용 미리보기 ↗</a><br />기기별 편집값 대신 마지막 배포본을 표시합니다.</p><div><button onClick={() => { if (persist(liveConfig.current)) setNotice('문구·위치·회전을 저장했어요. 새로고침해도 유지됩니다.') }}>지금 저장</button><button onClick={undo} disabled={!history.length}>되돌리기</button><button onClick={exportConfig}>설정 내보내기</button><button onClick={() => importInput.current?.click()}>불러오기</button></div></div>
         <input ref={importInput} type="file" accept="application/json,.json" hidden onChange={async event => {
@@ -480,6 +497,10 @@ export default function DraftStudio({ variant }: { variant?: InvitationVariant }
                 {renderPhoto('main', true)}
                 <div className="draft-scene-content"><div className="draft-letter-position" style={position('main')} key={`main-${replay}-${phase === 'main'}`}>{phase === 'main' && renderLetters('main', true)}</div>{phase === 'main' && renderCoverNames(true)}<span className="draft-scroll-note">{copy.coverCaption} <span>↓</span></span></div>
               </div>
+              {phase === 'main' && returnedIntro && <div className="draft-intro-layer draft-returned-intro" aria-label="첫 화면">
+                {renderPhoto('intro')}
+                <div className="draft-scene-content"><div className="draft-letter-position" style={position('intro')}>{renderLetters('intro', false)}</div><span className="draft-intro-caption">{copy.introCaption}</span></div>
+              </div>}
               {phase !== 'main' && <><div className={`draft-intro-layer ${phase === 'leaving' ? 'is-leaving' : ''}`} key={`intro-${replay}`}>
                 {renderPhoto('intro')}
                 <div className="draft-scene-content"><div className="draft-letter-position" style={position('intro')}>{renderLetters('intro', true)}</div><span className="draft-intro-caption">{copy.introCaption}</span></div>
@@ -512,17 +533,17 @@ export default function DraftStudio({ variant }: { variant?: InvitationVariant }
           </section>
 
           <div className="draft-poster-body" id="draft-body" inert={coverScrollLocked}>
-            <div className="draft-ticker"><span>{copy.tickerLeft}</span><b><DraftTickerAsterisk /></b><span>{copy.tickerRight}</span><b><DraftTickerAsterisk /></b></div>
+            <div className="draft-ticker"><span>{copy.tickerLeft}</span><b><DraftIchthys /></b><span>{copy.tickerRight}</span><b><DraftCross /></b></div>
             <section className="draft-poster-section draft-greeting">
-              <div className="draft-section-index">01 <span>{copy.greetingLabel}</span></div><h2>{copy.greetingTitle}<em>{copy.greetingAccent}</em></h2><div className="draft-flower" aria-hidden="true"><DraftAsterisk /></div>{(copy.scriptureKorean || copy.scriptureEnglish) && <div className="draft-scripture">{copy.scriptureKorean && <blockquote lang="ko"><p>{copy.scriptureKorean}</p><cite>에베소서 5:31–32 · 우리말성경</cite></blockquote>}{copy.scriptureEnglish && <blockquote lang="en"><p>{copy.scriptureEnglish}</p><cite>Ephesians 5:31–32 · ESV</cite></blockquote>}</div>}{copy.greetingMessage && <p>{copy.greetingMessage}</p>}<p>{copy.greetingInvite}</p><div className="draft-couple"><span><small>{copy.groomParents}</small><strong>{copy.groom}</strong></span><i aria-hidden="true">&</i><span><small>{copy.brideParents}</small><strong>{copy.bride}</strong></span></div>{editCopy('greeting')}
+              <div className="draft-section-index">01 <DraftCross /><span>{copy.greetingLabel}</span></div><h2>{copy.greetingTitle}<em>{copy.greetingAccent}</em></h2>{(copy.scriptureKorean || copy.scriptureEnglish) && <div className="draft-scripture">{copy.scriptureKorean && <blockquote lang="ko"><p>{copy.scriptureKorean}</p><cite>에베소서 5:31–32 · 개역개정</cite></blockquote>}{copy.scriptureEnglish && <blockquote lang="en"><p>{copy.scriptureEnglish}</p><cite>Ephesians 5:31–32 · ESV</cite></blockquote>}</div>}{copy.greetingMessage && <p>{copy.greetingMessage}</p>}<p>{copy.greetingInvite}</p><div className="draft-couple"><span><small>{copy.groomParents}</small><strong>{copy.groom}</strong></span><i aria-hidden="true">&amp;</i><span><small>{copy.brideParents}</small><strong>{copy.bride}</strong></span></div>{editCopy('greeting')}
             </section>
             <section className="draft-poster-section draft-date">
-              <div className="draft-section-index">02 <span>{copy.dateLabel}</span></div>
+              <div className="draft-section-index">02 <DraftCross /><span>{copy.dateLabel}</span></div>
               <div className="draft-date-heading"><h2>{copy.dateTitle}<em>{copy.dateAccent}</em></h2><DraftCountdown dateValue={copy.ceremonyDate} /></div>
-              <div ref={dateCard} className="draft-date-card"><DraftCalendar dateValue={copy.ceremonyDate} /><div className="draft-ceremony-details"><p className="draft-date-text"><time dateTime={copy.ceremonyDate && copy.ceremonyTime ? `${copy.ceremonyDate}T${copy.ceremonyTime}:00+09:00` : undefined}><span>{ceremonyDay}</span>{'\n'}<span className="draft-ceremony-hour">{ceremonyHour}</span></time></p><div className="draft-ceremony-venue"><span>{copy.venueName}</span>{' '}<span className="draft-ceremony-hall">{copy.venueHall}</span></div></div></div><DraftCalendarAdd copy={copy} variant={variant} />{editCopy('date')}
+              <div ref={dateCard} className="draft-date-card"><span className="draft-date-cross"><DraftCross /></span><DraftCalendar dateValue={copy.ceremonyDate} /><div className="draft-ceremony-details"><p className="draft-date-text"><time dateTime={copy.ceremonyDate && copy.ceremonyTime ? `${copy.ceremonyDate}T${copy.ceremonyTime}:00+09:00` : undefined}><span>{ceremonyDay}</span>{'\n'}<span className="draft-ceremony-hour">{ceremonyHour}</span></time></p><div className="draft-ceremony-venue"><span>{copy.venueName}</span>{' '}<span className="draft-ceremony-hall">{copy.venueHall}</span></div></div></div><DraftCalendarAdd copy={copy} variant={variant} />{editCopy('date')}
             </section>
             <section className="draft-poster-section draft-gallery">
-              <div className="draft-section-index">03 <span>{copy.galleryLabel}</span></div><h2>{copy.galleryTitle}<em>{copy.galleryAccent}</em></h2>{copy.galleryMessage && <p>{copy.galleryMessage}</p>}
+              <div className="draft-section-index">03 <DraftCross /><span>{copy.galleryLabel}</span></div><h2>{copy.galleryTitle}<em>{copy.galleryAccent}</em></h2>{copy.galleryMessage && <p>{copy.galleryMessage}</p>}
               <div className="draft-gallery-grid" role="group" aria-label="사진을 붙인 메모리 보드">
                   {galleryBoard.map((number, index) => {
                     return <div key={number} className={`draft-photo-pin pin-slot-${String(index + 1).padStart(2,'0')} frame-portrait`}>
@@ -535,14 +556,15 @@ export default function DraftStudio({ variant }: { variant?: InvitationVariant }
               {editCopy('gallery')}
             </section>
             <section className="draft-poster-section draft-location">
-              <div className="draft-section-index">04 <span>{copy.locationLabel}</span></div><h2>{copy.locationTitle}</h2><div className="draft-location-card"><div className="draft-location-title"><strong>{copy.venueName}</strong><span className="draft-location-hall">{copy.venueHall}</span><span className="draft-location-arrow" aria-hidden="true">↗</span></div><address>{copy.venueAddress}{copy.transitStop && <span className="draft-transit-stop">({copy.transitStop})</span>}</address></div><DraftMap address={copy.venueAddress} venue={copy.venueName} transit={copy.transitStop} />
+              <div className="draft-section-index">04 <DraftCross /><span>{copy.locationLabel}</span></div><h2>{copy.locationTitle}</h2><div className="draft-location-card"><div className="draft-location-title"><strong>{copy.venueName}</strong><span className="draft-location-hall">{copy.venueHall}</span><span className="draft-location-arrow" aria-hidden="true">↗</span></div><address>{copy.venueAddress}{copy.transitStop && <span className="draft-transit-stop">({copy.transitStop})</span>}</address></div><DraftMap address={copy.venueAddress} venue={copy.venueName} transit={copy.transitStop} />
               <DraftMapLinks venue={copy.venueName} address={copy.venueAddress} />{copy.venuePhone && <a className="draft-venue-phone" href={'tel:' + copy.venuePhone.replace(/[^+\d]/g, '')}>예식장 문의 · {copy.venuePhone}</a>}{copy.transport && <p className="draft-transport">{copy.transport}</p>}{editCopy('location')}
             </section>
             <section className="draft-poster-section draft-accounts-section">
-              <div className="draft-section-index">05 <span>{copy.accountsLabel}</span></div><h2>{copy.accountsTitle}</h2><p>{copy.accountsMessage}</p><DraftAccounts copy={copy} familyFirst={variant === 'a' || variant === 'b'} />{editCopy('accounts')}
+              <div className="draft-section-index">05 <DraftCross /><span>{copy.accountsLabel}</span></div><h2>{copy.accountsTitle}</h2><p>{copy.accountsMessage}</p><DraftAccounts copy={copy} familyFirst={variant === 'a' || variant === 'b'} />{editCopy('accounts')}
             </section>
+            {(!published || responsesUrl || guestResponsesPreview) && <GuestResponses acceptSubmissions={published && !guestResponsesPreview} cross={<DraftCross />} scrollHeight={copy.blessingsScrollHeight} />}
             <DraftShare variant={variant} />
-            <footer className="draft-poster-footer"><span className="draft-footer-verse">{copy.footerLabel}</span><strong>{copy.footerTitle}</strong><span>{copy.footerNote}</span>{editCopy('footer')}
+            <footer className="draft-poster-footer"><span className="draft-footer-verse">{copy.footerLabel}</span><span className="draft-footer-cross"><DraftCross /></span><strong>{copy.footerTitle}</strong><span>{copy.footerNote}</span>{editCopy('footer')}
             </footer>
           </div>
         </article>
@@ -562,7 +584,9 @@ export default function DraftStudio({ variant }: { variant?: InvitationVariant }
           }
         }}>
           {lightbox !== null && galleryOrder.map((id, index) => <div className="draft-lightbox-slide" key={id} aria-hidden={lightbox !== index + 1}>
-            <img src={galleryPhoto(id, Math.abs(index + 1 - lightbox) <= 1 ? 1200 : 320)} width="1200" height="1800" loading={Math.abs(index + 1 - lightbox) <= 1 ? 'eager' : 'lazy'} decoding="async" draggable={false} alt={`${id}번째 웨딩 사진`} />
+            {Math.abs(index + 1 - lightbox) <= 1 &&
+              <img src={galleryPhoto(id, 1200)} width="1200" height="1800" fetchPriority={lightbox === index + 1 ? 'high' : 'auto'}
+                decoding="async" draggable={false} alt={`${id}번째 웨딩 사진`} />}
           </div>)}
         </div>
         <button className="draft-lightbox-close" aria-label="사진 보기 닫기" autoFocus onClick={() => setLightbox(null)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg></button>

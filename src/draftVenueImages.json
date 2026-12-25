@@ -1,0 +1,42 @@
+{
+  "mapVersion": "85331eee2450d2e3b7e2881b00779951cc96a0df6f9065071564e685be1778bd",
+  "photos": [
+    {
+      "slot": 1,
+      "path": "images/draft/venue/1-255db22ee7a1503d.webp",
+      "alt": "예식장 외관"
+    },
+    {
+      "slot": 2,
+      "path": "images/draft/venue/2-832ce9ead40d55fa.webp",
+      "alt": "웨딩홀 전경"
+    },
+    {
+      "slot": 3,
+      "path": "images/draft/venue/3-2c6c05d388422704.webp",
+      "alt": "웨딩홀 버진로드"
+    },
+    {
+      "slot": 4,
+      "path": "images/draft/venue/4-ecb60ee1822312d5.webp",
+      "alt": "신부대기실",
+      "caption": "신부 대기실"
+    },
+    {
+      "slot": 5,
+      "path": "images/draft/venue/5-29a167056a2834bb.webp",
+      "alt": "웨딩홀 로비"
+    },
+    {
+      "slot": 6,
+      "path": "images/draft/venue/6-9d7721ef7c1e40fa.webp",
+      "alt": "연회장"
+    },
+    {
+      "slot": 7,
+      "path": "images/draft/venue/7-82fa43eac512527a.webp",
+      "alt": "뷔페"
+    }
+  ],
+  "mapCaption": "예식장 약도"
+}
